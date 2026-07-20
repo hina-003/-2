@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Copilot活用講座 ── いつもの仕事道具に宿るAI</title>
+<style>
+  :root {
+    --ink: #1f2430;
+    --sub: #8a93a3;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --line: #e2e9f3;
+    --blue: #0f6cbd;
+    --blue-deep: #0a4f8f;
+    --violet: #7a5af8;
+    --teal: #12a5a0;
+    --amber: #e8a33d;
+    --soft: #e2edf9;
+    --soft2: #eef4fb;
+    --cover: #131f38;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    color: var(--ink);
+    background: #d8dee8;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    position: relative; overflow: hidden;
+    background: var(--bg);
+    margin: 0 auto 24px;
+    page-break-after: always;
+  }
+  @media print {
+    body { background: none; }
+    .slide { margin: 0; }
+  }
+  @page { size: 1280px 720px; margin: 0; }
+
+  /* decorative blobs */
+  .blob { position: absolute; border-radius: 50%; background: var(--soft); z-index: 0; }
+  .slide > .content { position: relative; z-index: 1; height: 100%; }
+
+  /* ---------- common parts ---------- */
+  .eyebrow {
+    color: var(--blue); font-size: 15px; font-weight: 700;
+    letter-spacing: .08em; margin-bottom: 10px;
+  }
+  .content { padding: 52px 72px; }
+  h1.slide-title { font-size: 40px; font-weight: 900; letter-spacing: .02em; }
+  .lede { color: var(--sub); font-size: 17px; margin-top: 12px; }
+
+  .cards { display: flex; gap: 24px; margin-top: 40px; }
+  .card {
+    flex: 1; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 34px 26px 30px; text-align: center;
+    box-shadow: 0 4px 14px rgba(31,58,99,.06);
+  }
+  .icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px; font-size: 30px; color: #fff;
+  }
+  .card h3 { font-size: 21px; font-weight: 800; margin-bottom: 12px; }
+  .card p { font-size: 14.5px; color: var(--sub); line-height: 1.9; }
+
+  .pointbar {
+    position: absolute; left: 72px; right: 72px; bottom: 44px;
+    background: var(--soft2); border-radius: 12px; padding: 18px 28px;
+    font-size: 16px; display: flex; align-items: center; gap: 18px;
+  }
+  .pointbar .tag { color: var(--blue); font-weight: 900; letter-spacing: .1em; flex-shrink: 0; }
+  .bottombar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: var(--blue); }
+
+  .c-blue   { background: var(--blue); }
+  .c-violet { background: var(--violet); }
+  .c-teal   { background: var(--teal); }
+  .c-amber  { background: var(--amber); }
+
+  /* ---------- cover ---------- */
+  .cover { background: var(--cover); color: #fff; }
+  .cover .circle { position: absolute; border-radius: 50%; }
+  .cover .badge {
+    display: inline-block; background: var(--amber); color: #16233d;
+    font-size: 15px; font-weight: 800; letter-spacing: .12em;
+    padding: 8px 26px; border-radius: 999px; margin-bottom: 30px;
+  }
+  .cover .sub1 { font-size: 30px; font-weight: 700; letter-spacing: .06em; margin-bottom: 14px; }
+  .cover h1 { font-size: 76px; font-weight: 900; letter-spacing: .03em; margin-bottom: 34px; }
+  .cover .tagline { font-size: 19px; color: #b9c4d8; letter-spacing: .05em; }
+  .cover .content { padding: 120px 96px; }
+
+  /* ---------- divider ---------- */
+  .divider .bignum {
+    font-size: 130px; font-weight: 900; color: var(--blue);
+    line-height: 1; margin-bottom: 8px;
+  }
+  .divider h1 { font-size: 52px; font-weight: 900; margin-bottom: 16px; }
+  .divider .dsub { font-size: 20px; color: var(--sub); margin-bottom: 46px; }
+  .chips { display: flex; gap: 16px; }
+  .chip {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 13px 30px; font-size: 17px; font-weight: 700; color: var(--blue-deep);
+    box-shadow: 0 3px 10px rgba(31,58,99,.06);
+  }
+  .divider .content { padding: 150px 96px; }
+
+  /* ---------- TOC ---------- */
+  .tocrow {
+    display: flex; align-items: center; gap: 26px;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 26px 34px; margin-top: 26px;
+    box-shadow: 0 4px 14px rgba(31,58,99,.06);
+  }
+  .tocrow .icon { margin: 0; width: 52px; height: 52px; font-size: 24px; flex-shrink: 0; }
+  .tocrow .t { font-size: 21px; font-weight: 800; flex-shrink: 0; }
+  .tocrow .d { font-size: 15px; color: var(--sub); margin-left: auto; }
+
+  /* ---------- definition slide ---------- */
+  .defbox {
+    background: var(--soft2); border: 1px solid var(--line); border-radius: 18px;
+    padding: 44px 52px; margin-top: 44px; display: flex; gap: 40px; align-items: center;
+  }
+  .deflogo {
+    width: 108px; height: 108px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--teal), var(--blue) 55%, var(--violet));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 52px;
+  }
+  .defbox h2 { font-size: 31px; font-weight: 900; margin-bottom: 16px; }
+  .defbox h2 span { color: var(--blue); }
+  .defbox p { font-size: 17px; color: #4a5568; line-height: 2; }
+  .quotebar {
+    background: var(--cover); color: #fff; border-radius: 14px;
+    padding: 26px 40px; margin-top: 30px;
+  }
+  .quotebar .l { color: var(--amber); font-size: 14px; font-weight: 800; letter-spacing: .1em; margin-bottom: 10px; }
+  .quotebar .q { font-size: 26px; font-weight: 800; letter-spacing: .02em; }
+
+  /* ---------- quiz ---------- */
+  .quiz-answer {
+    margin-top: 34px; background: #fff; border: 2px solid var(--blue);
+    border-radius: 14px; padding: 24px 34px;
+  }
+  .quiz-answer .a1 { font-size: 21px; font-weight: 900; margin-bottom: 10px; }
+  .quiz-answer .a1 span { color: var(--blue); }
+  .quiz-answer p { font-size: 15.5px; color: #4a5568; line-height: 1.9; }
+  .abc { width: 44px; height: 44px; border-radius: 50%; font-size: 22px; font-weight: 900;
+         display: flex; align-items: center; justify-content: center; color: #fff; margin: 0 auto 16px; }
+
+  /* ---------- steps ---------- */
+  .steps { display: flex; flex-direction: column; gap: 20px; margin-top: 38px; }
+  .step {
+    display: flex; align-items: center; gap: 26px;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 32px;
+    box-shadow: 0 3px 10px rgba(31,58,99,.05);
+  }
+  .stepnum {
+    width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff;
+    font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .step p { font-size: 15px; color: var(--sub); }
+
+  /* ---------- chat ---------- */
+  .chat { margin-top: 34px; display: flex; flex-direction: column; gap: 16px; }
+  .msg { display: flex; }
+  .msg.user { justify-content: flex-end; }
+  .bubble { max-width: 760px; border-radius: 14px; padding: 16px 24px; font-size: 16px; line-height: 1.8; }
+  .msg.user .bubble { background: var(--blue); color: #fff; border-bottom-right-radius: 4px; font-weight: 700; }
+  .msg.ai .bubble { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; color: #3d4657; }
+  .note { font-size: 14px; color: var(--blue); font-weight: 700; align-self: center; margin: 0 16px; flex-shrink: 0; }
+
+  /* ---------- prompt list ---------- */
+  .plist { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; }
+  .prow {
+    display: flex; align-items: center; gap: 22px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 17px 26px;
+  }
+  .ptag {
+    flex-shrink: 0; width: 96px; text-align: center; padding: 7px 0; border-radius: 999px;
+    color: #fff; font-size: 15px; font-weight: 800;
+  }
+  .prow .ptext { font-size: 16.5px; font-weight: 600; color: #333c4e; }
+
+  /* ---------- pricing ---------- */
+  .prices { display: flex; gap: 20px; margin-top: 40px; }
+  .price {
+    flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 30px 22px; text-align: center; position: relative;
+  }
+  .price.reco { border: 2px solid var(--blue); }
+  .reco-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--amber); color: #16233d; font-size: 13px; font-weight: 900;
+    padding: 5px 18px; border-radius: 999px;
+  }
+  .price h3 { font-size: 21px; font-weight: 900; margin-bottom: 8px; }
+  .price .amount { font-size: 24px; font-weight: 900; color: var(--blue); margin-bottom: 16px; }
+  .price p { font-size: 13.5px; color: var(--sub); line-height: 1.9; }
+  .smallnote { position: absolute; left: 72px; right: 72px; bottom: 30px; font-size: 12.5px; color: #a0a8b8; }
+
+  /* ---------- compare table ---------- */
+  table.cmp { width: 100%; border-collapse: separate; border-spacing: 0 12px; margin-top: 28px; }
+  table.cmp td {
+    background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 20px 24px; font-size: 15.5px; vertical-align: middle;
+  }
+  table.cmp td:first-child { border-left: 1px solid var(--line); border-radius: 12px 0 0 12px; width: 170px; font-weight: 900; font-size: 18px; }
+  table.cmp td:last-child { border-right: 1px solid var(--line); border-radius: 0 12px 12px 0; }
+  table.cmp td.role { width: 210px; font-weight: 800; }
+  table.cmp tr.hl td { background: var(--soft2); }
+  table.cmp td .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 10px; }
+
+  /* ---------- summary ---------- */
+  .final { background: var(--cover); color: #fff; }
+  .final .content { padding: 90px 96px; }
+  .final h1 { font-size: 44px; font-weight: 900; margin-bottom: 24px; }
+  .final .lead { font-size: 19px; color: #b9c4d8; line-height: 2; margin-bottom: 44px; }
+  .final .cards { margin-top: 0; }
+  .final .card { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); box-shadow: none; text-align: left; padding: 28px 30px; }
+  .final .card h3 { color: var(--amber); font-size: 18px; }
+  .final .card p { color: #d5dcea; font-size: 15px; }
+  .todo {
+    margin-top: 44px; background: var(--amber); color: #16233d;
+    border-radius: 14px; padding: 22px 36px; display: flex; align-items: center; gap: 24px;
+  }
+  .todo .l { font-weight: 900; font-size: 16px; letter-spacing: .08em; flex-shrink: 0; }
+  .todo .t { font-size: 20px; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<!-- 1. 表紙 -->
+<section class="slide cover">
+  <div class="circle" style="width:340px;height:340px;background:#0f6cbd;top:-120px;right:-80px;opacity:.85"></div>
+  <div class="circle" style="width:190px;height:190px;background:#7a5af8;bottom:-60px;right:220px;opacity:.8"></div>
+  <div class="circle" style="width:130px;height:130px;background:#e8a33d;top:150px;right:300px"></div>
+  <div class="circle" style="width:210px;height:210px;background:#12a5a0;bottom:-90px;left:-70px;opacity:.7"></div>
+  <div class="content">
+    <span class="badge">AIセミナー 第5弾</span>
+    <div class="sub1">いつもの仕事道具に宿るAI</div>
+    <h1>Copilot活用講座</h1>
+    <div class="tagline">WordもExcelもWindowsも。毎日の仕事が、AI付きにアップグレード。</div>
+  </div>
+</section>
+
+<!-- 2. はじめに -->
+<section class="slide">
+  <div class="blob" style="width:260px;height:260px;top:-100px;right:-80px"></div>
+  <div class="blob" style="width:180px;height:180px;bottom:-70px;left:-60px"></div>
+  <div class="content">
+    <div class="eyebrow">はじめに</div>
+    <h1 class="slide-title">この資料で持ち帰れる3つのこと</h1>
+    <p class="lede">「AIは便利そうだけど、仕事でどう使えば？」に答える回です</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon c-blue">🧭</div>
+        <h3>Copilotの正体がわかる</h3>
+        <p>「Copilotって結局なに？」を、<br>自分の言葉で説明できるようになる</p>
+      </div>
+      <div class="card">
+        <div class="icon c-teal">💼</div>
+        <h3>いつもの道具が変わる</h3>
+        <p>Word・Excel・Windowsが、<br>そのままAI付きの道具になる</p>
+      </div>
+      <div class="card">
+        <div class="icon c-violet">🗂️</div>
+        <h3>4つのAIを使い分けられる</h3>
+        <p>ChatGPT・Claude・Gemini・Copilot、<br>場面ごとの「正解」が選べるようになる</p>
+      </div>
+    </div>
+    <div class="pointbar">
+      <span class="tag">こんな方のための資料です</span>
+      <span>WordやExcelを仕事で使っている ／ Windowsパソコンを使っている ／ 会社でも安心して使えるAIを探している</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 3. 目次 -->
+<section class="slide">
+  <div class="blob" style="width:240px;height:240px;top:-90px;right:-70px"></div>
+  <div class="blob" style="width:170px;height:170px;bottom:-60px;left:-50px"></div>
+  <div class="content">
+    <div class="eyebrow">目次</div>
+    <h1 class="slide-title">3部構成でお届けします</h1>
+    <div style="margin-top:24px">
+      <div class="tocrow">
+        <div class="icon c-blue">🧭</div>
+        <div class="t">第1部　CopilotってどんなAI？</div>
+        <div class="d">名前のひみつ・Copilotファミリー・Copilotの個性</div>
+      </div>
+      <div class="tocrow">
+        <div class="icon c-teal">⚔️</div>
+        <div class="t">第2部　Copilotならではの武器</div>
+        <div class="d">Office連携・Windows／Edge・データ保護・料金</div>
+      </div>
+      <div class="tocrow">
+        <div class="icon c-amber">🚀</div>
+        <div class="t">第3部　今日から仕事で使いこなす</div>
+        <div class="d">はじめ方・実際の会話例・例文集・4つのAI総まとめ</div>
+      </div>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 4. 第1部 とびら -->
+<section class="slide divider">
+  <div class="blob" style="width:300px;height:300px;top:-110px;right:-90px"></div>
+  <div class="blob" style="width:200px;height:200px;bottom:-80px;left:-60px"></div>
+  <div class="content">
+    <div class="bignum">1</div>
+    <h1>CopilotってどんなAI？</h1>
+    <div class="dsub">まずは「相棒の人となり」を知るところから</div>
+    <div class="chips">
+      <span class="chip">名前のひみつ</span>
+      <span class="chip">Copilotファミリー</span>
+      <span class="chip">Copilotの個性</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 5. Copilotってなに？ -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第1部　CopilotってどんなAI？</div>
+    <h1 class="slide-title">Copilot（コパイロット）ってなに？</h1>
+    <div class="defbox">
+      <div class="deflogo">🛩️</div>
+      <div>
+        <h2>Copilot ＝ <span>Microsoft社が開発した対話型AI</span></h2>
+        <p>Word・Excel・Windows ── 世界中のオフィスで毎日使われる道具を持つMicrosoftが、<br>「いつもの仕事道具の中で働く」前提で作ったAIです。無料で今日から使えます。</p>
+      </div>
+    </div>
+    <div class="quotebar">
+      <div class="l">ひとことで言うと</div>
+      <div class="q">「 いつもの仕事道具に乗り込んでくれる、頼れる副操縦士 」</div>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 6. クイズ -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第1部　CopilotってどんなAI？</div>
+    <h1 class="slide-title">クイズ：「Copilot」ってどういう意味？</h1>
+    <p class="lede">ヒント：飛行機のコックピットに関係があります</p>
+    <div class="cards" style="margin-top:30px">
+      <div class="card">
+        <div class="abc c-blue">A</div>
+        <h3>副操縦士</h3>
+        <p>飛行機で機長の隣に座る<br>「co-pilot」から……？</p>
+      </div>
+      <div class="card">
+        <div class="abc c-teal">B</div>
+        <h3>警察官（Cop）</h3>
+        <p>間違いを取り締まって<br>くれるAIだから……？</p>
+      </div>
+      <div class="card">
+        <div class="abc c-amber">C</div>
+        <h3>コピーの達人</h3>
+        <p>文章をコピーして<br>直してくれるから……？</p>
+      </div>
+    </div>
+    <div class="quiz-answer">
+      <div class="a1">正解は…… <span>A の「副操縦士」</span>。</div>
+      <p>操縦士（パイロット）は、あくまで<b>あなた</b>。AIは隣の席から支える存在 ── というMicrosoftの思想が込められています。<br>「AIに仕事を奪われる」のではなく「AIを隣に座らせて仕事する」。名前がそのまま使い方の説明書です。</p>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 7. Copilotファミリー -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第1部　CopilotってどんなAI？</div>
+    <h1 class="slide-title">実は「Copilot」はファミリーの名前</h1>
+    <p class="lede">いろいろな場所に「同じ名前の兄弟」がいます。まず知っておくと混乱しません</p>
+    <div class="cards" style="margin-top:30px">
+      <div class="card" style="border:2px solid var(--blue)">
+        <div class="icon c-blue">💬</div>
+        <h3>Microsoft Copilot</h3>
+        <p><b>無料のAIチャット。</b><br>ブラウザ・アプリ・Windows<br>から使える。<b>まずはここから！</b></p>
+      </div>
+      <div class="card">
+        <div class="icon c-teal">🖥️</div>
+        <h3>Windows・Edgeの<br>Copilot</h3>
+        <p>パソコンに標準搭載。<br>開いているページやPDFの<br>要約が得意</p>
+      </div>
+      <div class="card">
+        <div class="icon c-violet">📊</div>
+        <h3>Microsoft 365<br>Copilot</h3>
+        <p>Word・Excel・Teamsの中で<br>働く本格派（有料・主に法人向け）</p>
+      </div>
+      <div class="card">
+        <div class="icon c-amber">👩‍💻</div>
+        <h3>GitHub Copilot</h3>
+        <p>プログラマー向けの<br>コード作成支援。<br>今回は登場しません</p>
+      </div>
+    </div>
+    <div class="pointbar">
+      <span class="tag">POINT</span>
+      <span>この資料では左の3つ ── 「無料チャット」「Windows・Edge」「Office連携」を扱います。入り口は無料版でOK</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 8. 個性 -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第1部　CopilotってどんなAI？</div>
+    <h1 class="slide-title">Copilotの「らしさ」 4つの個性</h1>
+    <p class="lede">「職場向けに調整されたAI」なのが最大の特徴です</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon c-blue">📎</div>
+        <h3>Officeと一体</h3>
+        <p>Word・Excel・PowerPointの<br>画面の中で直接働ける。<br>アプリを行き来しなくていい</p>
+      </div>
+      <div class="card">
+        <div class="icon c-teal">🪟</div>
+        <h3>Windowsに標準搭載</h3>
+        <p>タスクバーやCopilotキーで<br>即起動。インストールも<br>登録もほぼ不要</p>
+      </div>
+      <div class="card">
+        <div class="icon c-violet">🛡️</div>
+        <h3>仕事の情報を守る</h3>
+        <p>会社アカウントで使えば、<br>入力内容がAIの学習に<br>使われない仕組みがある</p>
+      </div>
+      <div class="card">
+        <div class="icon c-amber">🔍</div>
+        <h3>検索と直結</h3>
+        <p>Bing検索と連動して、<br>最新の話題にも出典リンク<br>つきで答えてくれる</p>
+      </div>
+    </div>
+    <div class="pointbar">
+      <span class="tag">POINT</span>
+      <span>「AIを使いに行く」のではなく「いつもの画面にAIが来てくれる」── Gemini講座で聞いた話のMicrosoft版です</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 9. 第2部 とびら -->
+<section class="slide divider">
+  <div class="blob" style="width:300px;height:300px;top:-110px;right:-90px"></div>
+  <div class="blob" style="width:200px;height:200px;bottom:-80px;left:-60px"></div>
+  <div class="content">
+    <div class="bignum">2</div>
+    <h1>Copilotならではの武器</h1>
+    <div class="dsub">「Officeの中で働ける」のはCopilotだけ</div>
+    <div class="chips">
+      <span class="chip">Word・Outlook</span>
+      <span class="chip">Excel・PowerPoint</span>
+      <span class="chip">Teams会議</span>
+      <span class="chip">Windows・Edge</span>
+      <span class="chip">データ保護と料金</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 10. Word・Outlook -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第2部　Copilotならではの武器</div>
+    <h1 class="slide-title">Word・Outlook ── 「書く仕事」の隣に座る</h1>
+    <p class="lede">文書とメール。毎日いちばん時間を取られる仕事から楽になります</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon c-blue">📝</div>
+        <h3>下書きを一瞬で</h3>
+        <p>Wordで「新サービスの案内文を<br>書いて」と頼むと、その場で<br>たたき台が現れる</p>
+      </div>
+      <div class="card">
+        <div class="icon c-teal">📥</div>
+        <h3>長いメールを3行に</h3>
+        <p>何往復も続いたメールの<br>やり取りを、Outlookが<br>要点だけに要約</p>
+      </div>
+      <div class="card">
+        <div class="icon c-violet">↩️</div>
+        <h3>返信案まで提案</h3>
+        <p>「丁寧に」「短めに」と<br>トーンを選ぶだけで<br>返信の下書きが完成</p>
+      </div>
+      <div class="card">
+        <div class="icon c-amber">✨</div>
+        <h3>文章の磨き上げ</h3>
+        <p>書いた文を選んで<br>「もっと簡潔に」「敬語を<br>整えて」と会話で修正</p>
+      </div>
+    </div>
+    <div class="pointbar">
+      <span class="tag">POINT</span>
+      <span>Office内でのフル機能は有料版ですが、同じことは無料のCopilotチャットに文章を貼り付けても頼めます</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 11. Excel・PowerPoint -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第2部　Copilotならではの武器</div>
+    <h1 class="slide-title">Excel・PowerPoint ── 「作る仕事」を後押し</h1>
+    <p class="lede">「詳しい人に聞きたい」があふれる2大アプリこそCopilotの出番</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon c-blue">🧮</div>
+        <h3>関数を日本語で</h3>
+        <p>「A列の売上を店ごとに合計<br>したい」と聞けば、使うべき<br>数式と手順を教えてくれる</p>
+      </div>
+      <div class="card">
+        <div class="icon c-teal">📈</div>
+        <h3>表の分析とグラフ</h3>
+        <p>データを渡して「傾向を<br>グラフにして」。気づきに<br>くい傾向も見つけてくれる</p>
+      </div>
+      <div class="card">
+        <div class="icon c-violet">🎞️</div>
+        <h3>スライドの自動生成</h3>
+        <p>Wordの企画書を渡して<br>「スライドにして」。構成も<br>デザインも一気に下書き</p>
+      </div>
+      <div class="card">
+        <div class="icon c-amber">🗣️</div>
+        <h3>仕上げも会話で</h3>
+        <p>「このページに図を足して」<br>「もっとシンプルに」と<br>言葉でデザイン調整</p>
+      </div>
+    </div>
+    <div class="pointbar">
+      <span class="tag">POINT</span>
+      <span>Excelの操作で困ったら、画面のスクリーンショットを無料版Copilotに貼って「どうすれば？」と聞くのも定番ワザです</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 12. Teams -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第2部　Copilotならではの武器</div>
+    <h1 class="slide-title">Teams会議 ── 「会議のあと」が楽になる</h1>
+    <p class="lede">会議中はAIがメモ係。人間は話し合いに集中できます（Microsoft 365 Copilot）</p>
+    <div class="cards" style="margin-top:34px">
+      <div class="card">
+        <div class="icon c-blue">🎙️</div>
+        <h3>会議まるごと要約</h3>
+        <p>1時間の会議が終わった瞬間、<br>要点・決定事項が<br>まとまっている</p>
+      </div>
+      <div class="card">
+        <div class="icon c-teal">🏃</div>
+        <h3>遅刻しても追いつける</h3>
+        <p>途中参加でも「ここまでの<br>要点は？」と聞けば<br>すぐ話に入れる</p>
+      </div>
+      <div class="card">
+        <div class="icon c-violet">✅</div>
+        <h3>宿題の整理</h3>
+        <p>「誰が・何を・いつまでに」<br>を一覧に。言った言わないが<br>なくなる</p>
+      </div>
+      <div class="card">
+        <div class="icon c-amber">📧</div>
+        <h3>議事録メールの下書き</h3>
+        <p>要約をもとに共有メールの<br>下書きまで。会議後の<br>30分仕事が数分に</p>
+      </div>
+    </div>
+    <div class="pointbar">
+      <span class="tag">POINT</span>
+      <span>「議事録づくりからの解放」は、Copilot導入企業がいちばん最初に実感する効果と言われています</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 13. Windows・Edge -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第2部　Copilotならではの武器</div>
+    <h1 class="slide-title">Windows・Edge ── 無料でもここまで使える</h1>
+    <p class="lede">パソコンを開けば、もうそこにいます。ここまでは全部無料です</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon c-blue">⌨️</div>
+        <h3>ワンタッチで起動</h3>
+        <p>タスクバーのボタンか<br>Copilotキーを押すだけ。<br>調べものの窓がいつでも開く</p>
+      </div>
+      <div class="card">
+        <div class="icon c-teal">🌐</div>
+        <h3>開いているページを要約</h3>
+        <p>Edgeのサイドバーで<br>「このページを3行で」。<br>長い記事も読む前にわかる</p>
+      </div>
+      <div class="card">
+        <div class="icon c-violet">📄</div>
+        <h3>PDFも読んでくれる</h3>
+        <p>Edgeで開いたPDFの<br>マニュアルや資料に<br>「要するに何？」と質問できる</p>
+      </div>
+      <div class="card">
+        <div class="icon c-amber">🎨</div>
+        <h3>画像もつくれる</h3>
+        <p>「社内報用に秋のイラストを」<br>と頼めば画像生成。<br>チラシや資料の挿絵に</p>
+      </div>
+    </div>
+    <div class="pointbar">
+      <span class="tag">POINT</span>
+      <span>まず試すならEdgeのページ要約。「読む時間がない」が消える体験は、Copilotのいちばん分かりやすい入口です</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 14. データ保護 -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第2部　Copilotならではの武器</div>
+    <h1 class="slide-title">「会社で使いやすい」ここが安心ポイント</h1>
+    <p class="lede">Copilotが職場で選ばれるいちばんの理由が、このデータ保護です</p>
+    <div class="steps">
+      <div class="step">
+        <div class="stepnum">🛡️</div>
+        <div>
+          <h3>会社・学校のアカウントで使うと「保護モード」になる</h3>
+          <p>仕事用のMicrosoftアカウントでサインインすると、画面に保護の盾マークが表示されます</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="stepnum">🔒</div>
+        <div>
+          <h3>入力した内容がAIの学習に使われない</h3>
+          <p>チャットに入れた文章や資料が、AIの訓練データに流用されない契約になっています</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="stepnum">🏢</div>
+        <div>
+          <h3>会社のルールの中で使える</h3>
+          <p>管理者が利用範囲を設定できるため、「会社公認のAI」として導入されやすい</p>
+        </div>
+      </div>
+    </div>
+    <div class="pointbar">
+      <span class="tag">注意</span>
+      <span>個人の無料版は保護の範囲が異なります。どのAIでも共通のルール ──「個人情報・機密情報は入力しない」は忘れずに</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 15. 料金 -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第2部　Copilotならではの武器</div>
+    <h1 class="slide-title">料金プランのちがい</h1>
+    <p class="lede">こちらも「まず無料で試す」でOK。Office連携が必要になったら検討です</p>
+    <div class="prices">
+      <div class="price reco">
+        <div class="reco-badge">おすすめ</div>
+        <h3>無料版</h3>
+        <div class="amount">$0 / 月</div>
+        <p>チャット・Edgeのページ要約・<br>画像生成まで無料で使える<br>Microsoftアカウントだけ</p>
+      </div>
+      <div class="price">
+        <h3>Copilot Pro</h3>
+        <div class="amount">$20 / 月</div>
+        <p>個人向けの上位版<br>混雑時も優先アクセス<br>個人版OfficeアプリでもAIが使える</p>
+      </div>
+      <div class="price">
+        <h3>Microsoft 365<br>Copilot</h3>
+        <div class="amount">$30 / 人・月</div>
+        <p>法人向けの本命プラン<br>Word・Excel・Teamsの中で<br>フル稼働＋データ保護</p>
+      </div>
+    </div>
+    <div class="smallnote">※ 価格は2026年7月時点の目安（米ドル）です。プラン内容・料金は変更されることがあるため、最新情報は公式サイトでご確認ください</div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 16. 第3部 とびら -->
+<section class="slide divider">
+  <div class="blob" style="width:300px;height:300px;top:-110px;right:-90px"></div>
+  <div class="blob" style="width:200px;height:200px;bottom:-80px;left:-60px"></div>
+  <div class="content">
+    <div class="bignum">3</div>
+    <h1>今日から仕事で使いこなす</h1>
+    <div class="dsub">明日の業務がひとつ楽になる最初の一歩</div>
+    <div class="chips">
+      <span class="chip">はじめ方</span>
+      <span class="chip">実際の会話例</span>
+      <span class="chip">例文集</span>
+      <span class="chip">4つのAI総まとめ</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 17. はじめ方 -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第3部　今日から仕事で使いこなす</div>
+    <h1 class="slide-title">はじめ方 ── パソコンにもう入っています</h1>
+    <p class="lede">Windowsの方は新しいインストールすら不要です</p>
+    <div class="steps">
+      <div class="step">
+        <div class="stepnum">1</div>
+        <div>
+          <h3>Copilotを開く</h3>
+          <p>Windowsはタスクバーの「Copilot」ボタン。それ以外は copilot.microsoft.com か、スマホの「Copilot」アプリ</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="stepnum">2</div>
+        <div>
+          <h3>Microsoftアカウントでサインイン</h3>
+          <p>無料でOK。会社のMicrosoftアカウントを持っている方は、それでサインインするとデータ保護つきに</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="stepnum">3</div>
+        <div>
+          <h3>日本語で話しかける</h3>
+          <p>設定は不要。最初から自然な日本語で答えてくれます</p>
+        </div>
+      </div>
+    </div>
+    <div class="pointbar">
+      <span class="tag">POINT</span>
+      <span>最初のおすすめは、Edgeで長い記事を開いて「このページを3行で要約して」。文字入力ほぼゼロで実力を体感できます</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 18. 会話例 -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第3部　今日から仕事で使いこなす</div>
+    <h1 class="slide-title">実際の会話はこんな感じ</h1>
+    <p class="lede">例：Excelの「あれ、どうやるんだっけ？」を隣の席に聞く感覚で</p>
+    <div class="chat">
+      <div class="msg user">
+        <span class="note">スクショを貼って聞いてもOK →</span>
+        <div class="bubble">Excelで月ごとの売上表を作ってる。前月比（％）を出すにはどうすればいい？</div>
+      </div>
+      <div class="msg ai">
+        <div class="bubble">「前月比は（今月 − 前月）÷ 前月 で計算できます。<br>① C3セルに <b>=(B3-B2)/B2</b> と入力 → ② 下までコピー → ③ ホームタブの「%」で表示を整えます」</div>
+        <span class="note">← 手順を1つずつ教えてくれる</span>
+      </div>
+      <div class="msg user">
+        <div class="bubble">マイナスのときだけ赤字にしたい</div>
+      </div>
+      <div class="msg ai">
+        <div class="bubble">「条件付き書式を使いましょう。対象のセルを選択 → ホームタブ「条件付き書式」→「セルの強調表示ルール」→「指定の値より小さい」で 0 を指定し、赤い文字を選べば完成です」</div>
+        <span class="note">← 会話で何度でも深掘りできる</span>
+      </div>
+    </div>
+    <div class="pointbar" style="bottom:30px">
+      <span class="tag">POINT</span>
+      <span>検索と違って「自分の状況のまま」聞けるのが強み。うまくいかなければ「エラーが出た」とそのまま相談を続けましょう</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 19. 例文集 -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第3部　今日から仕事で使いこなす</div>
+    <h1 class="slide-title">Copilotが光る頼み方 例文集</h1>
+    <p class="lede">まずは真似から。そのまま打ち込めばOKです</p>
+    <div class="plist">
+      <div class="prow">
+        <span class="ptag c-blue">書く</span>
+        <span class="ptext">「取引先への納期遅延のお詫びメールを、誠実なトーンで書いて」</span>
+      </div>
+      <div class="prow">
+        <span class="ptag c-teal">聞く</span>
+        <span class="ptext">「Excelで重複しているデータを見つけて色を付ける方法を、手順つきで教えて」</span>
+      </div>
+      <div class="prow">
+        <span class="ptag c-violet">まとめる</span>
+        <span class="ptext">「（Edgeで記事やPDFを開いて）このページの要点を3つにまとめて」</span>
+      </div>
+      <div class="prow">
+        <span class="ptag c-amber">調べる</span>
+        <span class="ptext">「インボイス制度の最近の変更点を、出典リンクつきで教えて」</span>
+      </div>
+      <div class="prow">
+        <span class="ptag c-blue">描く</span>
+        <span class="ptext">「社内報の表紙用に、秋の読書をテーマにした明るいイラストを作って」</span>
+      </div>
+    </div>
+    <div class="pointbar" style="bottom:30px">
+      <span class="tag">POINT</span>
+      <span>共通点は「いつもの仕事のすぐ隣で頼む」こと。アプリを切り替えず、その場で聞けるのがCopilot流です</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 20. 4つのAI総まとめ -->
+<section class="slide">
+  <div class="blob" style="width:220px;height:220px;top:-80px;right:-70px"></div>
+  <div class="content">
+    <div class="eyebrow">第3部　今日から仕事で使いこなす</div>
+    <h1 class="slide-title">シリーズ総まとめ ── 4つのAI、こう使い分ける</h1>
+    <p class="lede">優劣ではなく「持ち味」の違い。全部無料で始められます</p>
+    <table class="cmp">
+      <tr>
+        <td><span class="dot" style="background:#12a58c"></span>ChatGPT</td>
+        <td class="role">万能の相談役</td>
+        <td>アイデア出し・画像生成・音声会話。迷ったらまずこれ</td>
+      </tr>
+      <tr>
+        <td><span class="dot" style="background:#c4622d"></span>Claude</td>
+        <td class="role">文章の職人</td>
+        <td>長い資料の読み込みと、そのまま出せる品質の文章づくり</td>
+      </tr>
+      <tr>
+        <td><span class="dot" style="background:#4285f4"></span>Gemini</td>
+        <td class="role">生活の相棒</td>
+        <td>スマホ・カメラ・Gmail連携。日常の「今ここ」に強い</td>
+      </tr>
+      <tr class="hl">
+        <td><span class="dot" style="background:#0f6cbd"></span>Copilot</td>
+        <td class="role">職場の同僚</td>
+        <td>Word・Excel・Windowsの中で働く。会社でも安心して使える</td>
+      </tr>
+    </table>
+    <div class="pointbar" style="bottom:30px">
+      <span class="tag">POINT</span>
+      <span>「日常の相談はChatGPT、長文はClaude、スマホではGemini、会社のパソコンではCopilot」── これがシリーズの結論です</span>
+    </div>
+  </div>
+  <div class="bottombar"></div>
+</section>
+
+<!-- 21. まとめ -->
+<section class="slide final">
+  <div class="circle" style="position:absolute;border-radius:50%;width:280px;height:280px;background:#0f6cbd;top:-100px;right:-70px;opacity:.7"></div>
+  <div class="circle" style="position:absolute;border-radius:50%;width:160px;height:160px;background:#e8a33d;bottom:-50px;right:200px;opacity:.85"></div>
+  <div class="content">
+    <h1>まとめ ── 今日、覚えておくこと</h1>
+    <p class="lead">Copilotは、いつもの仕事道具に乗り込んでくれる「頼れる副操縦士」。<br>操縦士は、これからもあなたです。</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Copilotとは</h3>
+        <p>Microsoft製の対話型AI。Windows・Edge・Officeの中で働き、無料で今日から使える</p>
+      </div>
+      <div class="card">
+        <h3>付き合い方</h3>
+        <p>面倒な作業は任せて、最終チェックと判断は自分。答えの確認はどのAIでも共通ルール</p>
+      </div>
+    </div>
+    <div class="todo">
+      <span class="l">今日やること</span>
+      <span class="t">Copilotを開いて、Excelや文書の「困りごと」をひとつ聞いてみる</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
