@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>AI用語ハンドブック</title>
+<style>
+  :root{
+    --ink:#171B36; --brand:#4B4BC8; --brand-d:#33338F; --accent:#0E8C7E;
+    --gold:#B8801F; --tint:#F2F2FC; --line:#DEDFF2; --body:#2B3050; --mute:#767D9C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+    font-size:9.4pt; line-height:1.78; color:var(--body);
+    font-feature-settings:"palt" 1; text-align:justify;
+  }
+  @page{ size:A4; margin:19mm 17mm 16mm; }
+
+  /* ===== 表紙 ===== */
+  .cover{
+    height:262mm; background:var(--ink); color:#fff; margin:0;
+    padding:48mm 20mm 0; position:relative; overflow:hidden; break-after:page;
+  }
+  .cover .b1{position:absolute;width:120mm;height:120mm;border-radius:50%;
+    background:var(--brand);right:-40mm;top:-45mm}
+  .cover .b2{position:absolute;width:70mm;height:70mm;border-radius:50%;
+    background:var(--accent);left:-28mm;bottom:-30mm}
+  .cover .in{position:relative;z-index:2}
+  .cover .chip{display:inline-block;border:1px solid rgba(255,255,255,.35);color:#D5D5FA;
+    font-size:9pt;font-weight:700;letter-spacing:.1em;padding:2.4mm 6mm;border-radius:9mm;margin-bottom:12mm}
+  .cover h1{font-size:34pt;font-weight:700;line-height:1.28;letter-spacing:.01em}
+  .cover .sub{font-size:13pt;color:#B9BEE4;margin-top:7mm;line-height:1.8}
+  .cover .meta{position:absolute;left:20mm;bottom:22mm;z-index:2;font-size:9.5pt;
+    color:#9AA0CB;line-height:2}
+  .cover .meta b{color:#fff;font-weight:700}
+  .cover .cnt{position:absolute;right:20mm;bottom:22mm;z-index:2;text-align:right}
+  .cover .cnt .n{font-size:40pt;font-weight:700;color:var(--gold);line-height:1}
+  .cover .cnt .l{font-size:9.5pt;color:#9AA0CB;letter-spacing:.14em;margin-top:1mm}
+
+  /* ===== 共通見出し ===== */
+  h2.ch{
+    break-before:page; font-size:17pt; font-weight:700; color:var(--ink);
+    padding-bottom:3.5mm; margin-bottom:2mm; border-bottom:2.4pt solid var(--brand);
+    display:flex; align-items:baseline; gap:5mm; line-height:1.3;
+  }
+  h2.ch .no{font-size:9.5pt;font-weight:700;color:#fff;background:var(--brand);
+    padding:1.4mm 3.4mm;border-radius:1.6mm;letter-spacing:.05em;flex-shrink:0}
+  h2.ch .cnt{margin-left:auto;font-size:9pt;font-weight:700;color:var(--mute)}
+  .chlead{font-size:9.6pt;color:var(--mute);margin-bottom:6.5mm;line-height:1.75}
+  h2.plain{break-before:page;font-size:17pt;font-weight:700;color:var(--ink);
+    padding-bottom:3.5mm;margin-bottom:5mm;border-bottom:2.4pt solid var(--brand)}
+  h3.grp{font-size:10pt;font-weight:700;color:var(--brand);margin:1mm 0 4mm;
+    padding-left:2.6mm;border-left:2.6pt solid var(--brand)}
+
+  /* ===== 用語エントリ ===== */
+  .t{break-inside:avoid; margin-bottom:5.6mm; padding-bottom:5.2mm; border-bottom:.5pt dotted #D2D5EA}
+  .t:last-child{border-bottom:none}
+  .t h3{font-size:12pt;font-weight:700;color:var(--ink);line-height:1.4;
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:0 3.2mm;margin-bottom:1.6mm}
+  .t h3 .sub{font-size:8.6pt;font-weight:400;color:var(--mute);letter-spacing:.01em}
+  .t h3 .lv{font-size:7.4pt;font-weight:700;color:#fff;background:var(--brand);
+    padding:.7mm 2.4mm;border-radius:1mm;letter-spacing:.06em;margin-left:auto;flex-shrink:0}
+  .t h3 .lv.v2{background:var(--accent)}
+  .t h3 .lv.v3{background:var(--gold)}
+  .t .dl{font-size:9.8pt;font-weight:700;color:var(--brand-d);margin-bottom:1.8mm;line-height:1.6}
+  .t p{margin-bottom:1.5mm}
+  .t .fld{font-size:9pt;color:#4A5074;background:var(--tint);border-radius:1.4mm;
+    padding:2.2mm 3.4mm;margin-top:2.4mm;line-height:1.7}
+  .t .fld b{color:var(--accent);font-weight:700;margin-right:2.6mm}
+  .t .rel{font-size:8.6pt;color:var(--mute);margin-top:1.8mm;margin-bottom:0}
+  .t .rel b{color:#9298B6;font-weight:700;margin-right:2mm}
+  .t .frm{font-size:9pt;color:#3E4468;background:#fff;border:.6pt solid var(--line);
+    border-radius:1.4mm;padding:2.2mm 3.4mm;margin-top:2.4mm;line-height:1.7}
+  .t .frm b{color:var(--brand);font-weight:700;margin-right:2.6mm}
+
+  /* ===== はじめに ===== */
+  .lede{font-size:11pt;line-height:1.95;color:var(--ink);margin-bottom:7mm}
+  .howto{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:6mm 0}
+  .howto .c{background:var(--tint);border-radius:2mm;padding:4.4mm 5mm}
+  .howto .c h4{font-size:10.4pt;font-weight:700;color:var(--ink);margin-bottom:2mm}
+  .howto .c p{font-size:9.2pt;color:#5A6084;line-height:1.75}
+  .legend{border:.8pt solid var(--line);border-radius:2mm;padding:5mm 5.6mm;margin-top:5mm}
+  .legend h4{font-size:10.4pt;font-weight:700;color:var(--ink);margin-bottom:3.4mm}
+  .legend table{width:100%;border-collapse:collapse;font-size:9.2pt}
+  .legend td{padding:1.8mm 0;vertical-align:top;border-bottom:.4pt dotted #DCDEEE}
+  .legend tr:last-child td{border-bottom:none}
+  .legend td.k{width:26mm;font-weight:700;color:var(--brand-d)}
+  .badge{font-size:7.4pt;font-weight:700;color:#fff;background:var(--brand);
+    padding:.7mm 2.4mm;border-radius:1mm;letter-spacing:.06em}
+  .badge.v2{background:var(--accent)} .badge.v3{background:var(--gold)}
+
+  /* ===== 目次 ===== */
+  .toc{margin-top:1mm}
+  .toc .row{display:flex;align-items:baseline;gap:3mm;padding:2.6mm 0;
+    border-bottom:.4pt dotted #D5D8EC}
+  .toc .row .no{font-size:8.6pt;font-weight:700;color:#fff;background:var(--brand);
+    width:9mm;text-align:center;padding:.8mm 0;border-radius:1.2mm;flex-shrink:0}
+  .toc .row .nm{font-size:10.6pt;font-weight:700;color:var(--ink);flex-shrink:0}
+  .toc .row .ds{font-size:8.8pt;color:var(--mute);flex-shrink:1;overflow:hidden}
+  .toc .row .dots{flex:1;border-bottom:.5pt dotted #B8BCD4;margin:0 2mm;transform:translateY(-1mm)}
+  .toc .row .pg{font-size:10pt;font-weight:700;color:var(--brand-d);
+    font-variant-numeric:tabular-nums;width:8mm;text-align:right;flex-shrink:0}
+  .toc .row.sub .no{background:#B9BCD8}
+  .toc .row.sub .nm{font-size:10pt;font-weight:400;color:var(--body)}
+
+  /* ===== 略語表 ===== */
+  table.abbr{width:100%;border-collapse:collapse;font-size:9pt}
+  table.abbr th{background:var(--ink);color:#fff;font-size:8.8pt;font-weight:700;
+    text-align:left;padding:2.4mm 3mm}
+  table.abbr td{padding:2.1mm 3mm;border-bottom:.4pt solid #E4E6F4;vertical-align:top;line-height:1.6}
+  table.abbr tr:nth-child(even) td{background:#FAFAFE}
+  table.abbr td.a{width:26mm;font-weight:700;color:var(--brand-d)}
+  table.abbr td.f{width:62mm;color:var(--mute);font-size:8.4pt}
+
+  /* ===== 索引 ===== */
+  .idx{column-count:3;column-gap:7mm;font-size:8.8pt;margin-top:2mm}
+  .idx .hd{font-size:9.6pt;font-weight:700;color:#fff;background:var(--brand);
+    padding:1mm 2.6mm;border-radius:1.2mm;margin:3mm 0 1.8mm;break-after:avoid;break-inside:avoid}
+  .idx .hd:first-child{margin-top:0}
+  .idx .e{display:block;padding:.85mm 0 .85mm 4mm;text-indent:-4mm;
+    break-inside:avoid;line-height:1.5;color:#3B4166}
+  .idx .e .p{font-weight:700;color:var(--brand-d);font-variant-numeric:tabular-nums;margin-left:1.4mm}
+
+  /* ===== 奥付 ===== */
+  .colo{break-before:page;border:.8pt solid var(--line);border-radius:2mm;
+    padding:7mm 8mm;margin-top:4mm;font-size:9.2pt;line-height:1.9;color:#4A5074}
+  .colo h4{font-size:11pt;color:var(--ink);margin-bottom:3.4mm}
+  .note{background:#FFF8EC;border-left:3pt solid var(--gold);border-radius:0 1.6mm 1.6mm 0;
+    padding:4mm 5mm;font-size:9.2pt;line-height:1.8;color:#5A4A28;margin-top:5mm}
+  .note b{color:#8A6414}
+</style>
+</head>
+<body>
+
+<!-- ============ 表紙 ============ -->
+<div class="cover">
+  <div class="b1"></div><div class="b2"></div>
+  <div class="in">
+    <span class="chip">AIセミナーシリーズ 副読本</span>
+    <h1>AI用語<br>ハンドブック</h1>
+    <div class="sub">基礎から技術用語まで、仕事で出会う言葉を一冊に。</div>
+  </div>
+  <div class="meta"><b>対象</b>　AIを業務で使う方・導入を検討する方<br><b>形式</b>　A4／索引つきリファレンス</div>
+  <div class="cnt"><div class="n">123</div><div class="l">TERMS</div></div>
+</div>
+
+<!-- ============ はじめに ============ -->
+<h2 class="plain">はじめに ── この資料の使い方</h2>
+
+<p class="lede">AIの話がむずかしく感じる原因の多くは、技術そのものではなく<b>言葉</b>にあります。
+「RAG」「トークン」「蒸留」といった単語が説明なしで飛び交うため、話の輪郭がつかめない。
+この資料は、その言葉の壁だけを取り除くために作りました。全123語を10章に分け、
+どの語も「一言でいうと」から読み始められる形にしています。</p>
+
+<div class="howto">
+  <div class="c">
+    <h4>通しで読む場合</h4>
+    <p>第1章から順に読むと、AIの仕組みが外側から内側へ向かって理解できる並びにしています。
+    第1〜2章だけでも、ニュース記事はほぼ読めるようになります。</p>
+  </div>
+  <div class="c">
+    <h4>辞書として引く場合</h4>
+    <p>巻末に五十音・アルファベット順の索引があります。会議中に出た言葉をその場で引く、
+    という使い方を想定してページ番号を振っています。</p>
+  </div>
+  <div class="c">
+    <h4>難易度で絞る場合</h4>
+    <p>全用語に <span class="badge">基礎</span> <span class="badge v2">実務</span>
+    <span class="badge v3">技術</span> の3段階を付けました。まずは <span class="badge">基礎</span>
+    だけを拾い読みするのが最短です。</p>
+  </div>
+  <div class="c">
+    <h4>社内で配る場合</h4>
+    <p>第10章「リスクとガバナンス」だけを抜き出して、AI利用ルールの説明資料に添える使い方もできます。
+    事故の型はこの章にまとまっています。</p>
+  </div>
+</div>
+
+<div class="legend">
+  <h4>本文の読み方（凡例）</h4>
+  <table>
+    <tr><td class="k">見出し語</td><td>用語名のあとに、英語表記または日本語の読みを併記しています。</td></tr>
+    <tr><td class="k">難易度</td><td><span class="badge">基礎</span> 全員が知っておきたい語
+      <span class="badge v2">実務</span> 導入・運用の判断に関わる語
+      <span class="badge v3">技術</span> 開発者や技術記事で出会う語</td></tr>
+    <tr><td class="k">太字の一行</td><td>その用語の「一言でいうと」。時間がないときはここだけ読めば足ります。</td></tr>
+    <tr><td class="k">現場では</td><td>その言葉を知っていると、仕事のうえで何が変わるかを書いています。</td></tr>
+    <tr><td class="k">具体例</td><td>白い囲みは、数値例やたとえ話など理解を助ける補足です。</td></tr>
+    <tr><td class="k">関連</td><td>あわせて引くと理解が深まる語を示しています。</td></tr>
+  </table>
+</div>
+
+<div class="note"><b>ご注意 </b>AIは用語の意味も相場も動きの速い分野です。特に第8章（評価）・第9章（運用とコスト）・
+第10章（規制）の内容は、実際の判断に使う前に最新の状況をご確認ください。
+本書に登場する製品名・サービス名は、各社の商標または登録商標です。</div>
+
+<!--TOC-->
+
+<!-- ============ 第1章 ============ -->
+<h2 class="ch"><span class="no">第1章</span>AIの基礎概念<span class="cnt">12語</span></h2>
+<p class="chlead">まず、大きな言葉から順に整理します。AI・機械学習・ディープラーニング・生成AIは
+並列の言葉ではなく、大きい順に入れ子になった関係です。ここを取り違えると、以降の話がすべてぼやけます。</p>
+
+<div class="t" data-yomi="エーアイ">
+  <h3>AI（人工知能）<span class="sub">Artificial Intelligence</span><span class="lv">基礎</span></h3>
+  <p class="dl">人間の知的な作業を機械が代わりにこなす技術の総称</p>
+  <p>いちばん外側にある広い言葉で、特定の技術を指しません。ルールを人が全部書き込む方式（ルールベース）も、
+  データから学ぶ方式（機械学習）も、どちらもAIに含まれます。範囲が広いぶん、「AI」とだけ言われた時点では
+  中身が何ひとつ決まっていない、という点に注意が必要です。</p>
+  <p class="fld"><b>現場では</b>「AIを導入する」という提案を受けたら、必ず「どの技術で、何を判断させるのか」まで
+  分解して確認します。ここを詰めないまま進む案件は、たいてい期待値がずれます。</p>
+  <p class="rel"><b>関連</b>機械学習 / 生成AI / 基盤モデル</p>
+</div>
+
+<div class="t" data-yomi="キカイガクシユウ">
+  <h3>機械学習<span class="sub">Machine Learning／ML</span><span class="lv">基礎</span></h3>
+  <p class="dl">大量のデータから規則性を「自分で見つける」仕組み</p>
+  <p>人がルールを一つずつ書くのではなく、データを見せて傾向をつかませる方法です。AIを実現する代表的な手段で、
+  実は何十年も前から実用化されています。学習の与え方によって、正解つきデータで学ぶ教師あり学習、
+  正解なしで構造を見つける教師なし学習、試行錯誤で報酬を最大化する強化学習に分かれます。</p>
+  <p class="fld"><b>現場では</b>迷惑メール判定、需要予測、与信スコアリングなどは、生成AIブーム以前から
+  この技術で動いています。「うちにAIはない」と思っている会社にも、たいていどこかに入っています。</p>
+  <p class="rel"><b>関連</b>教師あり学習 / ディープラーニング / 汎化と過学習</p>
+</div>
+
+<div class="t" data-yomi="テイイフラーニンク">
+  <h3>ディープラーニング（深層学習）<span class="sub">Deep Learning／DL</span><span class="lv">基礎</span></h3>
+  <p class="dl">ニューラルネットワークを何層にも深く重ねた、機械学習の強力版</p>
+  <p>脳の神経回路を模した構造を多層に積み重ねる方法です。層が深いほど複雑な特徴を段階的に捉えられるため、
+  画像認識や翻訳の精度を一気に引き上げ、現在のAIブームの出発点になりました。従来は人間が設計していた
+  「どこに注目するか」という特徴量を、モデル自身が学習の中で獲得できる点が最大の転換点でした。</p>
+  <p class="fld"><b>現場では</b>「深い」は層が多いという意味であって、高度・難解という意味ではありません。
+  ここを比喩として受け取ると、説明が全体的にぼやけます。</p>
+  <p class="rel"><b>関連</b>ニューラルネットワーク / パラメータ / Transformer</p>
+</div>
+
+<div class="t" data-yomi="ニユーラルネツトワーク">
+  <h3>ニューラルネットワーク<span class="sub">Neural Network／NN</span><span class="lv v3">技術</span></h3>
+  <p class="dl">数式化した「神経細胞」をつないで計算する仕組み</p>
+  <p>入力に重みを掛けて足し合わせ、しきい値のような関数を通して次の層へ渡す ── これを繰り返す構造です。
+  実際の脳とは仕組みが大きく異なりますが、単純な計算素子を大量につなぐと複雑な判断ができる、
+  という発想は共通しています。この重みこそが、学習で調整される「パラメータ」の正体です。</p>
+  <p class="fld"><b>現場では</b>AIの中身を説明するとき、「巨大な計算式のかたまり」と言い換えると
+  技術者以外にも伝わります。魔法でも思考でもなく、掛け算と足し算の集積です。</p>
+  <p class="rel"><b>関連</b>パラメータ / 損失関数と勾配降下法</p>
+</div>
+
+<div class="t" data-yomi="セイセイエーアイ">
+  <h3>生成AI<span class="sub">Generative AI</span><span class="lv">基礎</span></h3>
+  <p class="dl">文章・画像・音声などを「新しく作り出す」AI</p>
+  <p>分類や予測をするだけの従来型AIと違い、学習した傾向をもとに、これまで存在しなかった出力を生み出せます。
+  「正解を当てる」のではなく「もっともらしいものを作る」性質のため、便利さと危うさが同じ根から生まれます。
+  ハルシネーションが避けられないのも、この性質の裏返しです。</p>
+  <p class="fld"><b>現場では</b>検索は「探す」、生成AIは「作る」。この一線が使い分けの起点になります。
+  事実を探しているのに生成AIに丸投げすると、事故が起きやすくなります。</p>
+  <p class="rel"><b>関連</b>LLM / 拡散モデル / ハルシネーション</p>
+</div>
+
+<div class="t" data-yomi="エルエルエム">
+  <h3>LLM（大規模言語モデル）<span class="sub">Large Language Model</span><span class="lv">基礎</span></h3>
+  <p class="dl">言葉を扱う生成AIの本体</p>
+  <p>膨大な文章を学習し、「次に来る言葉」を高い精度で予測し続けることで会話が成立しています。
+  意味を理解しているというより、統計的にもっともらしい続きを選び続けている、と捉えると挙動が読めます。
+  ChatGPT・Claude・Geminiなどのサービスは、このLLMを対話用に整えて使いやすくしたものです。</p>
+  <p class="fld"><b>現場では</b>「なぜ自信満々に間違えるのか」の答えがここにあります。
+  予測機である以上、知らないことも「もっともらしい形」で埋めてしまいます。</p>
+  <p class="rel"><b>関連</b>Transformer / 自己回帰生成 / ハルシネーション</p>
+</div>
+
+<div class="t" data-yomi="キハンモテル">
+  <h3>基盤モデル<span class="sub">Foundation Model</span><span class="lv v2">実務</span></h3>
+  <p class="dl">幅広い用途に転用できる、土台となる大規模モデル</p>
+  <p>特定の作業のために作るのではなく、大量の汎用データで学習しておき、あとから用途に応じて調整して使う
+  前提のモデルを指します。1つの土台から要約・翻訳・分類・コード生成まで賄えるようになったことが、
+  AI活用のコスト構造を大きく変えました。</p>
+  <p class="fld"><b>現場では</b>「用途ごとにAIを作る」時代から「共通の土台に指示を出す」時代へ。
+  自社専用モデルを作る前に、既存の基盤モデル＋工夫で足りないかを先に検討するのが定石です。</p>
+  <p class="rel"><b>関連</b>事前学習 / ファインチューニング / RAG</p>
+</div>
+
+<div class="t" data-yomi="モテル">
+  <h3>モデル<span class="sub">Model</span><span class="lv">基礎</span></h3>
+  <p class="dl">学習を終えたAIの「頭脳」ひとつ分</p>
+  <p>学習の成果が数値の集まりとして固定されたもので、実体としては巨大なファイルです。
+  同じサービス名でも、選ぶモデルによって賢さ・速さ・料金が変わります。世代が上がるたびに新しい名前が付き、
+  同じ世代の中でも大・中・小のサイズが用意されるのが一般的です。</p>
+  <p class="fld"><b>現場では</b>「ChatGPTが賢くなった」ではなく「どのモデルを使っているか」で会話すると、
+  検証や比較が正確になります。社内で結果が食い違う原因の多くはモデル違いです。</p>
+  <p class="rel"><b>関連</b>パラメータ / モデルルーティング / モデルカード</p>
+</div>
+
+<div class="t" data-yomi="ハラメータ">
+  <h3>パラメータ／重み<span class="sub">Parameter / Weight</span><span class="lv v3">技術</span></h3>
+  <p class="dl">学習によって調整される、モデル内部の無数の「つまみ」</p>
+  <p>ニューラルネットワークの各接続の強さを表す数値です。70Bなら700億個。学習とは、この数値を
+  少しずつ動かして誤差を小さくしていく作業にほかなりません。多いほど表現力は高まりますが、
+  近年は数の勝負から、学習データの質や構造の工夫へ軸足が移っています。</p>
+  <p class="frm"><b>目安</b>B＝Billion（10億）。7B前後なら手元のPCでも動かせる規模、70Bで業務用サーバー級、
+  数千億規模になると大規模なGPUクラスタが前提になります。</p>
+  <p class="rel"><b>関連</b>量子化 / VRAM / スケーリング則</p>
+</div>
+
+<div class="t" data-yomi="スイロン">
+  <h3>推論（インファレンス）<span class="sub">Inference</span><span class="lv v2">実務</span></h3>
+  <p class="dl">学習済みモデルを実際に動かして答えを出す処理</p>
+  <p>AIの計算には「学習（training）」と「推論（inference）」の2つがあり、日々の利用はすべて推論です。
+  学習は一度きりの巨大な投資、推論は使うたびに発生するランニングコスト、という違いがあります。
+  APIの料金も、応答の速さも、この推論の話です。</p>
+  <p class="fld"><b>現場では</b>コスト試算のときは「学習費用」と「推論費用」を必ず分けます。
+  既製モデルを使う限り、効いてくるのはほぼ推論費用のほうです。</p>
+  <p class="rel"><b>関連</b>トークン課金 / レイテンシとTTFT / GPU</p>
+</div>
+
+<div class="t" data-yomi="キヨウシアリカクシユウ">
+  <h3>教師あり学習／教師なし学習／強化学習<span class="sub">Supervised / Unsupervised / Reinforcement</span><span class="lv v3">技術</span></h3>
+  <p class="dl">学習データの与え方による、3つの基本的な分類</p>
+  <p>正解ラベル付きのデータで学ぶのが教師あり学習、正解なしでデータの構造そのものを掴むのが教師なし学習、
+  行動の結果に報酬を与えて試行錯誤させるのが強化学習です。LLMは、大量の文章から次の語を当てる
+  自己教師あり学習で土台を作り、そのあと強化学習で人間の好みに合わせる、という組み合わせで作られます。</p>
+  <p class="rel"><b>関連</b>事前学習 / RLHF / 報酬モデル</p>
+</div>
+
+<div class="t" data-yomi="ハンカトカカクシユウ">
+  <h3>汎化と過学習<span class="sub">Generalization / Overfitting</span><span class="lv v3">技術</span></h3>
+  <p class="dl">未知のデータにも通用するか、教材を丸暗記しただけか</p>
+  <p>学習データにない場面でも正しく働く能力が汎化、学習データに合わせ込みすぎて応用が利かなくなった状態が
+  過学習です。過学習したモデルは、手元のテストでは高得点なのに本番でまるで使えない、という形で表面化します。
+  AIの「精度99%」という数字を鵜呑みにできない理由のひとつです。</p>
+  <p class="fld"><b>現場では</b>精度を報告されたら「どのデータで測ったか」を必ず聞きます。
+  学習に使ったデータで測った精度には、意味がありません。</p>
+  <p class="rel"><b>関連</b>データコンタミネーション / ベンチマーク</p>
+</div>
