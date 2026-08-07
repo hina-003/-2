@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>AI用語まるわかり辞典</title>
+<style>
+  :root{
+    --ink:#171B36;
+    --brand:#5B5BD6;
+    --brand-deep:#3B3BA8;
+    --accent:#0F9E8E;
+    --gold:#DB9B2E;
+    --tint:#F0F0FE;
+    --line:#E1E2F4;
+    --text:#2A3054;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+    color:var(--text);background:#8C8FA8;font-feature-settings:"palt" 1;
+  }
+  .slide{
+    position:relative;width:1280px;height:720px;overflow:hidden;
+    background:#fff;margin:0 auto 24px;padding:54px 64px 0;
+    page-break-after:always;break-after:page;
+  }
+  .slide:last-child{page-break-after:auto;break-after:auto}
+
+  .blob{position:absolute;border-radius:50%;z-index:0}
+  .light .blob-a{width:300px;height:300px;right:-90px;top:-120px;background:var(--tint)}
+  .light .blob-b{width:230px;height:230px;left:-120px;bottom:-110px;background:#EDEDFB}
+  .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+
+  .eyebrow{font-size:15px;font-weight:700;color:var(--brand);letter-spacing:.06em;margin-bottom:9px}
+  h1.title{font-size:41px;font-weight:700;color:var(--ink);letter-spacing:.01em;line-height:1.25}
+  .lead{font-size:16px;color:#98A0BA;margin-top:12px}
+
+  /* ---------- 用語カード ---------- */
+  .terms{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  .term{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:20px 25px;min-height:230px;
+    box-shadow:0 2px 10px rgba(40,40,120,.05);
+  }
+  .term .th{display:flex;align-items:center;gap:11px;margin-bottom:9px}
+  .term .tno{
+    width:27px;height:27px;border-radius:8px;background:var(--brand);color:#fff;
+    font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .term .tn{font-size:20px;font-weight:700;color:var(--ink);line-height:1.25}
+  .term .te{font-size:11.5px;color:#A2A9C2;letter-spacing:.02em;margin-top:3px}
+  .term .tl{font-size:14.5px;font-weight:700;color:var(--brand);margin-bottom:9px;line-height:1.5}
+  .term p{font-size:13px;line-height:1.85;color:#787FA0}
+  .term .eg{
+    margin-top:11px;padding-top:10px;border-top:1px dashed #E4E6F5;
+    font-size:12.5px;line-height:1.65;color:#5A6183;
+  }
+  .term .eg b{color:var(--accent);font-weight:700;margin-right:9px}
+  .term.wide{grid-column:span 2;min-height:0}
+
+  /* ---------- ポイント帯 ---------- */
+  .point{
+    margin-top:auto;margin-bottom:50px;background:var(--tint);border-radius:12px;
+    padding:22px 26px;display:flex;align-items:center;gap:18px;font-size:14.5px;color:#3F456A;
+  }
+  .point b{color:var(--brand);font-weight:700;letter-spacing:.1em;font-size:13px;flex-shrink:0}
+  .note{margin-top:auto;margin-bottom:30px;font-size:12px;color:#98A0BA;line-height:1.7}
+
+  /* ---------- 暗い面 ---------- */
+  .dark{background:var(--ink);color:#fff}
+  .dark .blob-1{width:330px;height:330px;right:-70px;top:-130px;background:var(--brand)}
+  .dark .blob-2{width:210px;height:210px;left:-90px;bottom:-90px;background:var(--accent)}
+  .dark .blob-3{width:150px;height:150px;right:120px;bottom:-60px;background:var(--brand-deep)}
+
+  /* ---------- 表紙 ---------- */
+  .cover{padding:0}
+  .cover .inner{justify-content:center;padding:0 92px}
+  .chip-top{
+    display:inline-block;background:rgba(255,255,255,.13);color:#CFCFFA;
+    font-size:14px;font-weight:700;letter-spacing:.08em;
+    padding:9px 22px;border-radius:22px;margin-bottom:26px;width:fit-content;
+  }
+  .cover .kicker{font-size:26px;font-weight:700;color:#E8E8FF;margin-bottom:14px}
+  .cover h1{font-size:70px;font-weight:700;color:#fff;line-height:1.15}
+  .cover .sub{font-size:17px;color:#ABB0D4;margin-top:30px;line-height:1.8}
+  .mark{
+    position:absolute;right:118px;top:212px;width:126px;height:126px;border-radius:50%;
+    background:#fff;display:flex;align-items:center;justify-content:center;z-index:3;
+  }
+  .mark svg{width:64px;height:64px;stroke:var(--brand);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- 章扉 ---------- */
+  .sec .inner{justify-content:center;padding-bottom:40px}
+  .sec .num{font-size:104px;font-weight:700;color:var(--gold);line-height:.9;margin-bottom:22px}
+  .sec h1{font-size:45px;font-weight:700;color:#fff}
+  .sec .lead{color:#8F95BC;margin-top:16px;font-size:16px}
+  .chips{display:flex;gap:13px;margin-top:50px;flex-wrap:wrap;max-width:1050px}
+  .chips span{background:rgba(255,255,255,.09);color:#C8CCEC;font-size:14px;padding:11px 26px;border-radius:22px}
+
+  /* ---------- 目次 ---------- */
+  .toc-row{
+    display:flex;align-items:center;gap:20px;background:var(--tint);
+    border-radius:12px;padding:19px 26px;margin-bottom:13px;
+  }
+  .toc-row .ico{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;
+    font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .toc-row .ico.alt{background:var(--accent)}
+  .toc-row .ico.gold{background:var(--gold)}
+  .toc-row .ico.deep{background:var(--brand-deep)}
+  .toc-row .t{font-size:19px;font-weight:700;color:var(--ink);flex-shrink:0}
+  .toc-row .c{font-size:13px;font-weight:700;color:var(--brand);background:#fff;
+    padding:5px 13px;border-radius:12px;flex-shrink:0}
+  .toc-row .d{margin-left:auto;font-size:13px;color:#8A91AB;text-align:right}
+
+  /* ---------- 使い方カード ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:34px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 22px;
+    text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 2px 10px rgba(40,40,120,.05);
+  }
+  .card .ico{width:56px;height:56px;border-radius:50%;margin:0 auto 16px;background:var(--brand);
+    display:flex;align-items:center;justify-content:center}
+  .card .ico.alt{background:var(--accent)}
+  .card .ico.gold{background:var(--gold)}
+  .card .ico svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:19px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px}
+  .card p{font-size:13.5px;line-height:1.85;color:#787FA0}
+
+  /* ---------- 10語まとめ ---------- */
+  .ten{display:grid;grid-template-columns:repeat(5,1fr);gap:17px;margin-top:36px}
+  .ten .t{
+    background:var(--tint);border-radius:12px;padding:22px 14px;text-align:center;min-height:176px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .ten .t .n{
+    width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;
+    font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    margin:0 auto 13px;
+  }
+  .ten .t .w{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:9px;line-height:1.3}
+  .ten .t .m{font-size:12px;line-height:1.7;color:#7B82A2}
+
+  /* ---------- 勘違い ---------- */
+  .miss{display:flex;flex-direction:column;gap:13px;margin-top:32px}
+  .miss .m{
+    display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);
+    border-radius:13px;padding:17px 24px;box-shadow:0 2px 8px rgba(40,40,120,.04);
+  }
+  .miss .x{font-size:14px;color:#C4514A;width:295px;flex-shrink:0;line-height:1.55}
+  .miss .x b{color:#C4514A;font-weight:700;margin-right:7px}
+  .miss .ar{color:#C3C8DC;font-size:16px;flex-shrink:0}
+  .miss .o{font-size:14px;color:#2A3054;line-height:1.55}
+  .miss .o b{color:var(--accent);font-weight:700;margin-right:7px}
+
+  /* ---------- 締め ---------- */
+  .close h1{color:#fff}
+  .close .msg{font-size:18px;line-height:1.95;color:#C6CAE8;margin-top:20px}
+  .close .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
+  .close .box{background:rgba(255,255,255,.07);border-radius:14px;padding:26px;min-height:196px}
+  .close .box .hd{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+  .close .box .bi{width:38px;height:38px;border-radius:50%;background:var(--gold);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center}
+  .close .box .bi svg{width:19px;height:19px;stroke:#171B36;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .close .box h4{font-size:17px;font-weight:700;color:#fff}
+  .close .box p{font-size:14px;line-height:1.9;color:#BCC1E2}
+  .close .last{
+    margin-top:auto;margin-bottom:54px;width:fit-content;background:var(--gold);color:#1C1503;
+    border-radius:12px;padding:20px 34px;font-size:18px;font-weight:700;
+  }
+
+  .cta{margin-top:38px}
+  .cta .field{background:var(--tint);border-radius:12px;padding:24px 30px;margin-bottom:16px}
+  .cta .field .lb{font-size:14px;font-weight:700;color:var(--brand);margin-bottom:10px}
+  .cta .field .vl{font-size:19px;color:#979EB8}
+
+  @page{size:1280px 720px;margin:0}
+  @media print{body{background:#fff}.slide{margin:0}}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. 表紙 ===== -->
+<section class="slide dark cover">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="mark">
+    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h7M8 11h4.5"/></svg>
+  </div>
+  <div class="inner">
+    <span class="chip-top">AIセミナー 別冊・保存版</span>
+    <div class="kicker">その言葉、なんとなくで流していませんか</div>
+    <h1>AI用語まるわかり辞典</h1>
+    <div class="sub">ニュースと会議に出てくる40語を、ひとことの説明つきで。</div>
+  </div>
+</section>
+
+<!-- ===== 2. はじめに ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">はじめに</div>
+    <h1 class="title">この資料の使い方</h1>
+    <div class="lead">通しで読んでも、辞書として引いてもいい形にしています</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h7M8 11h4.5"/></svg></div>
+        <h3>ひとことで分かる</h3>
+        <p>すべての用語に<br>「一言でいうと」を付けました。<br>まずそこだけ読めば十分です</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 4v10L12 21l-7.5-4V7z"/><path d="M12 12l7.5-5M12 12v9M12 12L4.5 7"/></svg></div>
+        <h3>仕事での意味まで書いた</h3>
+        <p>各項目の最後に<br>「現場ではこう効く」を追記。<br>知識を判断につなげます</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div>
+        <h3>5つの場面で分類</h3>
+        <p>基本／会話／使いこなし／<br>安全／ニュース。<br>必要な章から読めます</p>
+      </div>
+    </div>
+    <div class="point"><b>読み方</b>時間がない方は <b style="letter-spacing:0">p.19「まず覚える10語」</b> だけでもOK。この10語でAIの記事も会議もだいたい追えるようになります</div>
+  </div>
+</section>
+
+<!-- ===== 3. 目次 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">目次</div>
+    <h1 class="title">5つの場面別に、全40語</h1>
+    <div style="margin-top:34px">
+      <div class="toc-row"><div class="ico">1</div><div class="t">AIの土台になる言葉</div><div class="c">8語</div>
+        <div class="d">AI・機械学習・ディープラーニング・生成AI・LLM・モデル・学習データ・事前学習</div></div>
+      <div class="toc-row"><div class="ico alt">2</div><div class="t">AIと話すときの言葉</div><div class="c">8語</div>
+        <div class="d">プロンプト・トークン・コンテキスト・ハルシネーション・温度・推論モデル ほか</div></div>
+      <div class="toc-row"><div class="ico gold">3</div><div class="t">使いこなしの言葉</div><div class="c">8語</div>
+        <div class="d">RAG・マルチモーダル・AIエージェント・API・MCP・カスタムAI ほか</div></div>
+      <div class="toc-row"><div class="ico deep">4</div><div class="t">安全に使うための言葉</div><div class="c">8語</div>
+        <div class="d">オプトアウト・ローカルLLM・ガードレール・プロンプトインジェクション ほか</div></div>
+      <div class="toc-row"><div class="ico">5</div><div class="t">ニュースで見かける言葉</div><div class="c">8語</div>
+        <div class="d">パラメータ・GPU・ベンチマーク・スケーリング則・蒸留・AGI・AI法 ほか</div></div>
+    </div>
+    <div class="point"><b>巻末</b>p.19「まず覚える10語」／ p.20「よくある勘違い5つ」も用意しています</div>
+  </div>
+</section>
+
+<!-- ===== 4. 第1章 扉 ===== -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">1</div>
+    <h1>AIの土台になる言葉</h1>
+    <div class="lead">この8語の関係が見えると、あとの話がすべてつながります</div>
+    <div class="chips"><span>AI</span><span>機械学習</span><span>ディープラーニング</span><span>生成AI</span><span>LLM</span><span>モデル</span><span>学習データ</span><span>事前学習</span></div>
+  </div>
+</section>
+
+<!-- ===== 5. 第1章 前半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1章　AIの土台になる言葉</div>
+    <h1 class="title">「AI」の中身を、大きい順に分ける</h1>
+    <div class="lead">AI ＞ 機械学習 ＞ ディープラーニング ＞ 生成AI という入れ子になっています</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">01</div><div><div class="tn">AI（人工知能）</div><div class="te">Artificial Intelligence</div></div></div>
+        <div class="tl">人間の知的な作業を機械が代わりにこなす技術の総称</div>
+        <p>いちばん外側の広い言葉。今話題の生成AIは、そのAIという大きな箱の中の一分野にすぎません。範囲が広いぶん、言葉だけでは中身が決まりません。</p>
+        <div class="eg"><b>現場では</b>「AIを導入する」だけでは何も決まっていない。必ず「何のどの技術か」を確認する</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">02</div><div><div class="tn">機械学習</div><div class="te">Machine Learning</div></div></div>
+        <div class="tl">大量のデータから規則性を「自分で見つける」仕組み</div>
+        <p>人がルールを一つずつ書くのではなく、データを見せて傾向をつかませる方法。AIを実現する代表的な手段で、実は何十年も前からある技術です。</p>
+        <div class="eg"><b>現場では</b>迷惑メールの判定や需要予測は、生成AIブーム以前からこの技術で動いている</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">03</div><div><div class="tn">ディープラーニング（深層学習）</div><div class="te">Deep Learning</div></div></div>
+        <div class="tl">機械学習を何層にも深く重ねた強力版</div>
+        <p>脳の神経回路をまねた構造を何層も積み重ねる方法。画像認識や翻訳の精度を一気に引き上げ、現在のAIブームの出発点になりました。</p>
+        <div class="eg"><b>現場では</b>「深い」は層が多いという意味。難易度や高度さの話ではない</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">04</div><div><div class="tn">生成AI</div><div class="te">Generative AI</div></div></div>
+        <div class="tl">文章・画像・音声を「新しく作り出す」AI</div>
+        <p>分類や予測をするだけでなく、学習した傾向をもとに、世の中にまだない文章や画像を生み出せるAI。ChatGPT登場以降に一般へ広まりました。</p>
+        <div class="eg"><b>現場では</b>検索は「探す」、生成AIは「作る」。この違いが使い分けの起点になる</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. 第1章 後半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1章　AIの土台になる言葉</div>
+    <h1 class="title">AIの「頭脳」はどう作られるか</h1>
+    <div class="lead">モデル・学習データ・学習の3語で、AIの育ち方が説明できます</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">05</div><div><div class="tn">LLM（大規模言語モデル）</div><div class="te">Large Language Model</div></div></div>
+        <div class="tl">言葉を扱う生成AIの本体</div>
+        <p>膨大な文章を学習し、「次に来る言葉」をひたすら高精度に予測することで会話が成立しています。ChatGPTやClaudeの中身はこれです。</p>
+        <div class="eg"><b>現場では</b>意味を理解しているというより、超高精度の「言葉の予測機」と捉えると誤りが読める</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">06</div><div><div class="tn">モデル</div><div class="te">Model</div></div></div>
+        <div class="tl">学習を終えたAIの「頭脳」ひとつ分</div>
+        <p>学習の成果が詰まった中身のこと。同じサービスでも、選ぶモデルによって賢さ・速さ・料金が変わります。世代が上がるたび新しい名前が付きます。</p>
+        <div class="eg"><b>現場では</b>GPT・Claude Opus・Gemini・DeepSeek-R1 などは、すべてモデルの名前</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">07</div><div><div class="tn">学習データ</div><div class="te">Training Data</div></div></div>
+        <div class="tl">AIが読んで育った教材</div>
+        <p>Webページ・書籍・プログラムなど、モデルを作るときに読ませた大量の情報。ここに無い知識は答えられず、答えの偏りもここから生まれます。</p>
+        <div class="eg"><b>現場では</b>「なぜそう答えるのか」の理由は、たいてい学習データの側にある</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">08</div><div><div class="tn">事前学習とファインチューニング</div><div class="te">Pre-training / Fine-tuning</div></div></div>
+        <div class="tl">AIにとっての「基礎教育」と「専門研修」</div>
+        <p>大量の一般データで土台を作るのが事前学習。そのうえで特定の用途や文体に慣らす追加の訓練がファインチューニングです。</p>
+        <div class="eg"><b>現場では</b>汎用モデルを自社の言い回しや業界用語に寄せたいときの選択肢のひとつ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. 第2章 扉 ===== -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">2</div>
+    <h1>AIと話すときの言葉</h1>
+    <div class="lead">毎日の使い心地に直結する、いちばん実用的な8語</div>
+    <div class="chips"><span>プロンプト</span><span>トークン</span><span>コンテキストウィンドウ</span><span>システムプロンプト</span><span>ハルシネーション</span><span>温度</span><span>フューショット</span><span>推論モデル</span></div>
+  </div>
+</section>
+
+<!-- ===== 8. 第2章 前半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2章　AIと話すときの言葉</div>
+    <h1 class="title">「どう頼むか」を決める4語</h1>
+    <div class="lead">答えの質が変わるのは、ほとんどこの4つの扱い方しだいです</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">09</div><div><div class="tn">プロンプト</div><div class="te">Prompt</div></div></div>
+        <div class="tl">AIへの指示文そのもの</div>
+        <p>AIに打ち込む質問や依頼の文章。同じAIでも書き方ひとつで答えの質が大きく変わるため、「結局はプロンプト次第」とよく言われます。</p>
+        <div class="eg"><b>現場では</b>役割・目的・条件・出したい形式の4点を書くだけで、精度がはっきり上がる</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">10</div><div><div class="tn">トークン</div><div class="te">Token</div></div></div>
+        <div class="tl">AIが文章を数えるときの単位</div>
+        <p>文章を細かく区切った「単語のかけら」。日本語ではおおむね1文字が1〜2トークンにあたります。料金も読み込み上限も、この単位で決まります。</p>
+        <div class="eg"><b>現場では</b>「100万トークン」は日本語でおよそ50〜100万字。文庫本にして5〜10冊分の感覚</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">11</div><div><div class="tn">コンテキストウィンドウ</div><div class="te">Context Window</div></div></div>
+        <div class="tl">AIが一度に覚えていられる量</div>
+        <p>これまでの会話と読み込んだ資料を合わせた、一度に扱える上限。超えると古い部分から忘れていきます。「長文に強い」とはここが広いことです。</p>
+        <div class="eg"><b>現場では</b>話がかみ合わなくなったら、粘らず新しいチャットを立て直すほうが早い</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">12</div><div><div class="tn">システムプロンプト</div><div class="te">System Prompt</div></div></div>
+        <div class="tl">会話の前に渡しておく「就業規則」</div>
+        <p>毎回の指示とは別に、AIの役割や守らせたいルールをあらかじめ設定しておくもの。ClaudeのProjectsなどの機能が、これを手軽に扱えるようにしたものです。</p>
+        <div class="eg"><b>現場では</b>「敬語は控えめ」「必ず箇条書き」を毎回書かずに済み、チームで統一もできる</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. 第2章 後半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2章　AIと話すときの言葉</div>
+    <h1 class="title">「答えの癖」を知る4語</h1>
+    <div class="lead">AIが間違える仕組みと、精度を上げる頼み方の話です</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">13</div><div><div class="tn">ハルシネーション（幻覚）</div><div class="te">Hallucination</div></div></div>
+        <div class="tl">もっともらしい嘘を、自信たっぷりに答える現象</div>
+        <p>存在しない出典や数字を作ってしまうこと。「次に来る言葉を予測する」という仕組み上、完全にゼロにはできません。確認は人間の仕事として残ります。</p>
+        <div class="eg"><b>現場では</b>固有名詞・数字・法令・URLの4つは、必ず一次情報で裏を取る</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">14</div><div><div class="tn">温度</div><div class="te">Temperature</div></div></div>
+        <div class="tl">答えの「ブレ幅」を決めるつまみ</div>
+        <p>低いほど毎回似た堅実な答えになり、高いほど発想が飛びます。ふだんのチャット画面では隠れていますが、API利用では自分で調整できます。</p>
+        <div class="eg"><b>現場では</b>事実の整理は低め、アイデア出しは高め。用途で切り替えるのが基本</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">15</div><div><div class="tn">ゼロショット／フューショット</div><div class="te">Zero-shot / Few-shot</div></div></div>
+        <div class="tl">お手本を見せずに頼むか、見せて頼むか</div>
+        <p>例なしで頼むのがゼロショット、お手本を2〜3個添えるのがフューショット。出力の形式を揃えたいときは、後者が圧倒的に効きます。</p>
+        <div class="eg"><b>現場では</b>「こんな感じで」と過去の文書を貼るだけで、仕上がりが一段変わる</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">16</div><div><div class="tn">推論モデル／思考の連鎖</div><div class="te">Reasoning / Chain of Thought</div></div></div>
+        <div class="tl">答える前に、じっくり考えるタイプのAI</div>
+        <p>すぐ答えず、途中の考えを順に組み立ててから結論を出すモデル。難問に強い代わりに時間と費用がかかります。思考の過程を表示するものもあります。</p>
+        <div class="eg"><b>現場では</b>ふだんは通常モデル、難しい問題だけ推論モデル。この使い分けが実用的</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. 第3章 扉 ===== -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">3</div>
+    <h1>使いこなしの言葉</h1>
+    <div class="lead">「AIに仕事をさせる」段階で必ず出てくる8語</div>
+    <div class="chips"><span>RAG</span><span>マルチモーダル</span><span>AIエージェント</span><span>API</span><span>ナレッジカットオフ</span><span>MCP</span><span>カスタムAI</span><span>プロンプトエンジニアリング</span></div>
+  </div>
+</section>
+
+<!-- ===== 11. 第3章 前半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3章　使いこなしの言葉</div>
+    <h1 class="title">AIに「自社の知識」と「手足」を持たせる</h1>
+    <div class="lead">導入検討の会議で必ず飛び交う4語です</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">17</div><div><div class="tn">RAG（検索拡張生成）</div><div class="te">Retrieval-Augmented Generation</div></div></div>
+        <div class="tl">手元の資料を検索させ、それを見ながら答えさせる仕組み</div>
+        <p>社内文書やマニュアルを検索し、その中身をもとに回答させる方法。モデルを作り直さずに「自社の知識」を持たせられるのが利点です。</p>
+        <div class="eg"><b>現場では</b>社内問い合わせボットの多くはこの仕組み。出典を示せるのも強み</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">18</div><div><div class="tn">マルチモーダル</div><div class="te">Multimodal</div></div></div>
+        <div class="tl">文字だけでなく画像や音声も扱えること</div>
+        <p>画像を見せて質問したり、音声で会話したりできる性質。文章以外の情報をそのまま渡せるため、説明の手間が大きく減ります。</p>
+        <div class="eg"><b>現場では</b>エラー画面やグラフをスクリーンショットで貼って相談する使い方が定番</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">19</div><div><div class="tn">AIエージェント</div><div class="te">AI Agent</div></div></div>
+        <div class="tl">自分で手順を決めて、作業まで進めるAI</div>
+        <p>質問に答えるだけでなく、目的を伝えると調べ・作り・確認まで自律的に進めるAI。近年もっとも注目されている分野です。</p>
+        <div class="eg"><b>現場では</b>「答えをもらう」から「作業を任せる」へ。任せる範囲の線引きが新しい課題に</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">20</div><div><div class="tn">API</div><div class="te">Application Programming Interface</div></div></div>
+        <div class="tl">ソフト同士をつなぐ差し込み口</div>
+        <p>自社のシステムからAIを直接呼び出すための窓口。チャット画面を人が操作するのではなく、業務の流れの中にAIを組み込むときに使います。</p>
+        <div class="eg"><b>現場では</b>料金は使った分だけのトークン単位。小さく試して費用感をつかむのが定石</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12. 第3章 後半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3章　使いこなしの言葉</div>
+    <h1 class="title">「限界」と「広げ方」を知る4語</h1>
+    <div class="lead">AIが何を知らないか、どこまで拡張できるかの話です</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">21</div><div><div class="tn">ナレッジカットオフ</div><div class="te">Knowledge Cutoff</div></div></div>
+        <div class="tl">AIの知識が止まっている日付</div>
+        <p>学習データを集め終えた時点のこと。それ以降の出来事は、Web検索の機能を使わないかぎり知りません。「学習時点」とも呼ばれます。</p>
+        <div class="eg"><b>現場では</b>最新の話題を聞く前に、検索機能がオンになっているかを確認する</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">22</div><div><div class="tn">MCP</div><div class="te">Model Context Protocol</div></div></div>
+        <div class="tl">AIと外部のツールをつなぐ共通規格</div>
+        <p>AIから社内システムやファイルへ安全につなぐための取り決め。つなぎ方が統一されるため、対応ツールが増えるほどAIにできる作業が広がります。</p>
+        <div class="eg"><b>現場では</b>「AI版のUSB端子」と説明されることが多い。対応状況が導入の判断材料になる</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">23</div><div><div class="tn">カスタムAI</div><div class="te">Projects / GPTs / Gems など</div></div></div>
+        <div class="tl">自分専用に設定を保存しておけるAI</div>
+        <p>資料と指示をあらかじめ登録し、毎回の説明を省く機能。サービスごとに名前は違いますが、考え方はほぼ同じです。</p>
+        <div class="eg"><b>現場では</b>週報や定型メールなど、繰り返す仕事ほど効果が大きい</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">24</div><div><div class="tn">プロンプトエンジニアリング</div><div class="te">Prompt Engineering</div></div></div>
+        <div class="tl">指示の書き方を工夫して精度を上げる技術</div>
+        <p>役割の指定、条件の明示、出力形式の指定など、答えの質を上げる書き方の総称。専門職の技というより、全員の基礎スキルになりつつあります。</p>
+        <div class="eg"><b>現場では</b>「〜して」より「あなたは〜です。〜を〜の形式で」と書くだけで変わる</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 13. 第4章 扉 ===== -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">4</div>
+    <h1>安全に使うための言葉</h1>
+    <div class="lead">会社で使うなら、ここが本題。事故を防ぐ8語</div>
+    <div class="chips"><span>オプトアウト</span><span>ローカルLLM</span><span>ガードレール</span><span>プロンプトインジェクション</span><span>シャドーAI</span><span>著作権</span><span>機密情報</span><span>ファクトチェック</span></div>
+  </div>
+</section>
+
+<!-- ===== 14. 第4章 前半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第4章　安全に使うための言葉</div>
+    <h1 class="title">情報を守るための4語</h1>
+    <div class="lead">「入れていいのか」を判断するための語彙です</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">25</div><div><div class="tn">オプトアウト</div><div class="te">Opt-out</div></div></div>
+        <div class="tl">入力した内容をAIの学習に使わせない設定</div>
+        <p>多くのサービスに用意されている設定です。法人向けプランでは、最初から学習に使われない契約になっていることが一般的です。</p>
+        <div class="eg"><b>現場では</b>業務で使い始める前に、まずこの設定の有無と状態を確認する</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">26</div><div><div class="tn">ローカルLLM／オンプレミス</div><div class="te">Local LLM / On-premises</div></div></div>
+        <div class="tl">自分のPCや自社サーバーの中だけで動かすAI</div>
+        <p>データを外部に一切送らずにAIを使う方法。公開されているモデルを使えば実現できます。機密を扱う現場で採用が進んでいます。</p>
+        <div class="eg"><b>現場では</b>性能は最上位に劣るが、「絶対に外に出せない」用途では唯一の選択肢になる</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">27</div><div><div class="tn">機密情報・個人情報</div><div class="te">Confidential / Personal Data</div></div></div>
+        <div class="tl">そもそも入力してはいけない情報</div>
+        <p>顧客名、未公開の数字、人事情報など。どのAIでも共通の鉄則で、伏せ字や仮名に置き換えてから相談するのが基本の作法です。</p>
+        <div class="eg"><b>現場では</b>「この文章を社外の人に見せられるか」で判断すると迷わない</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">28</div><div><div class="tn">シャドーAI</div><div class="te">Shadow AI</div></div></div>
+        <div class="tl">会社が把握していない、無断でのAI利用</div>
+        <p>従業員が個人アカウントで業務データを入力してしまう状態。禁止だけでは止まらないため、公認ツールを用意するのが現実的な対策です。</p>
+        <div class="eg"><b>現場では</b>「使うな」より「これを使って」のほうが、はるかに効果がある</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 15. 第4章 後半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第4章　安全に使うための言葉</div>
+    <h1 class="title">出てきた答えを守る・疑う4語</h1>
+    <div class="lead">入れる側だけでなく、出す側にもルールがあります</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">29</div><div><div class="tn">ガードレール／アライメント</div><div class="te">Guardrail / Alignment</div></div></div>
+        <div class="tl">AIに歯止めをかけ、人の意図に沿わせる調整</div>
+        <p>危険な内容や不適切な回答を出さないよう仕込む仕組み。強すぎると使いにくく、弱すぎると危険。この加減が各社の個性にもなっています。</p>
+        <div class="eg"><b>現場では</b>「答えてくれない」の裏側には、たいていこの調整がある</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">30</div><div><div class="tn">プロンプトインジェクション</div><div class="te">Prompt Injection</div></div></div>
+        <div class="tl">資料に紛れ込ませた指示で、AIを乗っ取る攻撃</div>
+        <p>Webページや添付ファイルに隠された文章が、AIへの命令として働いてしまう手口。AIに外部データを読ませるときの代表的なリスクです。</p>
+        <div class="eg"><b>現場では</b>出所の分からないファイルやURLを、そのままAIに読ませない</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">31</div><div><div class="tn">著作権・ライセンス</div><div class="te">Copyright / License</div></div></div>
+        <div class="tl">生成物を使ってよい範囲を決めるルール</div>
+        <p>学習データ側の権利と、出力物を商用利用してよいかは別の問題です。サービスごとに利用規約が異なるため、個別の確認が必要になります。</p>
+        <div class="eg"><b>現場では</b>社外に出す素材ほど、規約と出典の確認を厚めにしておく</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">32</div><div><div class="tn">ファクトチェック</div><div class="te">Fact-checking</div></div></div>
+        <div class="tl">AIの答えを人が確かめる工程</div>
+        <p>ハルシネーションがある以上、省略できない最後の工程。特に数字・固有名詞・法令・引用は、必ず一次情報にあたって確認します。</p>
+        <div class="eg"><b>現場では</b>AIは下書き係、最終責任は人間。ここが動かせない原則</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 16. 第5章 扉 ===== -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">5</div>
+    <h1>ニュースで見かける言葉</h1>
+    <div class="lead">記事の見出しが、そのまま読めるようになる8語</div>
+    <div class="chips"><span>パラメータ</span><span>GPU</span><span>ベンチマーク</span><span>スケーリング則</span><span>蒸留</span><span>オープンウェイト</span><span>AGI</span><span>AI法</span></div>
+  </div>
+</section>
+
+<!-- ===== 17. 第5章 前半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第5章　ニュースで見かける言葉</div>
+    <h1 class="title">「性能」と「規模」をめぐる4語</h1>
+    <div class="lead">AI競争の記事は、だいたいこの4語で書かれています</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">33</div><div><div class="tn">パラメータ</div><div class="te">Parameter</div></div></div>
+        <div class="tl">モデルの規模を表す数字</div>
+        <p>学習によって調整される「つまみ」の数。70B なら700億個です。多いほど賢い傾向はありますが、近年は数だけでは性能が決まりません。</p>
+        <div class="eg"><b>現場では</b>B＝Billion（10億）。7B前後なら手元のPCでも動かせる規模の目安</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">34</div><div><div class="tn">GPU</div><div class="te">Graphics Processing Unit</div></div></div>
+        <div class="tl">AIの計算を支える専用の部品</div>
+        <p>大量の計算を同時並行でこなす装置。AI開発の速度も費用もここで決まるため、世界中で争奪戦が続き、地政学の話題にまでなっています。</p>
+        <div class="eg"><b>現場では</b>「GPUを何万枚」という報道は、そのままAI開発の規模の話だと読める</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">35</div><div><div class="tn">ベンチマーク</div><div class="te">Benchmark</div></div></div>
+        <div class="tl">モデルの学力テスト</div>
+        <p>数学やプログラムなどの共通問題を解かせて性能を比べる指標。順位は参考にはなりますが、実務での使い心地とは必ずしも一致しません。</p>
+        <div class="eg"><b>現場では</b>点数を追うより、自分の実際の仕事で1回試すほうが判断が早い</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">36</div><div><div class="tn">スケーリング則</div><div class="te">Scaling Law</div></div></div>
+        <div class="tl">大きくすればするほど賢くなる、という経験則</div>
+        <p>データ・計算量・パラメータを増やすほど性能が上がるという法則。これがAIへの巨額投資を支えてきましたが、近年は工夫で補う動きも強まっています。</p>
+        <div class="eg"><b>現場では</b>DeepSeekが注目されたのは、この前提を揺らしたから</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 18. 第5章 後半 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第5章　ニュースで見かける言葉</div>
+    <h1 class="title">「これから」を語る4語</h1>
+    <div class="lead">技術の広がり方と、社会のルール整備の話です</div>
+    <div class="terms">
+      <div class="term">
+        <div class="th"><div class="tno">37</div><div><div class="tn">蒸留（ディスティレーション）</div><div class="te">Distillation</div></div></div>
+        <div class="tl">大きなモデルの知恵を、小さなモデルに移す技術</div>
+        <p>高性能モデルの出力を教材にして、小型で安いモデルを鍛える方法。スマホや手元のPCで動く高性能AIは、この技術に支えられています。</p>
+        <div class="eg"><b>現場では</b>「先生モデル」と「生徒モデル」にたとえて説明されることが多い</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">38</div><div><div class="tn">オープンウェイト</div><div class="te">Open Weights</div></div></div>
+        <div class="tl">モデル本体が公開されていること</div>
+        <p>誰でもダウンロードして使える形で配布されているモデル。ただし、学習データまで全部公開されているとは限らない点は区別が必要です。</p>
+        <div class="eg"><b>現場では</b>自社サーバーで動かす（ローカルLLM）ための前提になる</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">39</div><div><div class="tn">AGI（汎用人工知能）</div><div class="te">Artificial General Intelligence</div></div></div>
+        <div class="tl">人間並みに、何でもこなせるAI</div>
+        <p>特定分野ではなく、あらゆる知的作業を人間と同等以上にこなす想定のAI。まだ実現しておらず、そもそも定義も定まっていません。</p>
+        <div class="eg"><b>現場では</b>「AGIまであと何年」の報道は、各社の見解であって確定した予定ではない</div>
+      </div>
+      <div class="term">
+        <div class="th"><div class="tno">40</div><div><div class="tn">AI法・ガイドライン</div><div class="te">AI Act / Guidelines</div></div></div>
+        <div class="tl">AIの使い方を定める、社会側のルール整備</div>
+        <p>EUのAI法を筆頭に、各国で規制やガイドラインの整備が進んでいます。企業には、社内での利用ルールを明文化することが求められつつあります。</p>
+        <div class="eg"><b>現場では</b>まずは自社に「AI利用規程」があるか、いつ更新されたかを確認する</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 19. まず覚える10語 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">巻末①</div>
+    <h1 class="title">時間がない人へ ── まず覚える10語</h1>
+    <div class="lead">この10語だけで、AIの記事も社内の会議もだいたい追えるようになります</div>
+    <div class="ten">
+      <div class="t"><div class="n">04</div><div class="w">生成AI</div><div class="m">分類ではなく<br>新しく「作る」AI</div></div>
+      <div class="t"><div class="n">05</div><div class="w">LLM</div><div class="m">言葉を扱う<br>生成AIの本体</div></div>
+      <div class="t"><div class="n">06</div><div class="w">モデル</div><div class="m">学習を終えた<br>AIの頭脳1つ分</div></div>
+      <div class="t"><div class="n">07</div><div class="w">学習データ</div><div class="m">AIが読んで<br>育った教材</div></div>
+      <div class="t"><div class="n">09</div><div class="w">プロンプト</div><div class="m">AIへの指示文。<br>質はここで決まる</div></div>
+      <div class="t"><div class="n">10</div><div class="w">トークン</div><div class="m">文章を数える単位。<br>料金も上限もこれ</div></div>
+      <div class="t"><div class="n">11</div><div class="w">コンテキスト</div><div class="m">一度に覚えて<br>いられる量</div></div>
+      <div class="t"><div class="n">13</div><div class="w">ハルシネーション</div><div class="m">もっともらしい嘘。<br>確認は人の仕事</div></div>
+      <div class="t"><div class="n">17</div><div class="w">RAG</div><div class="m">自社資料を見せて<br>答えさせる仕組み</div></div>
+      <div class="t"><div class="n">19</div><div class="w">AIエージェント</div><div class="m">作業まで自分で<br>進めるAI</div></div>
+    </div>
+    <div class="point"><b>順番</b>上の段5つ（AIの正体）→ 下の段5つ（使い方と限界）。この流れで覚えると、頭に残りやすくなります</div>
+  </div>
+</section>
+
+<!-- ===== 20. よくある勘違い ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">巻末②</div>
+    <h1 class="title">よくある勘違い 5つ</h1>
+    <div class="lead">言葉の意味が分かると、この5つは自然に解けます</div>
+    <div class="miss">
+      <div class="m"><div class="x"><b>×</b>AIは言葉の意味を理解している</div><div class="ar">→</div>
+        <div class="o"><b>○</b>言葉のつながりを、超高精度に予測している。だから自信満々に間違えることがある</div></div>
+      <div class="m"><div class="x"><b>×</b>AIは検索の代わりになる</div><div class="ar">→</div>
+        <div class="o"><b>○</b>検索は「探す」、AIは「作る」。最新情報がほしいなら検索機能をオンにする必要がある</div></div>
+      <div class="m"><div class="x"><b>×</b>間違えるAIは欠陥品だ</div><div class="ar">→</div>
+        <div class="o"><b>○</b>ハルシネーションは仕組み上つきもの。人が確認する前提で組み込むのが正しい使い方</div></div>
+      <div class="m"><div class="x"><b>×</b>パラメータが多いほど優秀だ</div><div class="ar">→</div>
+        <div class="o"><b>○</b>規模だけでは決まらない。学習の質と、自分の用途との相性のほうが効く</div></div>
+      <div class="m"><div class="x"><b>×</b>無料版は性能が低い</div><div class="ar">→</div>
+        <div class="o"><b>○</b>上位モデルを無料で試せるサービスも多い。まず無料で触って、足りなければ課金する</div></div>
+    </div>
+    <div class="point"><b>POINT</b>用語を覚える目的は、専門家になることではなく「AIを過大にも過小にも評価しない」ことです</div>
+  </div>
+</section>
+
+<!-- ===== 21. まとめ ===== -->
+<section class="slide dark close">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="inner">
+    <div class="eyebrow" style="color:var(--gold)">まとめ</div>
+    <h1 class="title" style="color:#fff">言葉が分かると、判断ができる</h1>
+    <div class="msg">AI用語は、専門家になるために覚えるものではありません。<br>
+    「何ができて、何が危ないか」を自分で判断するための道具です。</div>
+    <div class="g3">
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h7"/></svg></div><h4>覚える範囲</h4></div>
+        <p>全40語を暗記する必要はなし。まずは「まず覚える10語」だけで十分です</p>
+      </div>
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.3-3 8-7.5 9.5-4.5-1.5-7.5-5.2-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>いちばん大事な2語</h4></div>
+        <p>ハルシネーションと機密情報。この2つを知っていれば、大きな事故は防げます</p>
+      </div>
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><path d="M5 19l3-.8 8.5-8.5a2.6 2.6 0 0 0-3.7-3.7L4.3 14.5z"/><path d="M13 7l4 4"/></svg></div><h4>今日やること</h4></div>
+        <p>この資料を手元に置いて、次にAIの記事を読むときに1語だけ引いてみる</p>
+      </div>
+    </div>
+    <div class="last">分からない言葉が出たら、その場で引く。それだけで差がつきます。</div>
+  </div>
+</section>
+
+<!-- ===== 22. CTA ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">もっと学びたい方へ</div>
+    <h1 class="title">言葉の次は、実際の画面で</h1>
+    <div class="lead">ChatGPT・Claude・Gemini・Copilot・DeepSeek の各回で、この用語が実際にどう出てくるかを実演しています</div>
+    <div class="cta">
+      <div class="field"><div class="lb">次回セミナー日程</div><div class="vl">［ 日程を入力してください ］</div></div>
+      <div class="field"><div class="lb">お申し込み・詳細</div><div class="vl">［ 申込みページURLを入力してください ］</div></div>
+    </div>
+    <div class="point"><b>NEXT</b>この資料は、シリーズ各回の副読本としてお使いいただけます。お手元に保存してご活用ください</div>
+  </div>
+</section>
+
+</body>
+</html>
