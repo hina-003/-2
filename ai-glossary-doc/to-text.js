@@ -68,4 +68,11 @@ const plain = md.split('\n').map(l => {
           .replace(/\*\*/g, '');
 }).join('\n').replace(/\n{3,}/g,'\n\n');
 fs.writeFileSync(path.join(__dirname,'AI用語ハンドブック.txt'), plain);
-console.log('用語', n, '／md', md.length, '文字／txt', plain.length, '文字');
+
+// 用語名と「一言でいうと」だけを抜いた一覧。掲示や配布メールにそのまま貼る用
+const list = [];
+for (const m of md.matchAll(/^### \d+\. (.+?)(?:｜.*?)?　［.+?］\n\*\*(.+?)\*\*$/gm))
+  list.push(`・${m[1]}\n${m[2]}`);
+fs.writeFileSync(path.join(__dirname,'用語一覧.txt'), list.join('\n\n') + '\n');
+
+console.log('用語', n, '／md', md.length, '／txt', plain.length, '／一覧', list.length, '語');
