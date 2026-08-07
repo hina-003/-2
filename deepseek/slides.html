@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>DeepSeek活用講座</title>
+<style>
+  :root{
+    --ink:#0D1430;
+    --ink-2:#1A2247;
+    --brand:#4D6BFE;
+    --brand-deep:#2C3FB5;
+    --accent:#1FB6C9;
+    --gold:#E8A33D;
+    --tint:#EEF2FF;
+    --paper:#F6F8FF;
+    --line:#DFE5F7;
+    --muted:#6E7793;
+    --text:#243056;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+    color:var(--text);
+    background:#8C93AB;
+    font-feature-settings:"palt" 1;
+  }
+  .slide{
+    position:relative;width:1280px;height:720px;overflow:hidden;
+    background:#fff;margin:0 auto 24px;padding:54px 64px 0;
+    page-break-after:always;break-after:page;
+  }
+  .slide:last-child{page-break-after:auto;break-after:auto}
+
+  /* ---------- decorative blobs ---------- */
+  .blob{position:absolute;border-radius:50%;z-index:0}
+  .light .blob-a{width:300px;height:300px;right:-90px;top:-120px;background:var(--tint)}
+  .light .blob-b{width:230px;height:230px;left:-120px;bottom:-110px;background:#E9EFFF}
+
+  .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+
+  /* ---------- headers ---------- */
+  .eyebrow{font-size:15px;font-weight:700;color:var(--brand);letter-spacing:.06em;margin-bottom:9px}
+  h1.title{font-size:41px;font-weight:700;color:var(--ink);letter-spacing:.01em;line-height:1.25}
+  .lead{font-size:16px;color:#9AA2B8;margin-top:12px}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;gap:19px;margin-top:34px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:26px 20px;text-align:center;
+    display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 2px 10px rgba(30,50,120,.05);
+  }
+  .grid.fill .card{min-height:318px}
+  .card .ico{
+    width:56px;height:56px;border-radius:50%;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--brand);
+  }
+  .card .ico.alt{background:var(--accent)}
+  .card .ico.gold{background:var(--gold)}
+  .card .ico.deep{background:var(--brand-deep)}
+  .card .ico svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:19px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px}
+  .card p{font-size:13.5px;line-height:1.85;color:#7B8299}
+
+  /* ---------- point bar ---------- */
+  .point{
+    margin-top:auto;margin-bottom:50px;background:var(--tint);border-radius:12px;
+    padding:22px 26px;display:flex;align-items:center;gap:18px;font-size:14.5px;color:#414B6B}
+  .point b{color:var(--brand);font-weight:700;letter-spacing:.1em;font-size:13px;flex-shrink:0}
+  .note{margin-top:auto;margin-bottom:30px;font-size:12px;color:#9AA2B8;line-height:1.7}
+
+  /* ---------- dark slides ---------- */
+  .dark{background:var(--ink);color:#fff}
+  .dark .blob-1{width:330px;height:330px;right:-70px;top:-130px;background:var(--brand)}
+  .dark .blob-2{width:210px;height:210px;left:-90px;bottom:-90px;background:var(--accent)}
+  .dark .blob-3{width:150px;height:150px;right:120px;bottom:-60px;background:var(--brand-deep)}
+
+  /* ---------- cover ---------- */
+  .cover{padding:0}
+  .cover .inner{justify-content:center;padding:0 92px}
+  .chip-top{
+    display:inline-block;background:rgba(255,255,255,.12);color:#C9D4FF;
+    font-size:14px;font-weight:700;letter-spacing:.08em;
+    padding:9px 22px;border-radius:22px;margin-bottom:26px;width:fit-content;
+  }
+  .cover .kicker{font-size:26px;font-weight:700;color:#E6EBFF;margin-bottom:14px}
+  .cover h1{font-size:74px;font-weight:700;color:#fff;letter-spacing:.01em;line-height:1.15}
+  .cover .sub{font-size:17px;color:#A7B2D6;margin-top:30px;line-height:1.8}
+  .mark{
+    position:absolute;right:118px;top:212px;width:126px;height:126px;border-radius:50%;
+    background:#fff;display:flex;align-items:center;justify-content:center;z-index:3;
+  }
+  .mark svg{width:74px;height:74px;fill:var(--brand)}
+
+  /* ---------- section divider ---------- */
+  .sec .inner{justify-content:center;padding-bottom:40px}
+  .sec .num{font-size:104px;font-weight:700;color:var(--gold);line-height:.9;margin-bottom:22px}
+  .sec h1{font-size:47px;font-weight:700;color:#fff;letter-spacing:.01em}
+  .sec .lead{color:#8D97BC;margin-top:16px;font-size:16px}
+  .chips{display:flex;gap:14px;margin-top:52px}
+  .chips span{
+    background:rgba(255,255,255,.09);color:#C6CFEC;font-size:14px;
+    padding:12px 30px;border-radius:22px;
+  }
+
+  /* ---------- toc ---------- */
+  .toc-row{
+    display:flex;align-items:center;gap:20px;background:var(--tint);
+    border-radius:12px;padding:22px 26px;margin-bottom:16px;
+  }
+  .toc-row .ico{width:44px;height:44px;border-radius:50%;background:var(--brand);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .toc-row .ico.alt{background:var(--accent)}
+  .toc-row .ico.gold{background:var(--gold)}
+  .toc-row .ico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .toc-row .n{font-size:17px;font-weight:700;color:var(--ink);flex-shrink:0}
+  .toc-row .t{font-size:19px;font-weight:700;color:var(--ink);flex-shrink:0}
+  .toc-row .d{margin-left:auto;font-size:13.5px;color:#8C94AC}
+
+  /* ---------- definition slide ---------- */
+  .define{
+    background:var(--tint);border-radius:16px;padding:34px 40px;margin-top:32px;
+    display:flex;gap:26px;align-items:flex-start;
+  }
+  .define .badge{width:64px;height:64px;border-radius:16px;background:var(--brand);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .define .badge svg{width:34px;height:34px;fill:#fff}
+  .define h2{font-size:26px;font-weight:700;color:var(--ink);margin-bottom:14px}
+  .define p{font-size:15.5px;line-height:2;color:#4E5876}
+  .oneline{
+    margin-top:26px;background:var(--ink);border-radius:16px;padding:30px 40px;text-align:center;
+  }
+  .oneline .cap{font-size:13px;color:#8D97BC;letter-spacing:.1em;margin-bottom:12px}
+  .oneline .q{font-size:29px;font-weight:700;color:#fff;letter-spacing:.02em}
+
+  /* ---------- quiz ---------- */
+  .quiz .card{padding:24px 18px}
+  .quiz .ico{width:46px;height:46px;font-size:20px;font-weight:700;color:#fff;margin-bottom:14px}
+  .answer{
+    margin-top:26px;background:var(--ink);border-radius:14px;padding:26px 34px;
+  }
+  .answer .hd{font-size:19px;font-weight:700;color:#fff;margin-bottom:12px}
+  .answer .hd em{color:var(--gold);font-style:normal}
+  .answer p{font-size:14px;line-height:1.95;color:#B4BDDA}
+
+  /* ---------- list rows ---------- */
+  .rows{margin-top:32px;display:flex;flex-direction:column;gap:14px}
+  .row{
+    display:flex;gap:20px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+    border-radius:13px;padding:19px 24px;box-shadow:0 2px 8px rgba(30,50,120,.04);
+  }
+  .row .no{width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;
+    font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .row .no.warn{background:#D9544D}
+  .row .no.alt{background:var(--accent)}
+  .row .no.gold{background:var(--gold)}
+  .row h4{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .row p{font-size:13.5px;line-height:1.8;color:#7B8299}
+
+  /* ---------- model / plan cards ---------- */
+  .plan{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:30px 22px 26px;text-align:center;box-shadow:0 2px 10px rgba(30,50,120,.05);
+  }
+  .plan.reco{border:2px solid var(--brand)}
+  .plan .tag{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--gold);color:#fff;font-size:12px;font-weight:700;
+    padding:5px 16px;border-radius:14px;
+  }
+  .plan h3{font-size:20px;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:10px}
+  .plan .price{font-size:26px;font-weight:700;color:var(--brand);margin-bottom:14px}
+  .plan p{font-size:13px;line-height:1.9;color:#7B8299}
+
+  /* ---------- chat ---------- */
+  .chat{margin-top:26px;display:flex;flex-direction:column;gap:13px}
+  .bubble{border-radius:13px;padding:16px 22px;font-size:14.5px;line-height:1.8;position:relative}
+  .bubble.me{background:var(--brand);color:#fff;margin-right:230px}
+  .bubble.ai{background:#F2F5FD;color:#33405F;margin-left:56px;margin-right:186px;border:1px solid var(--line)}
+  .bubble.think{
+    background:#FBFBFD;color:#8A92A8;margin-left:56px;margin-right:186px;border:1px dashed #C9D1E6;
+    font-size:13.5px;font-style:italic;line-height:1.85;
+  }
+  .bubble .tagn{
+    position:absolute;left:calc(100% + 16px);top:50%;transform:translateY(-50%);
+    font-size:12px;color:#9AA2B8;white-space:nowrap;
+  }
+
+  /* ---------- prompt examples ---------- */
+  .ex{display:flex;align-items:center;gap:22px;background:var(--tint);border-radius:12px;
+    padding:18px 26px;margin-bottom:13px}
+  .ex .k{width:86px;flex-shrink:0;font-size:16px;font-weight:700;color:var(--brand);
+    text-align:center;white-space:nowrap}
+  .ex .v{font-size:15px;color:#3C476A;line-height:1.6}
+
+  /* ---------- summary table ---------- */
+  .sum{display:flex;align-items:center;gap:24px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:17px 26px;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,50,120,.04)}
+  .sum .dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+  .sum .nm{font-size:18px;font-weight:700;color:var(--ink);width:118px;flex-shrink:0}
+  .sum .rl{font-size:13.5px;font-weight:700;color:#5D678A;width:120px;flex-shrink:0}
+  .sum .ds{font-size:14px;color:#6E7793}
+
+  /* ---------- closing ---------- */
+  .close h1{font-size:41px;color:#fff}
+  .close .msg{font-size:18px;line-height:1.95;color:#C2CBE8;margin-top:20px}
+  .close .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
+  .close .box{background:rgba(255,255,255,.07);border-radius:14px;padding:26px 26px;min-height:196px}
+  .close .box .hd{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+  .close .box .bi{width:38px;height:38px;border-radius:50%;background:var(--gold);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center}
+  .close .box .bi svg{width:19px;height:19px;stroke:#0D1430;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .close .box h4{font-size:17px;font-weight:700;color:#fff;margin:0}
+  .close .box p{font-size:14px;line-height:1.9;color:#B9C3E2}
+  .close .last{
+    margin-top:auto;margin-bottom:54px;width:fit-content;
+    background:var(--gold);color:#1A1405;border-radius:12px;
+    padding:20px 34px;font-size:18px;font-weight:700;
+  }
+
+  .cta{margin-top:38px}
+  .cta .field{background:var(--tint);border-radius:12px;padding:24px 30px;margin-bottom:16px}
+  .cta .field .lb{font-size:14px;font-weight:700;color:var(--brand);margin-bottom:10px}
+  .cta .field .vl{font-size:19px;color:#98A0B8}
+
+  @page{size:1280px 720px;margin:0}
+  @media print{body{background:#fff}.slide{margin:0}}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. COVER ===== -->
+<section class="slide dark cover">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="mark">
+    <svg viewBox="0 0 24 24"><path d="M2 15c2.5 0 3.5-1.6 5-1.6s2.2 1.6 4.4 1.6c1.4 0 2.2-.7 2.8-1.5.9 2.3 3.1 3.9 5.7 4.1.6 0 1.1-.5 1.1-1.1 0-3.1-1.8-5.8-4.4-7.1.4-.6.6-1.3.6-2.1 0-2.2-1.8-4-4-4-1.5 0-2.9.9-3.5 2.2C8.6 5 7.4 4.6 6.1 4.6c-.4 0-.8 0-1.2.1.9.9 1.5 2.1 1.5 3.5 0 1.5-.6 2.8-1.7 3.7C3.6 12.6 2.9 13.7 2 15z"/><circle cx="16.2" cy="7.3" r="1.05" fill="#fff"/></svg>
+  </div>
+  <div class="inner">
+    <span class="chip-top">AIセミナー 第6弾</span>
+    <div class="kicker">世界を驚かせた「開かれた」AI</div>
+    <h1>DeepSeek活用講座</h1>
+    <div class="sub">無料で、深く考える。もうひとつのAI大国からやってきた実力派。</div>
+  </div>
+</section>
+
+<!-- ===== 2. はじめに ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">はじめに</div>
+    <h1 class="title">この資料で持ち帰れる3つのこと</h1>
+    <div class="lead">「名前は聞いたことがあるけれど、正体は知らない」を解消する回です</div>
+    <div class="grid fill g3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <h3>DeepSeekの正体がわかる</h3>
+        <p>何者が、なぜ世界を驚かせたのか<br>自分の言葉で説明できるようになる</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M9.5 3.5A3 3 0 0 0 6.6 7 3 3 0 0 0 5 12.6 3 3 0 0 0 7.3 18 2.8 2.8 0 0 0 12 20V4a2.6 2.6 0 0 0-2.5-.5z"/><path d="M14.5 3.5A3 3 0 0 1 17.4 7 3 3 0 0 1 19 12.6 3 3 0 0 1 16.7 18 2.8 2.8 0 0 1 12 20"/></svg></div>
+        <h3>「考える過程」が見える</h3>
+        <p>AIの思考プロセスを読むという<br>新しい使い方を体験できる</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.3-3 8-7.5 9.5-4.5-1.5-7.5-5.2-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>安全な使いどころが選べる</h3>
+        <p>得意なこと・任せてはいけないことを<br>自分で線引きできるようになる</p>
+      </div>
+    </div>
+    <div class="point"><b>対象</b>ChatGPTなど他のAIを触ったことがある　／　ニュースでDeepSeekの名前を見た　／　無料でどこまでできるか知りたい</div>
+  </div>
+</section>
+
+<!-- ===== 3. 目次 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">目次</div>
+    <h1 class="title">3部構成でお届けします</h1>
+    <div style="margin-top:44px">
+      <div class="toc-row">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <div class="n">第1部</div><div class="t">DeepSeekってどんなAI？</div>
+        <div class="d">生まれた背景・名前のひみつ・4つの個性・モデルの種類</div>
+      </div>
+      <div class="toc-row">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12z"/></svg></div>
+        <div class="n">第2部</div><div class="t">DeepSeekならではの武器</div>
+        <div class="d">思考の可視化・オープンソース・圧倒的な低コスト・使い分け・料金</div>
+      </div>
+      <div class="toc-row">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 9-9a2.8 2.8 0 0 0-4-4l-9 9z"/><path d="M14 5l4 4"/><path d="M17 14c2 2 2 5 2 5s-3 0-5-2"/></svg></div>
+        <div class="n">第3部</div><div class="t">仕事で使いこなす</div>
+        <div class="d">はじめ方・実際の会話例・光る頼み方・注意点・5つのAI総まとめ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. 第1部 扉 ===== -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">1</div>
+    <h1>DeepSeekってどんなAI？</h1>
+    <div class="lead">まずは「どこから来た何者なのか」を知るところから</div>
+    <div class="chips"><span>生まれた背景</span><span>世界を驚かせた理由</span><span>DeepSeekの個性</span><span>モデルの種類</span></div>
+  </div>
+</section>
+
+<!-- ===== 5. DeepSeekってなに ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　DeepSeekってどんなAI？</div>
+    <h1 class="title">DeepSeek（ディープシーク）ってなに？</h1>
+    <div class="define">
+      <div class="badge"><svg viewBox="0 0 24 24"><path d="M2 15c2.5 0 3.5-1.6 5-1.6s2.2 1.6 4.4 1.6c1.4 0 2.2-.7 2.8-1.5.9 2.3 3.1 3.9 5.7 4.1.6 0 1.1-.5 1.1-1.1 0-3.1-1.8-5.8-4.4-7.1.4-.6.6-1.3.6-2.1 0-2.2-1.8-4-4-4-1.5 0-2.9.9-3.5 2.2C8.6 5 7.4 4.6 6.1 4.6c-.4 0-.8 0-1.2.1.9.9 1.5 2.1 1.5 3.5 0 1.5-.6 2.8-1.7 3.7C3.6 12.6 2.9 13.7 2 15z"/></svg></div>
+      <div>
+        <h2>DeepSeek ＝ 中国・杭州のAI企業が開発した対話型AI</h2>
+        <p>母体は、数学と統計でマーケットを分析するヘッジファンド。そこで育った研究者中心の少人数チームが、<br>
+        限られた計算資源のまま最先端に肉薄しました。人海戦術ではなく「工夫で追いつく」姿勢が持ち味です。</p>
+      </div>
+    </div>
+    <div class="oneline">
+      <div class="cap">ひとことで言うと</div>
+      <div class="q">「 少ない元手で深く考える、ストイックな研究者肌のAI 」</div>
+    </div>
+    <div class="point"><b>POINT</b>「巨大企業の巨額投資だけがAIを作る」という前提を崩した存在。だからこそ、無料で強力なのです</div>
+  </div>
+</section>
+
+<!-- ===== 6. クイズ ===== -->
+<section class="slide light quiz">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　DeepSeekってどんなAI？</div>
+    <h1 class="title">クイズ：DeepSeekが世界を驚かせた理由は？</h1>
+    <div class="lead">セミナーでお隣の方と予想してみてください</div>
+    <div class="grid g3" style="margin-top:30px">
+      <div class="card">
+        <div class="ico deep">A</div>
+        <h3>一夜にして<br>利用者数が世界一になったから</h3>
+        <p>アプリのランキングを<br>席巻したから……？</p>
+      </div>
+      <div class="card">
+        <div class="ico">B</div>
+        <h3>最先端に迫る性能を<br>桁違いの低コストで実現したから</h3>
+        <p>しかも作り方まで<br>公開してしまったから……？</p>
+      </div>
+      <div class="card">
+        <div class="ico gold">C</div>
+        <h3>世界で初めて<br>日本語に対応したAIだから</h3>
+        <p>日本語がとにかく<br>得意なAIだから……？</p>
+      </div>
+    </div>
+    <div class="answer">
+      <div class="hd">正解は…… <em>B</em> の「桁違いの低コストで、最先端に迫った」。</div>
+      <p>2025年1月に公開された推論モデル「R1」は、当時の最上位モデルに迫る成績を出しながら、開発費も利用料も一桁以上安いと報じられました。
+      さらに、その設計と学習方法まで無料で公開。「AIは巨額の資金がなければ作れない」という常識が揺らぎ、米国のAI関連株が大きく下落するほどの騒ぎになりました。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. 4つの個性 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　DeepSeekってどんなAI？</div>
+    <h1 class="title">DeepSeekの「らしさ」 4つの個性</h1>
+    <div class="lead">使った人がまず驚くポイントです</div>
+    <div class="grid fill g4">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9.5 3.5A3 3 0 0 0 6.6 7 3 3 0 0 0 5 12.6 3 3 0 0 0 7.3 18 2.8 2.8 0 0 0 12 20V4a2.6 2.6 0 0 0-2.5-.5z"/><path d="M14.5 3.5A3 3 0 0 1 17.4 7 3 3 0 0 1 19 12.6 3 3 0 0 1 16.7 18 2.8 2.8 0 0 1 12 20"/></svg></div>
+        <h3>考える過程が見える</h3>
+        <p>答える前に「どう考えたか」を<br>そのまま表示する。<br>推論モデルの代表格</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7.5a5 5 0 0 1 9.5-2"/></svg></div>
+        <h3>無料でも実力そのまま</h3>
+        <p>最上位モデルが無料の範囲で<br>使える。登録はメール<br>アドレスひとつ</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M16 18l5-6-5-6"/><path d="M8 6l-5 6 5 6"/><path d="M13.5 4l-3 16"/></svg></div>
+        <h3>オープンソース</h3>
+        <p>モデル自体が公開され、<br>誰でも改造・自前の環境で<br>動かすことができる</p>
+      </div>
+      <div class="card">
+        <div class="ico deep"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M8 16h3M15 11v6M12 14h6"/></svg></div>
+        <h3>理数系にめっぽう強い</h3>
+        <p>数学・論理・プログラムなど<br>「正解が決まる問題」で<br>特に高い成績を出す</p>
+      </div>
+    </div>
+    <div class="point"><b>POINT</b>「賢さを、誰でも使える形で配った」AI。無料でここまで粘り強く考えてくれるモデルは多くありません</div>
+  </div>
+</section>
+
+<!-- ===== 8. モデルの種類 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　DeepSeekってどんなAI？</div>
+    <h1 class="title">モデルは「V」と「R」の2系統で覚える</h1>
+    <div class="lead">難しい名前は要りません。頭文字ふたつだけです</div>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card" style="padding:32px 28px">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12z"/></svg></div>
+        <h3>V系（DeepSeek-V3 など）</h3>
+        <p style="font-size:14px">「Versatile ＝ 万能」の V。<br>
+        会話・文章づくり・翻訳・要約など、<b style="color:#3C476A">日常のなんでも係</b>。<br>
+        すぐ返事が返ってくる速さが持ち味です。</p>
+      </div>
+      <div class="card" style="padding:32px 28px">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>R系（DeepSeek-R1 など）</h3>
+        <p style="font-size:14px">「Reasoning ＝ 推論」の R。<br>
+        時間をかけて筋道を立てる<b style="color:#3C476A">じっくり考える係</b>。<br>
+        難問の分析・検算・企画の詰めに向きます。</p>
+      </div>
+    </div>
+    <div class="ex" style="margin-top:28px">
+      <div class="k">切替</div>
+      <div class="v">画面下の <b>「DeepThink（深く考える）」ボタン</b>を押すと R系 に切り替わります。<b>ふだんはオフ、難しいときだけオン</b> ── これだけ覚えれば十分です。</div>
+    </div>
+    <div class="note">※ モデル名は世代ごとに更新されます。数字の部分（V3・R1 など）は「何代目か」を表す番号だと思ってください</div>
+  </div>
+</section>
+
+<!-- ===== 9. 第2部 扉 ===== -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">2</div>
+    <h1>DeepSeekならではの武器</h1>
+    <div class="lead">「安い」だけでは語れない、3つの特異点</div>
+    <div class="chips"><span>思考の可視化</span><span>オープンソース</span><span>圧倒的な低コスト</span><span>使い分けと料金</span></div>
+  </div>
+</section>
+
+<!-- ===== 10. DeepThink ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　DeepSeekならではの武器</div>
+    <h1 class="title">DeepThink ── 「考える過程」が読める</h1>
+    <div class="lead">答えだけでなく、そこに至る道筋が手に入る機能です</div>
+    <div class="grid fill g4">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+        <h3>思考が文字で流れる</h3>
+        <p>質問すると、まず薄い文字で<br>「まずここを確認して…」と<br>考えが流れはじめる</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 4v4h-4"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 20v-4h4"/></svg></div>
+        <h3>検算と言い直しも見える</h3>
+        <p>「いや待て、この前提は違う」と<br>自分にツッコミを入れて<br>考え直す様子まで表示される</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/><path d="M11 8v3.5M11 14h.01"/></svg></div>
+        <h3>どこで外したか分かる</h3>
+        <p>答えが的外れなとき、<br>思考のどの段階で筋を<br>間違えたか特定できる</p>
+      </div>
+      <div class="card">
+        <div class="ico deep"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 8h8M8 12h5"/></svg></div>
+        <h3>考え方そのものを学べる</h3>
+        <p>「その道の人はこの順で<br>考えるのか」と、手順を<br>そのまま参考にできる</p>
+      </div>
+    </div>
+    <div class="point"><b>POINT</b>「答えを写す」から「考え方を借りる」へ。上司への説明も、この思考ログがそのまま下書きになります</div>
+  </div>
+</section>
+
+<!-- ===== 11. オープンソース ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　DeepSeekならではの武器</div>
+    <h1 class="title">オープンソース ── 「中身が公開されている」意味</h1>
+    <div class="lead">ふつうのAIは中身が企業秘密。DeepSeekはここが決定的に違います</div>
+    <div class="rows">
+      <div class="row">
+        <div class="no">1</div>
+        <div><h4>モデルそのものが無料で公開されている</h4>
+        <p>「使わせてもらう」のではなく「もらって使う」。研究にも商用にも使える、制限のゆるいライセンスで配布されています</p></div>
+      </div>
+      <div class="row">
+        <div class="no alt">2</div>
+        <div><h4>自社のパソコンやサーバーで動かせる</h4>
+        <p>小型版なら手元のPCでも動作します。<b style="color:#3C476A">「データを一切外に出さずにAIを使う」</b>という選択肢が生まれます</p></div>
+      </div>
+      <div class="row">
+        <div class="no gold">3</div>
+        <div><h4>世界中の技術者が改良に参加している</h4>
+        <p>DeepSeekを土台にした派生モデルが多数公開されており、日本語や特定業務に特化したものも生まれています</p></div>
+      </div>
+      <div class="row">
+        <div class="no deep" style="background:var(--brand-deep)">4</div>
+        <div><h4>「なぜ安く作れたか」まで論文で公開されている</h4>
+        <p>技術を隠さず共有する方針。結果として業界全体のコストが下がり、他社のAIの値下げにもつながりました</p></div>
+      </div>
+    </div>
+    <div class="point"><b>POINT</b>一般の利用者にとっての意味は「選択肢が増えた」こと。将来「社内だけで動くAI」を検討するときの有力候補です</div>
+  </div>
+</section>
+
+<!-- ===== 12. コスト ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　DeepSeekならではの武器</div>
+    <h1 class="title">低コスト ── 「桁がひとつ違う」の中身</h1>
+    <div class="lead">DeepSeekがニュースになった最大の理由です</div>
+    <div class="grid g3" style="margin-top:30px">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 5l4 5 4-5"/><path d="M12 10v9M8.5 13h7M8.5 16h7"/></svg></div>
+        <h3>使う側の料金</h3>
+        <p>チャットは基本無料。<br>システムに組み込む場合も、<br>主要な海外モデルの<br><b style="color:#3C476A">数分の1〜数十分の1</b>が目安</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15V9M12 15v-3M17 15V7"/></svg></div>
+        <h3>作る側のコスト</h3>
+        <p>最終学習にかかった費用は<br>数億円規模と報告され、<br>数千億円と言われる<br>他社の水準を大きく下回った</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5 6 .8-4.4 4.2 1.1 6-5.2-2.9L6.8 19.5l1.1-6L3.5 9.3l6-.8z"/></svg></div>
+        <h3>だから何が変わる？</h3>
+        <p>「1回いくらか」を気にせず、<br>大量の文書処理や試作を<br>回せる。<b style="color:#3C476A">AIを試す心理的な<br>ハードルが消える</b></p>
+      </div>
+    </div>
+    <div class="ex" style="margin-top:28px">
+      <div class="k">目安</div>
+      <div class="v">文字数に換算すると、<b>日本語で百万字ほどのやりとりが数十円〜数百円</b>の水準。文庫本にして十数冊分を読ませても、コーヒー1杯に届きません。</div>
+    </div>
+    <div class="note">※ 金額はいずれも報道・公開情報にもとづく概算の目安です。実際の料金は利用条件やモデルの世代によって変わるため、必ず公式サイトの最新価格をご確認ください</div>
+  </div>
+</section>
+
+<!-- ===== 13. 使い分け ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　DeepSeekならではの武器</div>
+    <h1 class="title">ほかのAIと、どう使い分ける？</h1>
+    <div class="lead">「得意」と同じくらい「不向き」をはっきりさせるのがコツです</div>
+    <div class="grid fill g2" style="margin-top:30px">
+      <div class="card" style="text-align:left;padding:30px 32px;border-color:#BFD0FF;background:#F7F9FF">
+        <h3 style="text-align:left;color:var(--brand);margin-bottom:18px">◎ こんなときは DeepSeek</h3>
+        <p style="text-align:left;font-size:14.5px;line-height:2.3;color:#3C476A">
+        ・数学、論理、プログラムなど<b>答えを検証できる問題</b><br>
+        ・AIが<b>どう考えたか</b>を確かめながら進めたい<br>
+        ・費用をかけずに高性能をとにかく試したい<br>
+        ・公開情報を大量に、機械的に処理したい</p>
+      </div>
+      <div class="card" style="text-align:left;padding:30px 32px;border-color:#F0D2CF;background:#FFF8F7">
+        <h3 style="text-align:left;color:#C4564E;margin-bottom:18px">△ こんなときは 別のAIを</h3>
+        <p style="text-align:left;font-size:14.5px;line-height:2.3;color:#3C476A">
+        ・<b>会社の機密や個人情報</b>を含む相談<br>
+        ・今日のニュースなど<b>最新の事実</b>の調査<br>
+        ・画像生成・音声での会話・Office連携<br>
+        ・中国に関わる政治的にデリケートな話題</p>
+      </div>
+    </div>
+    <div class="point"><b>POINT</b>「公開情報 ＋ 論理」の仕事に強い。裏返せば「秘密を預ける相手」には選ばない ── これが原則です</div>
+  </div>
+</section>
+
+<!-- ===== 14. 料金 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　DeepSeekならではの武器</div>
+    <h1 class="title">使い方は3通り。入り口は無料です</h1>
+    <div class="lead">個人で試すなら、いちばん左だけ知っていれば十分です</div>
+    <div class="grid g3" style="margin-top:44px">
+      <div class="plan reco">
+        <div class="tag">まずはここから</div>
+        <h3>Webチャット</h3>
+        <div class="price">$0 / 月</div>
+        <p>ブラウザとスマホアプリで利用<br>DeepThink（推論）も<br>ファイル読み込みも無料<br>登録はメールアドレスだけ</p>
+      </div>
+      <div class="plan">
+        <h3>API<br>（システム組み込み）</h3>
+        <div class="price">従量課金</div>
+        <p>自社の仕組みに組み込む方法<br>使った分だけの支払い<br>試作なら数百円で足りることも<br>技術者向けの選択肢</p>
+      </div>
+      <div class="plan">
+        <h3>オープンソース版<br>（自前で運用）</h3>
+        <div class="price">モデルは無料</div>
+        <p>ダウンロードして自社環境へ<br>データを外に出さずに使える<br>かかるのは設備と運用の費用<br>情報管理を重視する組織向け</p>
+      </div>
+    </div>
+    <div class="note">※ 2026年8月時点の情報にもとづく整理です。提供条件・価格は変更されることがあるため、最新情報は必ず公式サイトでご確認ください</div>
+  </div>
+</section>
+
+<!-- ===== 15. 第3部 扉 ===== -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">3</div>
+    <h1>仕事で使いこなす</h1>
+    <div class="lead">今日の業務がひとつ楽になる、最初の一歩</div>
+    <div class="chips"><span>はじめ方</span><span>実際の会話例</span><span>光る頼み方</span><span>注意点</span></div>
+  </div>
+</section>
+
+<!-- ===== 16. はじめ方 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　仕事で使いこなす</div>
+    <h1 class="title">はじめ方は3分で終わります</h1>
+    <div class="lead">ChatGPTを始めたときと、ほぼ同じ流れです</div>
+    <div class="rows" style="margin-top:38px">
+      <div class="row" style="padding:22px 24px">
+        <div class="no">1</div>
+        <div><h4>chat.deepseek.com にアクセス</h4>
+        <p>スマホアプリ（iPhone・Android）も無料で配布されています。パソコンはブラウザからそのまま使えます</p></div>
+      </div>
+      <div class="row" style="padding:22px 24px">
+        <div class="no alt">2</div>
+        <div><h4>メールアドレスで登録</h4>
+        <p>Googleアカウントでも登録できます。クレジットカードの登録は不要。無料の範囲で最上位モデルまで試せます</p></div>
+      </div>
+      <div class="row" style="padding:22px 24px">
+        <div class="no gold">3</div>
+        <div><h4>日本語で話しかける／「DeepThink」の場所だけ覚える</h4>
+        <p>設定は不要です。入力欄の下にあるボタンだけ確認しておきましょう。押すと「じっくり考えるモード」になります</p></div>
+      </div>
+    </div>
+    <div class="point"><b>POINT</b>最初のひとことは「考え方も見せて」。DeepThinkをオンにして難しめの質問を投げるのが、違いがいちばん分かる入り方です</div>
+  </div>
+</section>
+
+<!-- ===== 17. 会話例 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　仕事で使いこなす</div>
+    <h1 class="title">実際の会話はこんな感じ</h1>
+    <div class="lead">例：値上げの判断を、根拠つきで整理してもらう（DeepThink オン）</div>
+    <div class="chat">
+      <div class="bubble me">原価が12%上がった。「据え置き」「5%値上げ」「10%値上げ」の3案のうち、どれが妥当か考え方を整理して</div>
+      <div class="bubble think">まず利益率がどう動くかを計算しよう。ただし現行の粗利率が示されていないから、場合分けが必要だ。次に値上げによる客離れ……いや、待て。競合が追随するかどうかで前提が変わる。両方の場合を出すべきだな。<span class="tagn">← 考える手順が先に流れる</span></div>
+      <div class="bubble ai">「結論から言うと、粗利率が30%前後なら<b>5%値上げが現実的</b>です。理由は3点あります。<br>① 据え置きの場合、粗利率は約22%まで低下し…」<span class="tagn">← 前提を明示して答える</span></div>
+      <div class="bubble me">②の前提が甘い。競合も同時に値上げする前提で考え直して</div>
+      <div class="bubble ai">「前提を修正します。競合が追随する場合、客離れの影響は小さくなるため<b>10%案も選択肢に入ります</b>。判断の分かれ目は…」<span class="tagn">← 途中から議論を修正できる</span></div>
+    </div>
+    <div class="point"><b>POINT</b>思考が見えるから「どの前提が違うか」をピンポイントで直せる。答えをもらう相手ではなく、議論の相手として使えます</div>
+  </div>
+</section>
+
+<!-- ===== 18. 例文集 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　仕事で使いこなす</div>
+    <h1 class="title">DeepSeekが光る頼み方 例文集</h1>
+    <div class="lead">まずは真似から。そのまま打ち込めばOKです</div>
+    <div style="margin-top:36px">
+      <div class="ex"><div class="k">解く</div><div class="v">「この売上データから来期の必要販売数を計算して。使った式と前提もすべて示して」</div></div>
+      <div class="ex"><div class="k">検算する</div><div class="v">「この見積書の計算に誤りがないか、項目ごとに一つずつ検算して」</div></div>
+      <div class="ex"><div class="k">組み立てる</div><div class="v">「Excelで在庫管理表を作りたい。関数の設計を、考え方の順序から説明して」</div></div>
+      <div class="ex"><div class="k">詰める</div><div class="v">「この企画の弱点を、反対する立場から論理的に3つ指摘して」</div></div>
+      <div class="ex"><div class="k">学ぶ</div><div class="v">「（DeepThinkをオンで）この問題を専門家はどんな順序で考えるか、思考の流れごと見せて」</div></div>
+    </div>
+    <div class="point"><b>POINT</b>共通点は「答えを自分で検証できる仕事」。感性の勝負より、筋道の通る仕事を任せるのが正解です</div>
+  </div>
+</section>
+
+<!-- ===== 19. 注意点 ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　仕事で使いこなす</div>
+    <h1 class="title">使う前に知っておきたい注意点</h1>
+    <div class="lead">便利さと同じくらい、線引きが大事なAIです。ここは正直にお伝えします</div>
+    <div class="rows" style="margin-top:28px">
+      <div class="row" style="padding:18px 24px">
+        <div class="no warn">!</div>
+        <div><h4>入力した内容は中国国内のサーバーで扱われます</h4>
+        <p>公式のチャット版が対象です。これを理由に、官公庁や企業で利用を制限している例があります。まず自組織のルールを確認してください</p></div>
+      </div>
+      <div class="row" style="padding:18px 24px">
+        <div class="no warn">!</div>
+        <div><h4>機密情報・個人情報は入力しない</h4>
+        <p>どのAIでも共通の鉄則ですが、DeepSeekでは特に徹底を。顧客名・未公開の数字・人事情報は、伏せ字にしてから相談しましょう</p></div>
+      </div>
+      <div class="row" style="padding:18px 24px">
+        <div class="no warn">!</div>
+        <div><h4>政治的に敏感な話題では回答が偏る・断られることがある</h4>
+        <p>中国に関わるテーマでは特にその傾向があります。中立的な情報が必要な調査には向きません</p></div>
+      </div>
+      <div class="row" style="padding:18px 24px">
+        <div class="no warn">!</div>
+        <div><h4>事実確認は必ず自分の手で</h4>
+        <p>学習時点より新しい出来事は苦手です。数字・固有名詞・法令の話は、公式情報での裏取りを習慣に</p></div>
+      </div>
+    </div>
+    <div class="point"><b>POINT</b>「公開情報の思考作業に使い、秘密は入れない」。この一線さえ引ければ、無料でとても強力な相棒になります</div>
+  </div>
+</section>
+
+<!-- ===== 20. 総まとめ ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　仕事で使いこなす</div>
+    <h1 class="title">シリーズ総まとめ ── 5つのAI、こう使い分ける</h1>
+    <div class="lead">優劣ではなく「持ち味」の違い。すべて無料で始められます</div>
+    <div style="margin-top:34px">
+      <div class="sum"><div class="dot" style="background:#12A37F"></div><div class="nm">ChatGPT</div><div class="rl">万能の相談役</div><div class="ds">アイデア出し・画像生成・音声会話。迷ったらまずこれ</div></div>
+      <div class="sum"><div class="dot" style="background:#C15F3C"></div><div class="nm">Claude</div><div class="rl">文章の職人</div><div class="ds">長い資料の読み込みと、そのまま出せる品質の文章づくり</div></div>
+      <div class="sum"><div class="dot" style="background:#3B7BEA"></div><div class="nm">Gemini</div><div class="rl">生活の相棒</div><div class="ds">スマホ・カメラ・Gmail連携。日常の「今ここ」に強い</div></div>
+      <div class="sum"><div class="dot" style="background:#0A6ED1"></div><div class="nm">Copilot</div><div class="rl">職場の同僚</div><div class="ds">Word・Excel・Windowsの中で働く。会社でも安心して使える</div></div>
+      <div class="sum" style="border-color:var(--brand);border-width:2px;background:#F7F9FF"><div class="dot" style="background:#4D6BFE"></div><div class="nm">DeepSeek</div><div class="rl">論理の専門家</div><div class="ds">考える過程を見せながら解く。無料で、理数系と検証の仕事に強い</div></div>
+    </div>
+    <div class="point"><b>POINT</b>「日常はChatGPT、長文はClaude、スマホはGemini、会社のPCはCopilot、そして"考え方"まで見たいときはDeepSeek」</div>
+  </div>
+</section>
+
+<!-- ===== 21. まとめ ===== -->
+<section class="slide dark close">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="inner">
+    <div class="eyebrow" style="color:var(--gold)">まとめ</div>
+    <h1 class="title" style="color:#fff">今日、覚えておくこと</h1>
+    <div class="msg">DeepSeekは、思考の過程まで見せてくれる「開かれた研究者肌のAI」。<br>
+    使いどころさえ選べば、無料で最強クラスの頭脳が手に入ります。</div>
+    <div class="grid3">
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><h4>DeepSeekとは</h4></div>
+        <p>中国発の対話型AI。推論の可視化・オープンソース・圧倒的な低コストが持ち味</p>
+      </div>
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M5 8h14"/><path d="M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg></div><h4>付き合い方</h4></div>
+        <p>公開情報の論理作業に使い、機密は入れない。事実確認は自分の手で</p>
+      </div>
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><path d="M5 19l3-.8 8.5-8.5a2.6 2.6 0 0 0-3.7-3.7L4.3 14.5z"/><path d="M13 7l4 4"/></svg></div><h4>今日やること</h4></div>
+        <p>DeepThinkをオンにして、いま抱えている「答えの出ない問題」をひとつ相談する</p>
+      </div>
+    </div>
+    <div class="last">まずは今日、DeepSeekに「考える過程」をひとつ見せてもらいましょう。</div>
+  </div>
+</section>
+
+<!-- ===== 22. CTA ===== -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">もっと学びたい方へ</div>
+    <h1 class="title">実際の画面を見ながら、一緒に体験しませんか</h1>
+    <div class="lead">DeepThinkの使い方や、5つのAIの使い分けを実演する「AI活用セミナー」を開催しています</div>
+    <div class="cta">
+      <div class="field"><div class="lb">次回セミナー日程</div><div class="vl">［ 日程を入力してください ］</div></div>
+      <div class="field"><div class="lb">お申し込み・詳細</div><div class="vl">［ 申込みページURLを入力してください ］</div></div>
+    </div>
+    <div class="point"><b>NEXT</b>この資料の内容は、動画でも詳しく解説予定です。お楽しみに！</div>
+  </div>
+</section>
+
+</body>
+</html>
