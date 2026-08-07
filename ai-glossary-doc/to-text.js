@@ -52,5 +52,20 @@ for (const r of tbl.matchAll(/<tr><td class="a">([\s\S]*?)<\/td><td class="f">([
   out.push(`| ${txt(r[1])} | ${txt(r[2])} | ${txt(r[3])} |`);
 out.push('');
 
-fs.writeFileSync(path.join(__dirname,'AI用語ハンドブック.md'), out.join('\n').replace(/\n{3,}/g,'\n\n'));
-console.log('用語', n, '／文字数', out.join('\n').length);
+const md = out.join('\n').replace(/\n{3,}/g,'\n\n');
+fs.writeFileSync(path.join(__dirname,'AI用語ハンドブック.md'), md);
+
+// Word やメールに貼る用に、Markdown記号を記号見出しへ置き換えた版も出す
+const plain = md.split('\n').map(l => {
+  if (l.trim() === '---') return '─'.repeat(46);
+  let m;
+  if ((m = /^# (.+)$/.exec(l))) return `『${m[1]}』`;
+  if ((m = /^## (.+)$/.exec(l))) return `\n${'='.repeat(46)}\n【${m[1]}】\n${'='.repeat(46)}`;
+  if ((m = /^### (.+)$/.exec(l))) return `■ ${m[1]}`;
+  return l.replace(/^\*\*(.+)\*\*$/, '▼ $1')
+          .replace(/^- \*\*(.+?)\*\*：/, '　◇ $1：')
+          .replace(/^- 関連：/, '　→ 関連：')
+          .replace(/\*\*/g, '');
+}).join('\n').replace(/\n{3,}/g,'\n\n');
+fs.writeFileSync(path.join(__dirname,'AI用語ハンドブック.txt'), plain);
+console.log('用語', n, '／md', md.length, '文字／txt', plain.length, '文字');
