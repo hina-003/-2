@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>AIを使って成果を出せる人の条件</title>
+<style>
+  :root{
+    --ink:#13212B; --brand:#0E7C6B; --brand-d:#0A5B4E; --accent:#C9553D;
+    --gold:#C08A22; --tint:#EAF5F2; --tint2:#FBF0ED; --line:#DCE6E3; --text:#2C3B42;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+    color:var(--text);background:#8C9A99;font-feature-settings:"palt" 1}
+  .slide{position:relative;width:1280px;height:720px;overflow:hidden;background:#fff;
+    margin:0 auto 24px;padding:52px 62px 0;page-break-after:always;break-after:page}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .blob{position:absolute;border-radius:50%;z-index:0}
+  .light .blob-a{width:300px;height:300px;right:-95px;top:-115px;background:var(--tint)}
+  .light .blob-b{width:220px;height:220px;left:-115px;bottom:-105px;background:#F1F7F5}
+  .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+
+  .eyebrow{font-size:14.5px;font-weight:700;color:var(--brand);letter-spacing:.06em;margin-bottom:8px}
+  h1.title{font-size:40px;font-weight:700;color:var(--ink);line-height:1.25}
+  h1.title em{font-style:normal;color:var(--brand)}
+  h1.title b{font-weight:700;color:var(--accent)}
+  .lead{font-size:15.5px;color:#8A9A9C;margin-top:11px;line-height:1.7}
+
+  .point{margin-top:auto;margin-bottom:46px;background:var(--tint);border-radius:12px;
+    padding:21px 26px;display:flex;align-items:center;gap:18px;font-size:14.5px;color:#33474C}
+  .point b{color:var(--brand);font-weight:700;letter-spacing:.1em;font-size:12.5px;flex-shrink:0}
+  .point.warm{background:var(--tint2)} .point.warm b{color:var(--accent)}
+
+  .dark{background:var(--ink);color:#fff}
+  .dark .blob-1{width:330px;height:330px;right:-70px;top:-130px;background:var(--brand)}
+  .dark .blob-2{width:200px;height:200px;left:-85px;bottom:-85px;background:var(--accent)}
+  .dark .blob-3{width:150px;height:150px;right:130px;bottom:-62px;background:var(--brand-d)}
+
+  /* 表紙 */
+  .cover{padding:0}
+  .cover .inner{justify-content:center;padding:0 88px}
+  .chip-top{display:inline-block;background:rgba(255,255,255,.13);color:#B6DDD5;font-size:13.5px;
+    font-weight:700;letter-spacing:.08em;padding:9px 22px;border-radius:22px;margin-bottom:24px;width:fit-content}
+  .cover .kicker{font-size:25px;font-weight:700;color:#DCEFEA;margin-bottom:13px}
+  .cover h1{font-size:60px;font-weight:700;color:#fff;line-height:1.2}
+  .cover h1 span{color:var(--gold)}
+  .cover .sub{font-size:16.5px;color:#93A8A8;margin-top:26px;line-height:1.8}
+  .mark{position:absolute;right:112px;top:224px;width:122px;height:122px;border-radius:50%;
+    background:#fff;display:flex;align-items:center;justify-content:center;z-index:3}
+  .mark svg{width:60px;height:60px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 章扉 */
+  .sec .inner{justify-content:center;padding-bottom:36px}
+  .sec .num{font-size:100px;font-weight:700;color:var(--gold);line-height:.9;margin-bottom:20px}
+  .sec h1{font-size:44px;font-weight:700;color:#fff}
+  .sec .lead{color:#8FA5A4;margin-top:15px;font-size:16px}
+  .chips{display:flex;gap:12px;margin-top:46px;flex-wrap:wrap;max-width:1080px}
+  .chips span{background:rgba(255,255,255,.09);color:#BFD5D1;font-size:13.5px;padding:10px 22px;border-radius:22px}
+
+  /* 3枚カード */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:32px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:27px 23px;
+    text-align:center;min-height:290px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 2px 10px rgba(20,60,55,.05)}
+  .card .ico{width:55px;height:55px;border-radius:50%;margin:0 auto 15px;background:var(--brand);
+    display:flex;align-items:center;justify-content:center}
+  .card .ico.alt{background:var(--accent)} .card .ico.gold{background:var(--gold)}
+  .card .ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18.5px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:11px}
+  .card p{font-size:13.5px;line-height:1.85;color:#78888C}
+
+  /* 目次 */
+  .toc-row{display:flex;align-items:center;gap:20px;background:var(--tint);border-radius:12px;
+    padding:22px 26px;margin-bottom:15px}
+  .toc-row .ico{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font-size:17px;
+    font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .toc-row .ico.alt{background:var(--accent)} .toc-row .ico.gold{background:var(--gold)}
+  .toc-row .t{font-size:20px;font-weight:700;color:var(--ink);flex-shrink:0}
+  .toc-row .d{margin-left:auto;font-size:13.5px;color:#8A9A9C;text-align:right}
+
+  /* 対比表 */
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0 7px;margin-top:22px}
+  table.cmp th{font-size:14px;font-weight:700;padding:11px 20px;text-align:left}
+  table.cmp th.h0{width:150px;color:#98A8AA;font-size:13px}
+  table.cmp th.h1{background:#F0F2F2;color:#6E7E82;border-radius:9px}
+  table.cmp th.h2{background:var(--brand);color:#fff;border-radius:9px}
+  table.cmp td{font-size:13.8px;padding:11px 20px;vertical-align:middle;line-height:1.55}
+  table.cmp td.k{font-size:13px;font-weight:700;color:var(--ink)}
+  table.cmp td.a{background:#F7F8F8;color:#7E8E92;border-radius:9px}
+  table.cmp td.b{background:var(--tint);color:#1F4B44;font-weight:700;border-radius:9px}
+
+  /* 工程フロー */
+  .flow{display:flex;align-items:stretch;gap:7px;margin-top:34px}
+  .flow .st{flex:1;background:var(--tint);border-radius:11px;padding:22px 10px;text-align:center;
+    display:flex;flex-direction:column;justify-content:center;min-height:152px}
+  .flow2{display:flex;gap:7px;margin-top:9px}
+  .flow2 .sk3{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--brand);
+    line-height:1.55;padding:0 2px}
+  .flow2 .sk3.off{color:#B6C2C4}
+  .flow .st .n{font-size:11.5px;font-weight:700;color:var(--brand);letter-spacing:.08em;margin-bottom:8px}
+  .flow .st .l{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.4}
+  .flow .st .w{font-size:11px;color:#8A9A9C;margin-top:7px}
+  .flow .st.ai{background:var(--ink)}
+  .flow .st.ai .n{color:var(--gold)} .flow .st.ai .l{color:#fff} .flow .st.ai .w{color:#8FA5A4}
+  .band{margin-top:16px;display:flex;gap:7px;font-size:12.5px;font-weight:700}
+  .band .h{flex:3;background:var(--tint2);color:var(--accent);border-radius:8px;padding:9px;text-align:center}
+  .band .m{flex:1;background:#E7EAEA;color:#6E7E82;border-radius:8px;padding:9px;text-align:center}
+  .band .h2{flex:3;background:var(--tint2);color:var(--accent);border-radius:8px;padding:9px;text-align:center}
+
+  /* 8つの力の地図 */
+  .map{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:28px}
+  .map .g{min-height:238px}
+  .map .g{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px 17px;
+    box-shadow:0 2px 8px rgba(20,60,55,.05)}
+  .map .g .ph{font-size:11.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:20px;
+    padding:4px 12px;width:fit-content;margin-bottom:11px;letter-spacing:.04em}
+  .map .g .gl{font-size:12.5px;font-weight:700;color:var(--brand-d);line-height:1.6;
+    padding-bottom:13px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+  .map .g:nth-child(2) .ph{background:#12897A} .map .g:nth-child(3) .ph{background:var(--gold)}
+  .map .g:nth-child(4) .ph{background:var(--accent)}
+  .map .g .s{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+  .map .g .s:last-child{margin-bottom:0}
+  .map .g .s .no{font-size:11px;font-weight:700;color:#fff;background:var(--ink);width:19px;height:19px;
+    border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .map .g .s .nm{font-size:16px;font-weight:700;color:var(--ink);line-height:1.35}
+  .map .g .s .ds{font-size:12.5px;color:#8A9A9C;display:block;margin-top:3px;line-height:1.5}
+  .base{margin-top:15px;background:var(--ink);border-radius:12px;padding:17px 26px;display:flex;
+    align-items:center;gap:18px}
+  .base .lb{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.08em;flex-shrink:0}
+  .base .tx{font-size:14px;color:#C4D5D2}
+
+  /* 力の詳細ページ */
+  .sk{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:26px;flex:1;margin-bottom:44px}
+  .sk .why,.sk .vs{display:flex;flex-direction:column}
+  .sk .why h4{font-size:14px;font-weight:700;color:var(--brand);margin-bottom:11px;
+    padding-left:10px;border-left:3.5px solid var(--brand)}
+  .sk .why p{font-size:15.5px;line-height:2.05;color:#4C5C60}
+  .scene{margin-top:20px}
+  .scene .lb{font-size:12px;font-weight:700;color:#98A8AA;letter-spacing:.06em;margin-bottom:9px}
+  .scene .row{display:flex;gap:8px;flex-wrap:wrap}
+  .scene .row span{background:#F2F6F5;border-radius:8px;padding:9px 14px;font-size:12.8px;
+    color:#4C5C60;line-height:1.4}
+  .sk .act{margin-top:auto;background:var(--tint2);border-radius:12px;padding:21px 24px}
+  .sk .act .lb{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin-bottom:7px}
+  .sk .act p{font-size:15.5px;line-height:1.75;color:#5C4038;font-weight:700}
+  .sk .vs .r{border-radius:12px;padding:21px 24px;margin-bottom:15px}
+  .sk .vs .r.a{background:#F5F7F7}
+  .sk .vs .r.b{background:var(--ink)}
+  .sk .vs .r .lb{font-size:11.5px;font-weight:700;letter-spacing:.06em;margin-bottom:8px}
+  .sk .vs .r.a .lb{color:#909FA3} .sk .vs .r.b .lb{color:var(--gold)}
+  .sk .vs .r .tx{font-size:16px;line-height:1.7;font-weight:700}
+  .sk .vs .r.a .tx{color:#7E8E92} .sk .vs .r.b .tx{color:#fff}
+  .sk .vs .ng{font-size:13.2px;line-height:1.8;color:#8A9A9C;padding:16px 18px;margin-top:auto;
+    background:#F7F8F8;border-radius:12px}
+  .sk .vs .ng b{color:var(--ink);font-weight:700}
+
+  /* チェックリスト */
+  .chk{display:grid;grid-template-columns:1fr 1fr;gap:11px 22px;margin-top:26px}
+  .chk .i{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:14px 17px}
+  .chk .i .bx{width:19px;height:19px;border:2px solid var(--brand);border-radius:4px;flex-shrink:0;margin-top:2px}
+  .chk .i .tx{font-size:13.8px;line-height:1.55;color:var(--text)}
+  .chk .i .tg{font-size:11px;font-weight:700;color:var(--brand);display:block;margin-top:4px}
+  .score{display:flex;gap:13px;margin-top:17px}
+  .score .s{flex:1;border-radius:11px;padding:15px 18px;text-align:center}
+  .score .s.l1{background:#F5F7F7} .score .s.l2{background:var(--tint2)} .score .s.l3{background:var(--brand)}
+  .score .s .n{font-size:19px;font-weight:700;margin-bottom:4px}
+  .score .s.l1 .n{color:#8A9A9C} .score .s.l2 .n{color:var(--accent)} .score .s.l3 .n{color:#fff}
+  .score .s .t{font-size:13px}
+  .score .s.l1 .t{color:#8A9A9C} .score .s.l2 .t{color:#8A6357} .score .s.l3 .t{color:#D6EDE8}
+
+  /* 習慣・ロードマップ */
+  .habit{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:30px}
+  .habit .h{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 23px;min-height:246px;
+    box-shadow:0 2px 10px rgba(20,60,55,.05)}
+  .habit .h .n{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;font-size:17px;
+    font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+  .habit .h:nth-child(2) .n{background:var(--gold)} .habit .h:nth-child(3) .n{background:var(--accent)}
+  .habit .h h4{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:11px;line-height:1.4}
+  .habit .h p{font-size:13.5px;line-height:1.85;color:#78888C}
+  .habit .h .tag{font-size:11.5px;font-weight:700;color:var(--brand);margin-top:11px}
+
+  .road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+  .road .w{background:var(--tint);border-radius:13px;padding:26px 22px;min-height:272px}
+  .road .w .wk{font-size:12px;font-weight:700;color:#fff;background:var(--brand);border-radius:16px;
+    padding:4px 13px;width:fit-content;margin-bottom:13px}
+  .road .w:nth-child(2) .wk{background:#12897A} .road .w:nth-child(3) .wk{background:var(--gold)}
+  .road .w:nth-child(4) .wk{background:var(--accent)}
+  .road .w h4{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:11px;line-height:1.4}
+  .road .w p{font-size:13.5px;line-height:1.95;color:#78888C}
+  .road .w .sk2{font-size:11.5px;font-weight:700;color:var(--brand);margin-top:10px}
+
+  /* 落とし穴 */
+  .pit{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+  .pit .p{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:22px 24px;box-shadow:0 2px 8px rgba(20,60,55,.04)}
+  .pit .p .x{font-size:14.5px;color:var(--accent);width:330px;flex-shrink:0;line-height:1.5;font-weight:700}
+  .pit .p .ar{color:#C3CFCE;font-size:15px;flex-shrink:0}
+  .pit .p .o{font-size:14.2px;color:#3C4C50;line-height:1.5}
+
+  /* 締め */
+  .close h1{color:#fff}
+  .close .msg{font-size:18px;line-height:1.95;color:#B8CCC9;margin-top:19px}
+  .close .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+  .close .box{background:rgba(255,255,255,.07);border-radius:14px;padding:25px;min-height:190px}
+  .close .box .hd{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+  .close .box .bi{width:37px;height:37px;border-radius:50%;background:var(--gold);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center}
+  .close .box .bi svg{width:18px;height:18px;stroke:#13212B;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .close .box h4{font-size:16.5px;font-weight:700;color:#fff}
+  .close .box p{font-size:13.8px;line-height:1.9;color:#AEC2BF}
+  .close .last{margin-top:auto;margin-bottom:50px;width:fit-content;background:var(--gold);color:#1E1503;
+    border-radius:12px;padding:19px 33px;font-size:18px;font-weight:700}
+
+  .cta{margin-top:34px}
+  .cta .field{background:var(--tint);border-radius:12px;padding:23px 30px;margin-bottom:15px}
+  .cta .field .lb{font-size:13.5px;font-weight:700;color:var(--brand);margin-bottom:9px}
+  .cta .field .vl{font-size:18.5px;color:#93A5A6}
+
+  @page{size:1280px 720px;margin:0}
+  @media print{body{background:#fff}.slide{margin:0}}
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<section class="slide dark cover">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg></div>
+  <div class="inner">
+    <span class="chip-top">AIセミナー 特別編</span>
+    <div class="kicker">その差は、AIの性能では埋まらない</div>
+    <h1>「AIを使える人」と<br><span>成果を出せる人</span>の違い</h1>
+    <div class="sub">同じAIを使っているのに、なぜ差がつくのか。答えは、人の側にあります。</div>
+  </div>
+</section>
+
+<!-- 2 はじめに -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">はじめに</div>
+    <h1 class="title">この資料で持ち帰れる3つのこと</h1>
+    <div class="lead">「AIの使い方」ではなく、「AIを使う人の力」の話をします</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></div>
+        <h3>差の正体がわかる</h3>
+        <p>同じAIを使っているのに<br>成果が違う理由を、<br>工程に分けて説明できる</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20V11"/></svg></div>
+        <h3>8つの力を測れる</h3>
+        <p>成果を分ける力を分解し、<br>自分がいまどこにいるかを<br>チェックリストで確認できる</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M5 19l3-.8 8.5-8.5a2.6 2.6 0 0 0-3.7-3.7L4.3 14.5z"/><path d="M13 7l4 4"/></svg></div>
+        <h3>明日から動ける</h3>
+        <p>力ごとに「明日からの一手」を<br>用意。30日で回す<br>手順まで落とし込む</p>
+      </div>
+    </div>
+    <div class="point"><b>対象</b>AIを触ったことはある　／　でも「思ったほど楽になっていない」　／　チームでの活用を進めたい</div>
+  </div>
+</section>
+
+<!-- 3 目次 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">目次</div>
+    <h1 class="title">3部構成でお届けします</h1>
+    <div style="margin-top:34px">
+      <div class="toc-row"><div class="ico">1</div><div class="t">なぜ差がつくのか</div>
+        <div class="d">前提の変化・3つの分かれ道・使える人と成果を出せる人・AIが代われない工程</div></div>
+      <div class="toc-row"><div class="ico gold">2</div><div class="t">成果を分ける8つの力</div>
+        <div class="d">課題設定・情報収集・言語化・質問・要約・批判的思考・判断・AI活用＋土台</div></div>
+      <div class="toc-row"><div class="ico alt">3</div><div class="t">どう鍛えるか</div>
+        <div class="d">自己診断・3つの習慣・30日の進め方・よくある落とし穴</div></div>
+    </div>
+    <div class="point"><b>結論</b>先に言ってしまうと ── <b style="letter-spacing:0">AIの使い方より、AIに何をさせるかを決める力</b>のほうが、成果を大きく左右します</div>
+  </div>
+</section>
+
+<!-- 4 第1部扉 -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">1</div>
+    <h1>なぜ差がつくのか</h1>
+    <div class="lead">同じ道具を持っているのに、成果が違う。その構造を分解します</div>
+    <div class="chips"><span>前提が変わった</span><span>3つの分かれ道</span><span>使える人と成果を出せる人</span><span>AIが代われない工程</span></div>
+  </div>
+</section>
+
+<!-- 5 前提が変わった -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　なぜ差がつくのか</div>
+    <h1 class="title">「AIを使えること」は、もう強みではない</h1>
+    <div class="lead">数年前まで差別化要因だったものが、いまは前提条件になりました</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg></div>
+        <h3>かつて：使えること自体が価値</h3>
+        <p>触っている人が少なく、<br>「AIで作りました」と言うだけで<br>驚かれる時期があった</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 14c2.8 0 5 1.6 5 4.4"/></svg></div>
+        <h3>いま：使えるのが当たり前</h3>
+        <p>誰でも無料で最新モデルに<br>触れられる。使えること自体は<br>もう差にならない</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 4v10L12 21l-7.5-4V7z"/><path d="M12 12l7.5-5M12 12v9M12 12L4.5 7"/></svg></div>
+        <h3>これから：何をさせるかで決まる</h3>
+        <p>道具が同じなら、差がつくのは<br>問いの立て方と、<br>出てきたものの扱い方</p>
+      </div>
+    </div>
+    <div class="point warm"><b>POINT</b>AIの性能が上がるほど、道具の差は縮まります。縮まらないのは、それを使う人の側の差です</div>
+  </div>
+</section>
+
+<!-- 6 3つの分かれ道 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　なぜ差がつくのか</div>
+    <h1 class="title">同じAIなのに成果が違う、3つの分かれ道</h1>
+    <div class="lead">性能ではなく、この3か所で結果が決まっています</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.8-.9 1.4v.6"/><circle cx="12" cy="17.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>① 問いが違う</h3>
+        <p>「要約して」と頼めば要約が返る。<br>本当に必要だったのが<br>「次の一手の提案」なら、<br>精度が高くても成果はゼロ</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H11l2 2.5h5A2.5 2.5 0 0 1 20.5 9v8.5A2.5 2.5 0 0 1 18 20H6.5A2.5 2.5 0 0 1 4 17.5z"/></svg></div>
+        <h3>② 渡す材料が違う</h3>
+        <p>AIは手元にない情報を作れない。<br>社内の事情・現場の声・<br>実際の数字を渡せる人ほど、<br>返ってくる答えが具体的になる</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 13L16 12h5"/></svg></div>
+        <h3>③ 受け取り方が違う</h3>
+        <p>出てきたものをそのまま出すか、<br>叩き台として磨くか。<br>ここで最終的な品質と、<br>自分の信用が分かれる</p>
+      </div>
+    </div>
+    <div class="point"><b>共通点</b>3つとも、AIの中ではなく <b style="letter-spacing:0">AIの手前と後ろ</b> で起きています。だから性能が上がっても自動では埋まりません</div>
+  </div>
+</section>
+
+<!-- 7 対比表 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　なぜ差がつくのか</div>
+    <h1 class="title">「使える人」と「成果を出せる人」</h1>
+    <div class="lead">優劣ではなく、AIとの向き合い方の違いです</div>
+    <table class="cmp">
+      <tr><th class="h0"></th><th class="h1">AIを使える人</th><th class="h2">AIを使って成果を出せる人</th></tr>
+      <tr><td class="k">頼み方</td><td class="a">思いついたまま質問する</td><td class="b">目的・読み手・条件・形式を設計して渡す</td></tr>
+      <tr><td class="k">渡す材料</td><td class="a">質問文だけを送る</td><td class="b">関係する資料と前提を添えて送る</td></tr>
+      <tr><td class="k">往復の回数</td><td class="a">1回で終える</td><td class="b">3〜5回掘って、前提を変えて試す</td></tr>
+      <tr><td class="k">出力の扱い</td><td class="a">そのまま使う・転送する</td><td class="b">叩き台として組み直し、事実を確認する</td></tr>
+      <tr><td class="k">うまくいかない時</td><td class="a">「AIは使えない」と結論づける</td><td class="b">指示と材料のどちらが悪かったかを疑う</td></tr>
+      <tr><td class="k">成果の範囲</td><td class="a">自分の作業が少し速くなる</td><td class="b">型を共有して、チームの速度が上がる</td></tr>
+      <tr><td class="k">責任の所在</td><td class="a">「AIがそう言った」</td><td class="b">採用した理由を自分の言葉で説明できる</td></tr>
+    </table>
+    <div class="point warm"><b>注意</b>この表の右側は、才能ではなく<b style="letter-spacing:0">習慣</b>です。全部あとから身につけられます</div>
+  </div>
+</section>
+
+<!-- 8 AIが代われない工程 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　なぜ差がつくのか</div>
+    <h1 class="title">AIが代わってくれるのは、7工程のうち1つだけ</h1>
+    <div class="lead">仕事の流れに置いてみると、人が担う範囲がはっきりします</div>
+    <div class="flow">
+      <div class="st"><div class="n">STEP 1</div><div class="l">問いを<br>立てる</div><div class="w">何を解くか</div></div>
+      <div class="st"><div class="n">STEP 2</div><div class="l">材料を<br>集める</div><div class="w">前提と資料</div></div>
+      <div class="st"><div class="n">STEP 3</div><div class="l">指示<br>する</div><div class="w">条件と形式</div></div>
+      <div class="st ai"><div class="n">STEP 4</div><div class="l">生成<br>する</div><div class="w">ここがAI</div></div>
+      <div class="st"><div class="n">STEP 5</div><div class="l">検証<br>する</div><div class="w">事実と論理</div></div>
+      <div class="st"><div class="n">STEP 6</div><div class="l">決める</div><div class="w">責任を負う</div></div>
+      <div class="st"><div class="n">STEP 7</div><div class="l">実行・<br>説明する</div><div class="w">people work</div></div>
+    </div>
+    <div class="flow2">
+      <div class="sk3">①課題設定</div><div class="sk3">②情報収集</div><div class="sk3">③言語化<br>④質問</div>
+      <div class="sk3 off">AIの担当</div><div class="sk3">⑤要約<br>⑥批判的思考</div><div class="sk3">⑦判断</div><div class="sk3">⑧AI活用</div>
+    </div>
+    <div class="band"><div class="h">人が担う（3工程）</div><div class="m">AI</div><div class="h2">人が担う（3工程）</div></div>
+    <div class="point"><b>POINT</b>モデルが賢くなって上がるのは STEP 4 の質だけ。<b style="letter-spacing:0">残り6工程の質は、人の力がそのまま出ます</b></div>
+  </div>
+</section>
+
+<!-- 9 第2部扉 -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">2</div>
+    <h1>成果を分ける8つの力</h1>
+    <div class="lead">6つの人間工程を支える力を、仕事の流れに沿って並べました</div>
+    <div class="chips"><span>①課題設定力</span><span>②情報収集力</span><span>③言語化力</span><span>④質問力</span><span>⑤要約力</span><span>⑥批判的思考力</span><span>⑦判断力</span><span>⑧AI活用力</span></div>
+  </div>
+</section>
+
+<!-- 10 8つの力の地図 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力</div>
+    <h1 class="title">8つの力の地図</h1>
+    <div class="lead">AIに渡す前・渡すとき・受け取ったあと・決めるとき。4つの局面に2つずつ</div>
+    <div class="map">
+      <div class="g">
+        <div class="ph">渡す前</div>
+        <div class="gl">ここで成果の上限が決まる</div>
+        <div class="s"><span class="no">1</span><span><span class="nm">課題設定力</span><span class="ds">何を解くべきかを決める</span></span></div>
+        <div class="s"><span class="no">2</span><span><span class="nm">情報収集力</span><span class="ds">判断の材料を集める</span></span></div>
+      </div>
+      <div class="g">
+        <div class="ph">渡すとき</div>
+        <div class="gl">ここで出力の精度が決まる</div>
+        <div class="s"><span class="no">3</span><span><span class="nm">言語化力</span><span class="ds">要求を言葉にする</span></span></div>
+        <div class="s"><span class="no">4</span><span><span class="nm">質問力</span><span class="ds">往復して引き出す</span></span></div>
+      </div>
+      <div class="g">
+        <div class="ph">受け取ったあと</div>
+        <div class="gl">ここで品質と信用が決まる</div>
+        <div class="s"><span class="no">5</span><span><span class="nm">要約力</span><span class="ds">要点を抜き、組み直す</span></span></div>
+        <div class="s"><span class="no">6</span><span><span class="nm">批判的思考力</span><span class="ds">疑い、根拠を確かめる</span></span></div>
+      </div>
+      <div class="g">
+        <div class="ph">決めるとき</div>
+        <div class="gl">ここで成果の広がりが決まる</div>
+        <div class="s"><span class="no">7</span><span><span class="nm">判断力</span><span class="ds">決めて、責任を負う</span></span></div>
+        <div class="s"><span class="no">8</span><span><span class="nm">AI活用力</span><span class="ds">使い分け、仕組みにする</span></span></div>
+      </div>
+    </div>
+    <div class="base"><span class="lb">土台</span><span class="tx">倫理観・情報管理　── 何を入れてよいか、何を明かすべきか。ここが崩れると、上の8つは一瞬で無効になります</span></div>
+    <div class="point"><b>読み方</b>苦手な局面から鍛えるのが近道です。多くの人がつまずくのは <b style="letter-spacing:0">①課題設定</b> と <b style="letter-spacing:0">⑥批判的思考</b> です</div>
+  </div>
+</section>
+
+<!-- 11 力① 課題設定力 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力　／　渡す前</div>
+    <h1 class="title">力① <em>課題設定力</em></h1>
+    <div class="lead">解くべき問いを、自分で立てる力</div>
+    <div class="sk">
+      <div class="why">
+        <h4>なぜAI時代に効くのか</h4>
+        <p>AIは、与えられた問いに答える機械です。問いの外側には出られません。
+        「議事録を要約して」と頼めば要約が返ってきますが、本当に必要だったのが「次の一手の提案」だったなら、
+        どれだけ精度が高くても成果はゼロです。<br><br>
+        AIの性能が上がるほど、問いの質がそのまま成果の上限になります。
+        いい問いを立てられる人だけが、AIの性能を使い切れます。</p>
+        <div class="scene"><div class="lb">この力が試される場面</div><div class="row"><span>上司から「あれ調べといて」と言われたとき</span><span>定例で議題だけ渡されたとき</span><span>他部署から依頼が回ってきたとき</span></div></div>
+        <div class="act"><div class="lb">明日からの一手</div>
+          <p>依頼を受けたら、AIを開く前に<br>「これは何を決めるための材料か」を1行書き出す</p></div>
+      </div>
+      <div class="vs">
+        <div class="r a"><div class="lb">AIを使える人</div><div class="tx">頼まれた作業を、そのままAIに投げる</div></div>
+        <div class="r b"><div class="lb">成果を出せる人</div><div class="tx">「何のための作業か」を確かめてから投げる</div></div>
+        <div class="ng"><b>つまずきの型</b>　いい答えが返ってこないとき、プロンプトの書き方ばかり直してしまう。
+        直すべきは書き方ではなく、問いそのものであることが多い。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 力② 情報収集力 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力　／　渡す前</div>
+    <h1 class="title">力② <em>情報収集力</em></h1>
+    <div class="lead">判断の材料を、出所ごと集める力</div>
+    <div class="sk">
+      <div class="why">
+        <h4>なぜAI時代に効くのか</h4>
+        <p>AIは、手元にない情報を作れません。学習範囲の外にある社内事情・現場の声・生の数字は、
+        人が持ち込むしかない領域です。<br><br>
+        材料が薄いと、返ってくるのは一般論です。逆に、良い材料を渡せる人ほど出力は具体的になります。
+        「AIに聞けば分かる」ではなく「AIに何を渡せるか」が勝負になります。
+        あわせて、その情報がどこから来たかを押さえておくことが、あとの検証を支えます。</p>
+        <div class="scene"><div class="lb">この力が試される場面</div><div class="row"><span>他社の事例を探すとき</span><span>相場観をつかみたいとき</span><span>提案の裏づけが必要なとき</span></div></div>
+        <div class="act"><div class="lb">明日からの一手</div>
+          <p>相談する前に、関係する資料を3つ集めて添付する<br>（過去の類似案件・関連する数字・相手の前提）</p></div>
+      </div>
+      <div class="vs">
+        <div class="r a"><div class="lb">AIを使える人</div><div class="tx">AIに聞けば分かる、と考えている</div></div>
+        <div class="r b"><div class="lb">成果を出せる人</div><div class="tx">AIに渡す材料を、自分で用意する</div></div>
+        <div class="ng"><b>つまずきの型</b>　一般論しか返ってこないと嘆く。原因はモデルではなく、
+        渡した情報が誰にでも当てはまる範囲に留まっていること。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 力③ 言語化力 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力　／　渡すとき</div>
+    <h1 class="title">力③ <em>言語化力</em></h1>
+    <div class="lead">頭の中の要求を、相手が再現できる言葉にする力</div>
+    <div class="sk">
+      <div class="why">
+        <h4>なぜAI時代に効くのか</h4>
+        <p>「いい感じにまとめて」で伝わらないのは、相手が人でもAIでも同じです。
+        曖昧な依頼には、曖昧な答えしか返ってきません。<br><br>
+        この力の価値は、AIへの指示にとどまりません。目的・読み手・条件・形式を明示できる人は、
+        上司への報告も、部下への依頼も、同じようにうまくなります。
+        <b>AIに指示する練習は、そのまま仕事の伝達訓練になっている</b>ということです。</p>
+        <div class="scene"><div class="lb">この力が試される場面</div><div class="row"><span>文章や資料を書かせるとき</span><span>構成やデザインを頼むとき</span><span>部下に仕事を振るとき</span></div></div>
+        <div class="act"><div class="lb">明日からの一手</div>
+          <p>頼む前に4行書く ──<br>「目的／読み手／条件／出力形式」</p></div>
+      </div>
+      <div class="vs">
+        <div class="r a"><div class="lb">AIを使える人</div><div class="tx">「この資料、いい感じにまとめて」</div></div>
+        <div class="r b"><div class="lb">成果を出せる人</div><div class="tx">「部長への報告用に、決定事項と宿題を各3点、A4半分で」</div></div>
+        <div class="ng"><b>つまずきの型</b>　自分の頭の中では決まっているのに、書かずに省略してしまう。
+        省略した条件は、まず伝わらない。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 力④ 質問力 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力　／　渡すとき</div>
+    <h1 class="title">力④ <em>質問力</em></h1>
+    <div class="lead">一度で終わらせず、往復して引き出す力</div>
+    <div class="sk">
+      <div class="why">
+        <h4>なぜAI時代に効くのか</h4>
+        <p>AIとの仕事は一問一答ではなく、対話です。最初に返ってくる答えは、あくまで叩き台にすぎません。<br><br>
+        「なぜそう言える？」「反対の立場から見ると？」「他に選択肢は？」「一番弱い部分はどこ？」──
+        こう掘るほど質は上がります。1回で見切りをつける人と、5回往復する人。
+        使っているAIは同じでも、手元に残るものはまったく違います。</p>
+        <div class="scene"><div class="lb">この力が試される場面</div><div class="row"><span>企画の壁打ちをするとき</span><span>原因が特定できないとき</span><span>選択肢を広げたいとき</span></div></div>
+        <div class="act"><div class="lb">明日からの一手</div>
+          <p>最初の回答に、必ず1つ追加質問する<br>おすすめは「この案のいちばん弱いところは？」</p></div>
+      </div>
+      <div class="vs">
+        <div class="r a"><div class="lb">AIを使える人</div><div class="tx">1回聞いて、ダメなら「使えない」と結論づける</div></div>
+        <div class="r b"><div class="lb">成果を出せる人</div><div class="tx">3〜5往復で磨き、前提を変えてもう一度試す</div></div>
+        <div class="ng"><b>つまずきの型</b>　完璧なプロンプトを一発で書こうとして手が止まる。
+        雑に投げて往復するほうが、実際には速く着く。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 力⑤ 要約力 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力　／　受け取ったあと</div>
+    <h1 class="title">力⑤ <em>要約力</em></h1>
+    <div class="lead">大量の情報から、意思決定に効く要点を抜く力</div>
+    <div class="sk">
+      <div class="why">
+        <h4>なぜAI時代に効くのか</h4>
+        <p>AIは、放っておくと大量に出力します。長い答えをそのまま人に回すのは、
+        自分の仕事を相手に押しつけているのと同じです。<br><br>
+        「AIに要約させればいい」と思われがちですが、その要約が良いかどうかを判断できるのは、
+        要約力のある人だけです。何が重要かを決めるには、目的と読み手の理解が要ります。
+        そこはAIには渡せません。</p>
+        <div class="scene"><div class="lb">この力が試される場面</div><div class="row"><span>長い議事録を共有するとき</span><span>調査結果を報告するとき</span><span>経営層に上げるとき</span></div></div>
+        <div class="act"><div class="lb">明日からの一手</div>
+          <p>AIの出力を、相手が最初に知るべき1行から<br>自分で並べ替えて書き直す</p></div>
+      </div>
+      <div class="vs">
+        <div class="r a"><div class="lb">AIを使える人</div><div class="tx">AIが作った要約を、そのまま転送する</div></div>
+        <div class="r b"><div class="lb">成果を出せる人</div><div class="tx">目的に合わせて削り、結論から並べ替える</div></div>
+        <div class="ng"><b>つまずきの型</b>　情報を削るのが不安で、全部載せてしまう。
+        受け取る側にとっては、削られていないものは読まれないのと同じ。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 力⑥ 批判的思考力 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力　／　受け取ったあと</div>
+    <h1 class="title">力⑥ <em>批判的思考力</em></h1>
+    <div class="lead">もっともらしさに流されず、根拠を確かめる力</div>
+    <div class="sk">
+      <div class="why">
+        <h4>なぜAI時代に効くのか</h4>
+        <p>AIは、自信のある口調で誤ります。流暢さと正しさは別物で、
+        <b>読みやすい文章ほど疑いにくい</b>という厄介な性質があります。<br><br>
+        崩れやすいのは決まっています。数字・固有名詞・法令・出典の4つです。
+        「合っていそう」で通した瞬間、その責任はAIではなく、出した本人に来ます。
+        疑うことは、AIを信用しないことではなく、自分の名前で出すための手続きです。</p>
+        <div class="scene"><div class="lb">この力が試される場面</div><div class="row"><span>数字を資料に載せるとき</span><span>社外に出す文書を作るとき</span><span>法令や規約に触れる話</span></div></div>
+        <div class="act"><div class="lb">明日からの一手</div>
+          <p>出す前に「この中でいちばん外れたら困る事実は？」<br>を1つ選び、一次情報で確認する</p></div>
+      </div>
+      <div class="vs">
+        <div class="r a"><div class="lb">AIを使える人</div><div class="tx">流暢に書かれた文章を、そのまま信用する</div></div>
+        <div class="r b"><div class="lb">成果を出せる人</div><div class="tx">数字と固有名詞は、必ず一次情報にあたる</div></div>
+        <div class="ng"><b>つまずきの型</b>　全部を確認しようとして疲れ、やがて何も確認しなくなる。
+        外れたときの影響が大きい順に、上位だけ確認するのが続くコツ。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 力⑦ 判断力 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力　／　決めるとき</div>
+    <h1 class="title">力⑦ <em>判断力</em></h1>
+    <div class="lead">不確かな情報のなかで決め、責任を引き受ける力</div>
+    <div class="sk">
+      <div class="why">
+        <h4>なぜAI時代に効くのか</h4>
+        <p>AIは選択肢を並べるところまではやりますが、決めません ── 正確には、決めさせてはいけません。
+        責任を負えない相手に、決定を渡すことはできないからです。<br><br>
+        情報が増えるほど、決断はむしろ難しくなります。AI時代に希少になるのは情報ではなく、
+        <b>決めきること</b>です。そしてその質は、自分の中に価値基準を持っているかどうかで決まります。</p>
+        <div class="scene"><div class="lb">この力が試される場面</div><div class="row"><span>複数案から選ぶとき</span><span>前例のない相談を受けたとき</span><span>反対意見が出ているとき</span></div></div>
+        <div class="act"><div class="lb">明日からの一手</div>
+          <p>AI案を採用するときも、<br>「なぜこれを選んだか」を1行残す</p></div>
+      </div>
+      <div class="vs">
+        <div class="r a"><div class="lb">AIを使える人</div><div class="tx">AIが推してきた案を、そのまま採用する</div></div>
+        <div class="r b"><div class="lb">成果を出せる人</div><div class="tx">AI案を材料に、自分の基準で選び、理由を説明できる</div></div>
+        <div class="ng"><b>つまずきの型</b>　「AIがそう言ったので」と説明してしまう。
+        それは判断を委ねたという告白であり、信用を落とす一言になる。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 力⑧ AI活用力 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力　／　決めるとき</div>
+    <h1 class="title">力⑧ <em>AI活用力</em></h1>
+    <div class="lead">道具を選び、使い分け、仕組みに落とす力</div>
+    <div class="sk">
+      <div class="why">
+        <h4>なぜAI時代に効くのか</h4>
+        <p>どのAIに何をさせるか。無料で足りるのか。社内ルール上、どこまで入れてよいのか。
+        これを判断できると、同じ時間で回る仕事の量が変わります。<br><br>
+        さらに大きいのは、うまくいったやり方を自分の中に留めず、テンプレートや共有設定として
+        <b>仕組みに落とせるか</b>です。ここができる人は、個人の成果をチームの成果に変えられます。
+        評価されるのは、たいていこの段階に進んだ人です。</p>
+        <div class="scene"><div class="lb">この力が試される場面</div><div class="row"><span>毎週の定型業務</span><span>チームで品質を揃えたいとき</span><span>新しいツールの導入判断</span></div></div>
+        <div class="act"><div class="lb">明日からの一手</div>
+          <p>うまくいったプロンプトを1つ、<br>チームに共有する（型として残す）</p></div>
+      </div>
+      <div class="vs">
+        <div class="r a"><div class="lb">AIを使える人</div><div class="tx">ひとつのAIを、何にでも使う</div></div>
+        <div class="r b"><div class="lb">成果を出せる人</div><div class="tx">用途で使い分け、成功パターンを仕組みにする</div></div>
+        <div class="ng"><b>つまずきの型</b>　新しいツールを追いかけ続けて、どれも定着しない。
+        1つを業務に埋め込んでから、次に手を出すほうが結果は出る。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 土台 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　成果を分ける8つの力　／　土台</div>
+    <h1 class="title">8つの力を支える土台 ── <b>倫理観と情報管理</b></h1>
+    <div class="lead">ここが崩れると、上の8つがどれだけ高くても一発で無効になります</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.3-3 8-7.5 9.5-4.5-1.5-7.5-5.2-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>入れてよい情報を<br>判断できる</h3>
+        <p>顧客名・未公開の数字・人事情報。<br>「社外の人に見せられるか」で<br>線を引ける</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h7M8 11h4.5"/></svg></div>
+        <h3>出典と権利を<br>確認する</h3>
+        <p>そのまま社外に出す素材ほど、<br>規約と出典の確認を厚く。<br>作った責任は使う側にある</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg></div>
+        <h3>言い訳に<br>使わない</h3>
+        <p>「AIが言ったから」は通用しない。<br>使うと決めたのは自分、<br>という前提を崩さない</p>
+      </div>
+    </div>
+    <div class="point warm"><b>POINT</b>技術は年々変わりますが、この土台の考え方は変わりません。<b style="letter-spacing:0">迷ったら入れない</b>が、いつの時代も正解です</div>
+  </div>
+</section>
+
+<!-- 20 第3部扉 -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">3</div>
+    <h1>どう鍛えるか</h1>
+    <div class="lead">才能ではなく習慣です。今日から回せる形にまで落とします</div>
+    <div class="chips"><span>自己診断</span><span>3つの習慣</span><span>30日の進め方</span><span>よくある落とし穴</span></div>
+  </div>
+</section>
+
+<!-- 21 自己診断 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　どう鍛えるか</div>
+    <h1 class="title">自己診断 ── 8つのうち、いくつ当てはまりますか</h1>
+    <div class="lead">直近1週間の自分を思い出しながら、正直にチェックしてください</div>
+    <div class="chk">
+      <div class="i"><div class="bx"></div><div class="tx">依頼を受けたとき「何を決めるための作業か」を確認している<span class="tg">① 課題設定力</span></div></div>
+      <div class="i"><div class="bx"></div><div class="tx">AIに相談する前に、手元の資料や前提を渡している<span class="tg">② 情報収集力</span></div></div>
+      <div class="i"><div class="bx"></div><div class="tx">目的・読み手・条件・形式を書いてから頼んでいる<span class="tg">③ 言語化力</span></div></div>
+      <div class="i"><div class="bx"></div><div class="tx">最初の答えで終わらせず、追加で掘っている<span class="tg">④ 質問力</span></div></div>
+      <div class="i"><div class="bx"></div><div class="tx">AIの出力を、自分の言葉で組み直してから出している<span class="tg">⑤ 要約力</span></div></div>
+      <div class="i"><div class="bx"></div><div class="tx">数字と固有名詞を、一次情報で確認している<span class="tg">⑥ 批判的思考力</span></div></div>
+      <div class="i"><div class="bx"></div><div class="tx">その案を採用した理由を、自分の言葉で説明できる<span class="tg">⑦ 判断力</span></div></div>
+      <div class="i"><div class="bx"></div><div class="tx">用途によってAIを使い分け、うまくいった型を残している<span class="tg">⑧ AI活用力</span></div></div>
+    </div>
+    <div class="score">
+      <div class="s l1"><div class="n">0〜2個</div><div class="t">「使える人」の入口。まず③言語化から</div></div>
+      <div class="s l2"><div class="n">3〜5個</div><div class="t">移行中。①課題設定と⑥検証が伸びしろ</div></div>
+      <div class="s l3"><div class="n">6〜8個</div><div class="t">成果を出せる人。次は⑧仕組み化へ</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 3つの習慣 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　どう鍛えるか</div>
+    <h1 class="title">8つを一度に鍛えない。回すのは3つの習慣だけ</h1>
+    <div class="lead">この3つを毎回はさむだけで、8つの力が同時に動き始めます</div>
+    <div class="habit">
+      <div class="h">
+        <div class="n">1</div>
+        <h4>頼む前に、4行書く</h4>
+        <p>目的／読み手／条件／出力形式。<br>この4行を書くだけで、
+        そもそも何を解きたいのかが自分でもはっきりします。</p>
+        <div class="tag">鍛えられる力：① 課題設定・③ 言語化</div>
+      </div>
+      <div class="h">
+        <div class="n">2</div>
+        <h4>もらったら、1つ掘る</h4>
+        <p>「この案のいちばん弱いところは？」<br>この一言を足すだけで、
+        叩き台が検討済みの案に変わります。</p>
+        <div class="tag">鍛えられる力：④ 質問・⑤ 要約</div>
+      </div>
+      <div class="h">
+        <div class="n">3</div>
+        <h4>出す前に、1つ確かめる</h4>
+        <p>いちばん外れたら困る事実を1つ選び、<br>一次情報で確認してから出す。
+        これが自分の名前で出すための手続きです。</p>
+        <div class="tag">鍛えられる力：⑥ 批判的思考・⑦ 判断</div>
+      </div>
+    </div>
+    <div class="point"><b>所要</b>3つ合わせても、追加でかかるのは<b style="letter-spacing:0">1回あたり数分</b>。それで出てくるものの質が変わります</div>
+  </div>
+</section>
+
+<!-- 23 30日 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　どう鍛えるか</div>
+    <h1 class="title">30日で、習慣にする進め方</h1>
+    <div class="lead">1週間にひとつだけ。同時に複数を変えようとすると、どれも続きません</div>
+    <div class="road">
+      <div class="w"><div class="wk">1週目</div><h4>書いてから頼む</h4>
+        <p>すべての依頼で「目的／読み手／条件／形式」の4行を先に書く。うまく書けなかった回もそのまま残しておく。</p>
+        <div class="sk2">① 課題設定・③ 言語化</div></div>
+      <div class="w"><div class="wk">2週目</div><h4>材料を必ず添える</h4>
+        <p>質問文だけで送らない。関係資料・過去の類似例・前提を最低1つ添付してから頼む習慣をつける。</p>
+        <div class="sk2">② 情報収集</div></div>
+      <div class="w"><div class="wk">3週目</div><h4>3往復してから評価する</h4>
+        <p>1回で判断しない。掘る・反論させる・別案を出させる。そのうえで事実確認を1つ入れて締める。</p>
+        <div class="sk2">④ 質問・⑥ 批判的思考</div></div>
+      <div class="w"><div class="wk">4週目</div><h4>型にして共有する</h4>
+        <p>うまくいったやり方を1つ選び、テンプレートやプロジェクト設定にして、チームが使える形で置く。</p>
+        <div class="sk2">⑦ 判断・⑧ AI活用</div></div>
+    </div>
+    <div class="point warm"><b>コツ</b>4週目まで来ると、成果が<b style="letter-spacing:0">自分の作業時間からチームの速度へ</b>移ります。評価が変わるのはここからです</div>
+  </div>
+</section>
+
+<!-- 24 落とし穴 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　どう鍛えるか</div>
+    <h1 class="title">よくある落とし穴 5つ</h1>
+    <div class="lead">熱心な人ほどはまりやすい順に並べました</div>
+    <div class="pit">
+      <div class="p"><div class="x">プロンプト集を集めるだけで満足する</div><div class="ar">→</div>
+        <div class="o">型を覚えるより、自分の目的を言葉にする練習のほうが効く。借り物の型は、目的が違えば機能しない</div></div>
+      <div class="p"><div class="x">AIの回答を、読まずに転送する</div><div class="ar">→</div>
+        <div class="o">読まずに出したものの責任も、出した本人に来る。時短のつもりが、信用の前借りになっている</div></div>
+      <div class="p"><div class="x">1回で諦めて「AIは使えない」と結論づける</div><div class="ar">→</div>
+        <div class="o">最初の答えは叩き台。3往復してから評価する。それでもダメなら、問いか材料を疑う</div></div>
+      <div class="p"><div class="x">なんでもAIにやらせようとする</div><div class="ar">→</div>
+        <div class="o">検証と判断は渡さない。ここを渡した瞬間、自分の仕事は「転送」だけになる</div></div>
+      <div class="p"><div class="x">うまくいった方法を自分の中に留める</div><div class="ar">→</div>
+        <div class="o">共有した瞬間に、個人の工夫がチームの成果に変わる。評価されるのはたいてい、この段階</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 まとめ -->
+<section class="slide dark close">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="inner">
+    <div class="eyebrow" style="color:var(--gold)">まとめ</div>
+    <h1 class="title" style="color:#fff">伸ばすべきは、AIの使い方ではない</h1>
+    <div class="msg">AIを使えることは、もう差になりません。差になるのは、<br>
+    <b style="color:#fff">AIに何をさせるかを決める力</b>と、<b style="color:#fff">出てきたものを引き受ける力</b>です。</div>
+    <div class="g3">
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg></div><h4>差の正体</h4></div>
+        <p>7工程のうちAIが担うのは1つだけ。残り6工程の質が、そのまま成果の差になります</p>
+      </div>
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20V11"/></svg></div><h4>鍛える対象</h4></div>
+        <p>課題設定・情報収集・言語化・質問・要約・批判的思考・判断・AI活用の8つ</p>
+      </div>
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><path d="M5 19l3-.8 8.5-8.5a2.6 2.6 0 0 0-3.7-3.7L4.3 14.5z"/><path d="M13 7l4 4"/></svg></div><h4>今日やること</h4></div>
+        <p>次の依頼で、AIを開く前に4行書く。目的・読み手・条件・出力形式</p>
+      </div>
+    </div>
+    <div class="last">これらはすべて、AIがなくても価値のある力です。</div>
+  </div>
+</section>
+
+<!-- 26 CTA -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">もっと学びたい方へ</div>
+    <h1 class="title">考え方の次は、実際の手を動かす回へ</h1>
+    <div class="lead">ChatGPT・Claude・Gemini・Copilot・DeepSeek の各回では、この8つの力を実際の画面で練習します</div>
+    <div class="cta">
+      <div class="field"><div class="lb">次回セミナー日程</div><div class="vl">［ 日程を入力してください ］</div></div>
+      <div class="field"><div class="lb">お申し込み・詳細</div><div class="vl">［ 申込みページURLを入力してください ］</div></div>
+    </div>
+    <div class="point"><b>NEXT</b>p.21の自己診断は、3か月後にもう一度やってみてください。伸びた項目が、そのまま身についた力です</div>
+  </div>
+</section>
+
+</body>
+</html>
