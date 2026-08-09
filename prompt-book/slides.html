@@ -1,0 +1,913 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<title>プロンプト集（資料版）</title><style>:root{
+  --ink:#0E1F33; --brand:#1F6FB2; --brand-d:#134C7D; --accent:#D2711F;
+  --gold:#C29020; --tint:#EAF2F9; --tint2:#FDF2E7; --line:#DCE5EE; --text:#2A3B4C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  color:var(--text);background:#8794A2;font-feature-settings:"palt" 1}
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;background:#fff;
+  margin:0 auto 24px;padding:48px 60px 0;page-break-after:always;break-after:page}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.blob{position:absolute;border-radius:50%;z-index:0}
+.light .blob-a{width:290px;height:290px;right:-95px;top:-115px;background:var(--tint)}
+.light .blob-b{width:210px;height:210px;left:-115px;bottom:-105px;background:#F2F7FB}
+.inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+
+.eyebrow{font-size:14px;font-weight:700;color:var(--brand);letter-spacing:.06em;margin-bottom:7px}
+h1.title{font-size:36px;font-weight:700;color:var(--ink);line-height:1.25;display:flex;
+  align-items:center;gap:16px}
+h1.title .pno{font-size:19px;font-weight:700;color:#fff;background:var(--brand);
+  border-radius:9px;padding:5px 14px;flex-shrink:0}
+.lead{font-size:14.5px;color:#8593A2;margin-top:9px;line-height:1.65}
+
+.point{margin-top:auto;margin-bottom:42px;background:var(--tint);border-radius:12px;
+  padding:20px 25px;display:flex;align-items:center;gap:18px;font-size:14px;color:#2F4356}
+.point b{color:var(--brand);font-weight:700;letter-spacing:.1em;font-size:12px;flex-shrink:0}
+
+.dark{background:var(--ink);color:#fff}
+.dark .blob-1{width:330px;height:330px;right:-70px;top:-130px;background:var(--brand)}
+.dark .blob-2{width:200px;height:200px;left:-85px;bottom:-85px;background:var(--accent)}
+.dark .blob-3{width:150px;height:150px;right:130px;bottom:-62px;background:var(--brand-d)}
+
+/* 表紙 */
+.cover{padding:0}
+.cover .inner{justify-content:center;padding:0 88px}
+.chip-top{display:inline-block;background:rgba(255,255,255,.13);color:#A9CDE8;font-size:13.5px;
+  font-weight:700;letter-spacing:.08em;padding:9px 22px;border-radius:22px;margin-bottom:24px;width:fit-content}
+.cover .kicker{font-size:24px;font-weight:700;color:#D7E8F4;margin-bottom:13px}
+.cover h1{font-size:66px;font-weight:700;color:#fff;line-height:1.2;display:block}
+.cover h1 span{color:var(--gold);margin-left:12px}
+.cover .sub{font-size:16px;color:#8FA2B2;margin-top:26px;line-height:1.8}
+.mark{position:absolute;right:112px;top:230px;width:118px;height:118px;border-radius:50%;
+  background:#fff;display:flex;align-items:center;justify-content:center;z-index:3}
+.mark svg{width:58px;height:58px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* 使い方カード */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:32px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:27px 23px;
+  text-align:center;min-height:280px;display:flex;flex-direction:column;justify-content:center;
+  box-shadow:0 2px 10px rgba(20,50,80,.05)}
+.card .ico{width:52px;height:52px;border-radius:50%;margin:0 auto 15px;background:var(--brand);
+  color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.card .ico.alt{background:var(--accent)} .card .ico.gold{background:var(--gold)}
+.card h3{font-size:18px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:11px}
+.card p{font-size:13.5px;line-height:1.85;color:#75858F}
+
+/* 目次 */
+.idx{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.idx .ic{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 19px;
+  box-shadow:0 2px 8px rgba(20,50,80,.04)}
+.idx .ih{font-size:15.5px;font-weight:700;color:var(--brand-d);margin-bottom:4px}
+.idx .il{font-size:11.5px;color:#98A6B2;margin-bottom:12px;padding-bottom:10px;
+  border-bottom:1px solid var(--line);line-height:1.5}
+.idx .ii{font-size:13.2px;color:#3E5162;line-height:1.5;margin-bottom:8px;display:flex;gap:9px}
+.idx .ii:last-child{margin-bottom:0}
+.idx .ii .n{font-size:10.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:5px;
+  padding:2px 6px;flex-shrink:0;height:fit-content;margin-top:2px}
+
+/* プロンプト本体 */
+.pgrid{display:grid;grid-template-columns:1fr 268px;gap:20px;margin-top:20px;flex:1;margin-bottom:34px}
+.pbox{background:var(--ink);border-radius:14px;padding:22px 26px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center}
+.pl{display:flex;gap:14px;margin-bottom:11px}
+.pl:last-child{margin-bottom:0}
+.pl .k{font-size:12.5px;font-weight:700;color:var(--gold);width:66px;flex-shrink:0;
+  padding-top:2px;text-align:right}
+.pl .v{font-size:13.4px;line-height:1.72;color:#DCE8F0;flex:1}
+.pl.head{padding-bottom:12px;margin-bottom:13px;border-bottom:1px solid rgba(255,255,255,.14)}
+.pl.head .k{color:#fff}
+.pl.head .v{font-size:15px;font-weight:700;color:#fff;line-height:1.6}
+
+.side{display:flex;flex-direction:column;gap:12px}
+.sbox{background:var(--tint);border-radius:12px;padding:16px 17px}
+.sbox .lb{font-size:11.5px;font-weight:700;color:var(--brand);letter-spacing:.06em;margin-bottom:10px}
+.sbox .vr{display:inline-block;background:#fff;border:1px solid #CFDDE9;border-radius:6px;
+  font-size:11.8px;color:var(--brand-d);padding:4px 8px;margin:0 5px 5px 0;line-height:1.4}
+.warn{background:var(--tint2);border-radius:12px;padding:14px 16px;font-size:11.8px;
+  line-height:1.65;color:#7A5322}
+.use7{margin-top:auto;background:#F6F8FA;border-radius:12px;padding:16px 17px}
+.use7 .lb{font-size:11.5px;font-weight:700;color:#8593A2;letter-spacing:.06em;margin-bottom:9px}
+.use7 .dots{display:flex;flex-wrap:wrap;gap:5px}
+.use7 .dots span{font-size:11px;border-radius:5px;padding:4px 7px;background:#E7ECF1;color:#AEB9C4}
+.use7 .dots span.on{background:var(--brand);color:#fff;font-weight:700}
+
+/* 締め */
+.close h1{color:#fff}
+.close .msg{font-size:17px;line-height:1.9;color:#B4C6D3;margin-top:18px}
+.close .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.close .box{background:rgba(255,255,255,.07);border-radius:14px;padding:26px;min-height:172px}
+.close .box h4{font-size:16px;font-weight:700;color:var(--gold);margin-bottom:13px}
+.close .box p{font-size:15px;line-height:1.8;color:#DCE8F0;font-weight:700}
+.close .last{margin-top:auto;margin-bottom:48px;width:fit-content;background:var(--gold);color:#1E1603;
+  border-radius:12px;padding:18px 30px;font-size:16.5px;font-weight:700}
+
+@page{size:1280px 720px;margin:0}
+@media print{body{background:#fff}.slide{margin:0}}
+</style></head><body>
+<section class="slide dark cover">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h7M8 11h4.5M8 14.5h6"/></svg></div>
+  <div class="inner">
+    <span class="chip-top">AIセミナー 実践編 別冊</span>
+    <div class="kicker">そのまま使えて、崩して応用できる</div>
+    <h1>プロンプト集<span>24</span></h1>
+    <div class="sub">すべて7要素で組んであります。〔　〕を差し替えるだけで使えます。</div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">使い方</div>
+    <h1 class="title">3つのルールだけ守ってください</h1>
+    <div class="lead">この3つを外すと、どんなに良い文例でも精度が出ません</div>
+    <div class="grid3">
+      <div class="card"><div class="ico">1</div><h3>〔　〕を必ず埋める</h3>
+        <p>ここが空のままだと、AIは一般論で埋めます。<br>面倒でも、自分の状況を書くのがいちばんの近道です</p></div>
+      <div class="card"><div class="ico gold">2</div><h3>資料は添付してから送る</h3>
+        <p>「参考資料」がある回は、必ずファイルを添付。<br>記憶だけで答えさせると、作り話が混ざります</p></div>
+      <div class="card"><div class="ico alt">3</div><h3>いらない行は消してよい</h3>
+        <p>全部を使う必要はありません。<br>ただし「目的」と「評価基準」は、残すほど質が上がります</p></div>
+    </div>
+    <div class="point"><b>7要素</b>指示／背景／目的／制約／出力形式／参考資料／評価基準　── 詳しくは本編『プロンプト設計の教科書』をご覧ください</div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">目次</div>
+    <h1 class="title">6分類・全24本</h1>
+    <div class="lead">仕事の場面から引けるように並べています</div>
+    <div class="idx">
+      <div class="ic">
+        <div class="ih">1．書く</div>
+        <div class="il">毎日いちばん時間を取られる仕事から</div>
+        <div class="ii"><span class="n">01</span>社外への依頼メール</div><div class="ii"><span class="n">02</span>お詫びメール</div><div class="ii"><span class="n">03</span>上司への報告メール</div><div class="ii"><span class="n">04</span>提案書・企画書のたたき台</div><div class="ii"><span class="n">05</span>案内文・告知文</div>
+      </div>
+      <div class="ic">
+        <div class="ih">2．読む・要約する</div>
+        <div class="il">読む時間を、判断の時間に変える</div>
+        <div class="ii"><span class="n">06</span>長文資料の要約</div><div class="ii"><span class="n">07</span>議事録から宿題を抽出する</div><div class="ii"><span class="n">08</span>契約書・規約のリスク確認</div><div class="ii"><span class="n">09</span>複数資料の横断比較</div>
+      </div>
+      <div class="ic">
+        <div class="ih">3．考える・企画する</div>
+        <div class="il">答えをもらうのではなく、思考の相手にする</div>
+        <div class="ii"><span class="n">10</span>アイデア出し</div><div class="ii"><span class="n">11</span>壁打ち・反論をもらう</div><div class="ii"><span class="n">12</span>選択肢の比較検討</div><div class="ii"><span class="n">13</span>原因の掘り下げ</div>
+      </div>
+      <div class="ic">
+        <div class="ih">4．整理・構造化する</div>
+        <div class="il">バラバラの情報を、使える形に</div>
+        <div class="ii"><span class="n">14</span>箇条書きを表にする</div><div class="ii"><span class="n">15</span>情報の分類・グルーピング</div><div class="ii"><span class="n">16</span>FAQをつくる</div><div class="ii"><span class="n">17</span>手順書・マニュアルにする</div>
+      </div>
+      <div class="ic">
+        <div class="ih">5．磨く・チェックする</div>
+        <div class="il">出す前のひと手間を、AIに担わせる</div>
+        <div class="ii"><span class="n">18</span>文章の推敲</div><div class="ii"><span class="n">19</span>敬語・トーンの調整</div><div class="ii"><span class="n">20</span>事実確認すべき点を洗い出す</div><div class="ii"><span class="n">21</span>資料への批判的レビュー</div>
+      </div>
+      <div class="ic">
+        <div class="ih">6．仕組みにする</div>
+        <div class="il">一度きりで終わらせず、型として残す</div>
+        <div class="ii"><span class="n">22</span>定型業務のテンプレートを設計させる</div><div class="ii"><span class="n">23</span>カスタムAI用のシステムプロンプトをつくる</div><div class="ii"><span class="n">24</span>プロンプト自体を改善させる</div>
+      </div></div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">1．書く</div>
+    <h1 class="title"><span class="pno">01</span>社外への依頼メール</h1>
+    <div class="lead">使いどころ：相手に動いてもらう必要があるが、押しつけたくないとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">以下の条件で、取引先へ送る依頼メールの本文を作成してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">私は〔部署・役職〕です。相手は〔会社名・関係性・付き合いの長さ〕。これまでの経緯は〔直近のやり取り〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">相手が〔してほしいこと〕を、〔期日〕までに実行できるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">400字以内。「です・ます」。感嘆符は使わない。こちらの都合を押し付ける表現は避け、相手が断りやすい余地も残す。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">件名／宛名／本文／署名前まで。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①依頼内容と期日が本文の前半で分かる ②相手の負担への配慮が1文入っている ③催促の印象を与えない。出力前に自己チェックし、満たさない項目は直してから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔部署・役職〕</span><span class="vr">〔会社名・関係性・付き合いの長さ〕</span><span class="vr">〔直近のやり取り〕</span><span class="vr">〔してほしいこと〕</span><span class="vr">〔期日〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">1．書く</div>
+    <h1 class="title"><span class="pno">02</span>お詫びメール</h1>
+    <div class="lead">使いどころ：謝罪と、今後の見通しの両方を伝えなければならないとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">以下の条件で、お詫びのメール本文を作成してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">〔何が起きたか／いつ／影響範囲〕。相手は〔関係性〕で、この件は〔初めて／再発〕です。原因は〔原因〕。現在の対応状況は〔状況〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">相手の不安を解消し、取引を継続していただくため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">500字以内。言い訳に読める表現は使わない。原因と再発防止策は事実のみを書き、確定していないことは書かない。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">件名／お詫び／経緯と原因／現在の対応／今後の対策／結び。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①冒頭でお詫びが明確 ②いつまでに何が解決するかが書かれている ③相手の被った不利益に触れている。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔何が起きたか／いつ／影響範囲〕</span><span class="vr">〔関係性〕</span><span class="vr">〔初めて／再発〕</span><span class="vr">〔原因〕</span><span class="vr">〔状況〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">1．書く</div>
+    <h1 class="title"><span class="pno">03</span>上司への報告メール</h1>
+    <div class="lead">使いどころ：長い資料や議事録を、決裁できる形に変えたいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">添付の〔資料名〕をもとに、上司への報告メール本文を作成してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">私は〔部署〕。読み手は〔役職〕で、この件の詳細は把握していません。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">〔役職〕が〔判断してほしいこと〕を、その場で判断できるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">600字以内。社内の略語は使わない。金額は〔税抜／税込〕で統一。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">件名／結論3行／決定事項／持ち帰り事項（担当・期日つき）／相談したい点。</div></div>
+<div class="pl"><div class="k">参考資料</div><div class="v">添付資料の範囲で書き、記載のない事項は「資料に記載なし」と明記してください。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①結論が冒頭3行で分かる ②数値に出典がある ③依頼事項に担当と期日がある。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔資料名〕</span><span class="vr">〔部署〕</span><span class="vr">〔役職〕</span><span class="vr">〔判断してほしいこと〕</span><span class="vr">〔税抜／税込〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="on">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">1．書く</div>
+    <h1 class="title"><span class="pno">04</span>提案書・企画書のたたき台</h1>
+    <div class="lead">使いどころ：ゼロから書き始めるのがつらいとき。骨組みだけ作らせる</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">〔テーマ〕についての企画書のたたき台を作成してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">私は〔立場〕。提案先は〔相手〕で、相手が抱えている課題は〔課題〕。競合または既存のやり方は〔現状〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">〔相手〕が〔次の行動：稟議に上げる／打ち合わせを設定する〕に進めるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">A4で2枚相当。専門用語は初出時に短い補足を付ける。数値は仮置きの場合〔仮〕と明記する。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">タイトル／課題の整理／提案内容／期待効果／進め方とスケジュール／概算費用／想定される懸念と回答。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①相手にとっての利点が先に書かれている ②「なぜ今か」に答えている ③反論されそうな点に先回りしている。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔テーマ〕</span><span class="vr">〔立場〕</span><span class="vr">〔相手〕</span><span class="vr">〔課題〕</span><span class="vr">〔現状〕</span><span class="vr">〔次の行動：稟議に上げる／打ち合わせを設定する〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">1．書く</div>
+    <h1 class="title"><span class="pno">05</span>案内文・告知文</h1>
+    <div class="lead">使いどころ：社内外への周知。読み飛ばされずに行動してもらいたいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">〔イベント／制度／変更〕についての案内文を作成してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">告知先は〔対象者〕で、この件について〔何を知っている／何も知らない〕状態です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">対象者が〔してほしい行動〕を、迷わず実行できるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">〔文字数〕以内。日時・場所・申込方法は目立たせる。受け手が「自分に関係あるか」を最初の2行で判断できるようにする。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">件名／リード文／詳細（日時・場所・対象・持ち物）／申込方法／問い合わせ先。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①いつ・どこで・誰が対象かが冒頭で分かる ②次に何をすればよいかが明確 ③読み返さずに1回で理解できる。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔イベント／制度／変更〕</span><span class="vr">〔対象者〕</span><span class="vr">〔何を知っている／何も知らない〕</span><span class="vr">〔してほしい行動〕</span><span class="vr">〔文字数〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">2．読む・要約する</div>
+    <h1 class="title"><span class="pno">06</span>長文資料の要約</h1>
+    <div class="lead">使いどころ：100ページの資料を、読む前に判断したいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">添付の〔資料名〕を要約してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">私は〔立場〕で、この資料を〔誰〕に共有します。相手は〔前提知識の有無〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">〔相手〕が〔判断／理解してほしいこと〕をできるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">全体で〔文字数〕以内。資料に書かれていない解釈や推測は加えない。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">①結論3行 ②重要ポイント5点（各1〜2行）③注意すべき点 ④読むべき箇所の指定（ページ番号）。</div></div>
+<div class="pl"><div class="k">参考資料</div><div class="v">添付資料の範囲でのみ回答し、記載のない事項は「資料に記載なし」と書いてください。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①目的に照らして不要な情報が落ちている ②数値には該当ページが併記されている ③結論だけ読んでも判断できる。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔資料名〕</span><span class="vr">〔立場〕</span><span class="vr">〔誰〕</span><span class="vr">〔前提知識の有無〕</span><span class="vr">〔相手〕</span><span class="vr">〔判断／理解してほしいこと〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="on">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">2．読む・要約する</div>
+    <h1 class="title"><span class="pno">07</span>議事録から宿題を抽出する</h1>
+    <div class="lead">使いどころ：「言った・言わない」をなくし、宿題を確実に回収したいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">添付の議事録から、決定事項と持ち帰り事項を抽出してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">〔会議名〕の議事録です。参加者は〔部署〕。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">誰が・何を・いつまでにやるかを明確にし、抜け漏れをなくすため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">議事録に書かれていない担当者や期日を推測で補わない。不明な場合は「未定」と書き、確認が必要な項目として別に挙げる。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">表で出力。列は「種別（決定／宿題）｜内容｜担当｜期日｜根拠となる発言」。表の下に「確認が必要な項目」を箇条書きで。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①担当と期日が未定のものが漏れなく拾えている ②決定と検討中が混ざっていない ③各行に根拠がある。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔会議名〕</span><span class="vr">〔部署〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">2．読む・要約する</div>
+    <h1 class="title"><span class="pno">08</span>契約書・規約のリスク確認</h1>
+    <div class="lead">使いどころ：法務に上げる前に、論点を自分で把握しておきたいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">添付の〔契約書／規約〕を読み、当社にとって不利になり得る条項を挙げてください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">当社は〔立場：委託者／受託者／利用者〕です。取引の内容は〔概要〕。特に気にしているのは〔懸念点〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">契約前に確認・交渉すべき点を洗い出すため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">条文に書かれていることのみを根拠にする。一般論での注意喚起は不要。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">表で出力。列は「条項番号｜内容の要約｜懸念の理由｜確認・交渉の提案」。リスクの大きい順に並べる。</div></div>
+<div class="pl"><div class="k">参考資料</div><div class="v">添付の条文の範囲で回答してください。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①各項目に条項番号がある ②「なぜ不利になり得るか」が具体的に書かれている ③交渉時にそのまま使える言い方になっている。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔契約書／規約〕</span><span class="vr">〔立場：委託者／受託者／利用者〕</span><span class="vr">〔概要〕</span><span class="vr">〔懸念点〕</span>
+        </div>
+        <div class="warn">この出力は検討材料です。最終的な判断は必ず法務・弁護士にご確認ください。</div>
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="on">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">2．読む・要約する</div>
+    <h1 class="title"><span class="pno">09</span>複数資料の横断比較</h1>
+    <div class="lead">使いどころ：相見積もりや候補比較を、同じ軸で並べたいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">添付した〔件数〕件の資料を比較してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">〔何を選ぶための比較か〕。判断する人は〔誰〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">〔選定基準〕の観点から、どれを選ぶべきかを判断できるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">各資料に書かれている内容のみで比較する。記載がない項目は「記載なし」と書く。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">比較表。行は各資料、列は〔比較軸1〕〔比較軸2〕〔比較軸3〕〔費用〕〔リスク〕。表の下に、選定の観点別のおすすめと、その理由を3行で。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①同じ軸で比較されている ②「記載なし」が推測で埋められていない ③おすすめの理由が表の内容と対応している。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔件数〕</span><span class="vr">〔何を選ぶための比較か〕</span><span class="vr">〔誰〕</span><span class="vr">〔選定基準〕</span><span class="vr">〔比較軸1〕</span><span class="vr">〔比較軸2〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">3．考える・企画する</div>
+    <h1 class="title"><span class="pno">10</span>アイデア出し</h1>
+    <div class="lead">使いどころ：案が煮詰まったとき。数と幅を一気に確保する</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">〔テーマ〕についてのアイデアを出してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">私は〔立場〕。制約条件は〔予算・期間・人員〕。過去に〔試したこと〕は〔結果〕でした。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">〔達成したい状態〕に近づく打ち手を見つけるため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">15案。うち5案は予算ゼロで今週から始められるもの、5案は他業界の事例の応用、5案は常識を疑うもの。すでに試した施策は除く。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">表で出力。列は「案｜狙い｜必要なもの｜想定される難所」。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①すでに試した施策が含まれていない ②具体的で、明日誰かに説明できる粒度 ③似た案が重複していない。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔テーマ〕</span><span class="vr">〔立場〕</span><span class="vr">〔予算・期間・人員〕</span><span class="vr">〔試したこと〕</span><span class="vr">〔結果〕</span><span class="vr">〔達成したい状態〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">3．考える・企画する</div>
+    <h1 class="title"><span class="pno">11</span>壁打ち・反論をもらう</h1>
+    <div class="lead">使いどころ：提案の前に、自分で弱点を潰しておきたいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">私の考えに反論してください。同意や励ましは不要です。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">私は〔立場〕で、〔状況〕にあります。私の考えは〔自分の案・主張をそのまま書く〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">この案の弱点を、実行前に自分で潰しておくため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">反論は3点。それぞれ「最も手強い反対者ならこう言う」という形で書く。抽象的な指摘ではなく、具体的に何が起きるかまで書く。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">各反論について「①反論 ②そう考える根拠 ③私が用意すべき備え」の3段構成。最後に「それでもこの案を進めるべきか」の見解を3行で。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①3つの反論が別々の角度からのものになっている ②私の案の一番弱い部分に触れている ③備えが実行可能。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔立場〕</span><span class="vr">〔状況〕</span><span class="vr">〔自分の案・主張をそのまま書く〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">3．考える・企画する</div>
+    <h1 class="title"><span class="pno">12</span>選択肢の比較検討</h1>
+    <div class="lead">使いどころ：2案・3案で迷い、決め手が見つからないとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">〔A案〕と〔B案〕〔とC案〕を比較し、判断材料を整理してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">〔状況〕。決めるのは〔誰〕で、重視しているのは〔価値基準〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">〔誰〕が納得して意思決定できるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">どちらか一方に肩入れしない。不確実な点は「不確実」と明記する。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">①比較表（軸：初期コスト／運用負荷／リスク／効果が出るまでの期間／撤退のしやすさ）②各案が向いている条件 ③判断を左右する「これが分かれば決まる」問いを3つ。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①同じ基準で公平に比較されている ②「決まらない理由」が言語化されている ③追加で調べるべきことが具体的。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔A案〕</span><span class="vr">〔B案〕</span><span class="vr">〔とC案〕</span><span class="vr">〔状況〕</span><span class="vr">〔誰〕</span><span class="vr">〔価値基準〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">3．考える・企画する</div>
+    <h1 class="title"><span class="pno">13</span>原因の掘り下げ</h1>
+    <div class="lead">使いどころ：問題は起きているが、どこを直せばよいか分からないとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">〔問題・現象〕の原因を整理してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">〔いつから／どのくらいの規模で／どんな状況で起きているか〕。すでに調べたこと・分かっていることは〔既知の情報〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">対策を打つべき箇所を特定するため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">推測と事実を必ず区別して書く。既知の情報と矛盾する仮説は挙げない。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">①考えられる原因を5つ、可能性の高い順に ②各原因について「これを確認すれば切り分けられる」という検証方法 ③まず確認すべき順番。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①原因が重複していない ②各検証方法が実際に実行できる ③事実と推測が区別されている。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔問題・現象〕</span><span class="vr">〔いつから／どのくらいの規模で／どんな状況で起きているか〕</span><span class="vr">〔既知の情報〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">4．整理・構造化する</div>
+    <h1 class="title"><span class="pno">14</span>箇条書きを表にする</h1>
+    <div class="lead">使いどころ：メモや議事メモを、そのまま資料に貼れる形にしたいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">以下の情報を表に整理してください。<br>〔箇条書きやメモをそのまま貼る〕</div></div>
+        <div class="pl"><div class="k">目的</div><div class="v">〔何を比較・確認したいか〕。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">元の情報にない内容は追加しない。情報が欠けているセルは「—」と書く。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">表のみ。列は〔列1〕〔列2〕〔列3〕。表の下に、情報が欠けている項目を箇条書きで。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①元の情報が漏れなく入っている ②推測で埋められたセルがない ③このまま資料に貼れる。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔箇条書きやメモをそのまま貼る〕</span><span class="vr">〔何を比較・確認したいか〕</span><span class="vr">〔列1〕</span><span class="vr">〔列2〕</span><span class="vr">〔列3〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">4．整理・構造化する</div>
+    <h1 class="title"><span class="pno">15</span>情報の分類・グルーピング</h1>
+    <div class="lead">使いどころ：アンケート自由記述や意見を、構造にまとめたいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">以下のバラバラの情報を、意味のあるまとまりに分類してください。<br>〔情報をそのまま貼る〕</div></div>
+        <div class="pl"><div class="k">目的</div><div class="v">〔何のために整理するか〕。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">分類は4〜6グループ。どこにも入らないものは「その他」に逃がさず、なぜ分類できないかを書く。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">グループ名／そのグループの定義1行／該当する項目／このグループへの示唆。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①分類の軸が一貫している ②同じ項目が複数グループに入っていない ③グループ名を見れば中身が想像できる。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔情報をそのまま貼る〕</span><span class="vr">〔何のために整理するか〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">4．整理・構造化する</div>
+    <h1 class="title"><span class="pno">16</span>FAQをつくる</h1>
+    <div class="lead">使いどころ：同じ問い合わせが繰り返し来ているとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">添付の〔資料名〕をもとに、FAQを作成してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">想定する読み手は〔対象者〕で、〔前提知識の有無〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">問い合わせ対応の回数を減らし、読み手が自己解決できるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">質問は実際に聞かれそうな言葉づかいで書く（社内用語ではなく、相手の言葉で）。資料に答えのない質問は、答えを作らず「要確認」として別に挙げる。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">Q＆A形式で15問。よく聞かれそうな順。各回答は3行以内。最後に「資料に答えがなく、確認が必要な質問」を別枠で。</div></div>
+<div class="pl"><div class="k">参考資料</div><div class="v">添付資料の範囲でのみ回答を作成してください。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①質問が読み手の言葉になっている ②回答が資料の記述と一致している ③回答だけ読んで行動できる。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔資料名〕</span><span class="vr">〔対象者〕</span><span class="vr">〔前提知識の有無〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="on">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">4．整理・構造化する</div>
+    <h1 class="title"><span class="pno">17</span>手順書・マニュアルにする</h1>
+    <div class="lead">使いどころ：自分しかできない作業を、引き継げる形にしたいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">以下の作業を、手順書にしてください。<br>〔作業の流れを思いつくまま書く。順不同で可〕</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">この手順書を使うのは〔対象者〕で、〔経験の有無〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">初めての人が、質問せずに最後まで完了できるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">1手順につき1動作。専門用語は使わず、画面上の表記をそのまま書く。判断が必要な箇所は「〜の場合は」と条件を明示する。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">番号付きの手順。各手順に「操作」「確認できること」を書く。最後に「よくあるつまずき」を3つ。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①手順の順番が入れ替わっても困らないか確認済み ②各手順で何が起きるか分かる ③抜けている前提条件がない。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔作業の流れを思いつくまま書く。順不同で可〕</span><span class="vr">〔対象者〕</span><span class="vr">〔経験の有無〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">5．磨く・チェックする</div>
+    <h1 class="title"><span class="pno">18</span>文章の推敲</h1>
+    <div class="lead">使いどころ：書けてはいるが、読みにくいと感じるとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">以下の文章を推敲してください。<br>〔文章を貼る〕</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">この文章の読み手は〔誰〕で、〔どんな場面〕で読まれます。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">〔読み手にしてほしいこと〕が伝わるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">内容と主張は変えない。文の順序の入れ替えは可。〔文字数〕以内に収める。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">①推敲後の文章 ②主な修正点を3つ、「どこを・なぜ直したか」の形で。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①元の主張が変わっていない ②一文が長すぎない ③冗長な言い回しが減っている。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔文章を貼る〕</span><span class="vr">〔誰〕</span><span class="vr">〔どんな場面〕</span><span class="vr">〔読み手にしてほしいこと〕</span><span class="vr">〔文字数〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">5．磨く・チェックする</div>
+    <h1 class="title"><span class="pno">19</span>敬語・トーンの調整</h1>
+    <div class="lead">使いどころ：内容は決まっているが、距離感が合っていないとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">以下の文章のトーンを整えてください。<br>〔文章を貼る〕</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">送り先は〔相手・関係性〕。現状の文章は〔硬すぎる／砕けすぎ／冷たい〕と感じています。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">〔与えたい印象〕になるようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">内容は変えない。過剰な謙譲表現や二重敬語は使わない。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">①調整後の文章 ②変更した箇所と、その意図を箇条書きで。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①二重敬語がない ②へりくだりすぎて内容がぼやけていない ③相手との距離感が一貫している。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔文章を貼る〕</span><span class="vr">〔相手・関係性〕</span><span class="vr">〔硬すぎる／砕けすぎ／冷たい〕</span><span class="vr">〔与えたい印象〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">5．磨く・チェックする</div>
+    <h1 class="title"><span class="pno">20</span>事実確認すべき点を洗い出す</h1>
+    <div class="lead">使いどころ：社外に出す前の、最後の関門として</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">以下の文章について、公開前に事実確認すべき箇所を挙げてください。<br>〔文章を貼る〕</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">この文章は〔公開先・用途〕に使います。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">誤りが表に出る前に、確認すべき箇所を特定するため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">正しいかどうかの判定はしなくて構いません。「確認が必要な箇所」の指摘に徹してください。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">表で出力。列は「該当箇所｜種別（数値／固有名詞／法令／引用／時期）｜外れた場合の影響（大中小）｜確認方法」。影響の大きい順に並べる。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①数値と固有名詞がすべて拾えている ②確認方法が具体的 ③影響度の判断に理由がある。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔文章を貼る〕</span><span class="vr">〔公開先・用途〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">5．磨く・チェックする</div>
+    <h1 class="title"><span class="pno">21</span>資料への批判的レビュー</h1>
+    <div class="lead">使いどころ：提出前に、突っ込まれる点を先に潰しておきたいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">添付の〔資料名〕を、厳しい立場からレビューしてください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">この資料は〔誰〕に〔何のために〕提出します。想定される批判者は〔誰〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">提出前に、突っ込まれる点を潰しておくため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">褒める必要はありません。ただし、指摘には必ず具体的な代案か確認方法を添えてください。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">①論理が弱い箇所3点 ②根拠が不足している箇所3点 ③読み手が最初に抱く疑問3つ ④優先して直すべき順番。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①指摘が資料の該当箇所と紐づいている ②抽象的な感想になっていない ③直し方まで書かれている。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔資料名〕</span><span class="vr">〔誰〕</span><span class="vr">〔何のために〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">6．仕組みにする</div>
+    <h1 class="title"><span class="pno">22</span>定型業務のテンプレートを設計させる</h1>
+    <div class="lead">使いどころ：毎回同じ説明を書いている業務があるとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">〔業務名：週報作成／月次報告など〕を毎回AIに頼めるようにしたいので、そのためのプロンプトのテンプレートを設計してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">この業務は〔頻度〕行います。毎回変わるのは〔変動する情報〕、毎回同じなのは〔固定の条件〕です。読み手は〔誰〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">毎回ゼロから指示を書かずに済むようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">変動部分は〔　〕のプレースホルダーにする。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">①完成したテンプレート本文 ②毎回差し替える箇所の一覧 ③このテンプレートで抜けやすい点。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①固定部分と変動部分が明確に分かれている ②私が説明を足さずに使える ③7要素が含まれている。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔業務名：週報作成／月次報告など〕</span><span class="vr">〔頻度〕</span><span class="vr">〔変動する情報〕</span><span class="vr">〔固定の条件〕</span><span class="vr">〔誰〕</span><span class="vr">〔　〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">6．仕組みにする</div>
+    <h1 class="title"><span class="pno">23</span>カスタムAI用のシステムプロンプトをつくる</h1>
+    <div class="lead">使いどころ：Projects・GPTs・Gemsで、専用のAIを用意したいとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">〔用途：問い合わせ対応／文章校正／企画の壁打ち〕専用のAIを作りたいので、そのシステムプロンプト（毎回の前提として設定しておく指示）を作成してください。</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">使うのは〔誰〕。扱う内容は〔範囲〕。当社の文体は〔特徴〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">誰が使っても同じ品質の答えが返るようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">禁止事項は肯定形で書く（「〜しない」ではなく「〜する」）。答えられない範囲を明示し、その場合の対応も定める。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">①役割の定義 ②守るべき方針 ③回答の型 ④答えられない場合の対応 ⑤禁則事項。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①これを読んだだけで別の人でも同じ運用ができる ②曖昧な指示語がない ③想定外の質問への対応が定められている。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔用途：問い合わせ対応／文章校正／企画の壁打ち〕</span><span class="vr">〔誰〕</span><span class="vr">〔範囲〕</span><span class="vr">〔特徴〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">6．仕組みにする</div>
+    <h1 class="title"><span class="pno">24</span>プロンプト自体を改善させる</h1>
+    <div class="lead">使いどころ：うまくいかないプロンプトの、どこが悪いか分からないとき</div>
+    <div class="pgrid">
+      <div class="pbox">
+        <div class="pl head"><div class="k">指示</div><div class="v">以下のプロンプトを、より正確な回答が得られるように改善してください。<br>〔うまくいかなかったプロンプトを貼る〕</div></div>
+        <div class="pl"><div class="k">背景</div><div class="v">これを使ったとき、〔どんな不満足な結果になったか〕。本当に欲しかったのは〔理想〕です。</div></div>
+<div class="pl"><div class="k">目的</div><div class="v">同じ依頼で、狙った答えが返るようにするため。</div></div>
+<div class="pl"><div class="k">制約</div><div class="v">私の意図を勝手に変えない。追加すべき情報がある場合は、質問の形で挙げる。</div></div>
+<div class="pl"><div class="k">出力形式</div><div class="v">①改善後のプロンプト ②どの要素（指示／背景／目的／制約／出力形式／参考資料／評価基準）が不足していたかの診断 ③私が追加で書くべき情報の質問リスト。</div></div>
+<div class="pl"><div class="k">評価基準</div><div class="v">①元の意図が保たれている ②不足していた要素が具体的に指摘されている ③そのままコピーして使える。自己チェックしてから提示してください。</div></div>
+      </div>
+      <div class="side">
+        <div class="sbox">
+          <div class="lb">差し替えるところ</div>
+          <span class="vr">〔うまくいかなかったプロンプトを貼る〕</span><span class="vr">〔どんな不満足な結果になったか〕</span><span class="vr">〔理想〕</span>
+        </div>
+        
+        <div class="use7">
+          <div class="lb">使っている要素</div>
+          <div class="dots"><span class="on">指示</span><span class="on">背景</span><span class="on">目的</span><span class="on">制約</span><span class="on">出力形式</span><span class="">参考資料</span><span class="on">評価基準</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark close">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="inner">
+    <div class="eyebrow" style="color:var(--gold)">最後に</div>
+    <h1 class="title" style="color:#fff">返ってきた答えに、あと一言</h1>
+    <div class="msg">この3つのどれかを足すだけで、初回の答えが一段仕上がります。</div>
+    <div class="g3">
+      <div class="box"><h4>弱点を聞く</h4><p>「この案のいちばん弱いところはどこですか」</p></div>
+      <div class="box"><h4>確認箇所を聞く</h4><p>「この中で、事実確認が必要な箇所を挙げてください」</p></div>
+      <div class="box"><h4>前提を聞く</h4><p>「前提として置いた仮定を教えてください」</p></div>
+    </div>
+    <div class="last">社外に出す前に、数字・固有名詞・法令・出典は一次情報で確認を。</div>
+  </div>
+</section></body></html>

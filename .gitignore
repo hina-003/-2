@@ -1,1 +1,3 @@
+node_modules/
+package-lock.json
 ai-glossary-doc/handbook.html
