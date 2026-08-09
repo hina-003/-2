@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>プロンプト設計の教科書</title>
+<style>
+  :root{
+    --ink:#0E1F33; --brand:#1F6FB2; --brand-d:#134C7D; --accent:#D2711F;
+    --gold:#C29020; --tint:#EAF2F9; --tint2:#FDF2E7; --line:#DCE5EE; --text:#2A3B4C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+    color:var(--text);background:#8794A2;font-feature-settings:"palt" 1}
+  .slide{position:relative;width:1280px;height:720px;overflow:hidden;background:#fff;
+    margin:0 auto 24px;padding:52px 62px 0;page-break-after:always;break-after:page}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .blob{position:absolute;border-radius:50%;z-index:0}
+  .light .blob-a{width:300px;height:300px;right:-95px;top:-115px;background:var(--tint)}
+  .light .blob-b{width:220px;height:220px;left:-115px;bottom:-105px;background:#F2F7FB}
+  .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+
+  .eyebrow{font-size:14.5px;font-weight:700;color:var(--brand);letter-spacing:.06em;margin-bottom:8px}
+  h1.title{font-size:40px;font-weight:700;color:var(--ink);line-height:1.25}
+  h1.title em{font-style:normal;color:var(--brand)}
+  h1.title b{font-weight:700;color:var(--accent)}
+  .lead{font-size:15.5px;color:#8593A2;margin-top:11px;line-height:1.7}
+
+  .point{margin-top:auto;margin-bottom:46px;background:var(--tint);border-radius:12px;
+    padding:21px 26px;display:flex;align-items:center;gap:18px;font-size:14.5px;color:#2F4356}
+  .point b{color:var(--brand);font-weight:700;letter-spacing:.1em;font-size:12.5px;flex-shrink:0}
+  .point.warm{background:var(--tint2)} .point.warm b{color:var(--accent)}
+
+  .dark{background:var(--ink);color:#fff}
+  .dark .blob-1{width:330px;height:330px;right:-70px;top:-130px;background:var(--brand)}
+  .dark .blob-2{width:200px;height:200px;left:-85px;bottom:-85px;background:var(--accent)}
+  .dark .blob-3{width:150px;height:150px;right:130px;bottom:-62px;background:var(--brand-d)}
+
+  /* 表紙 */
+  .cover{padding:0}
+  .cover .inner{justify-content:center;padding:0 88px}
+  .chip-top{display:inline-block;background:rgba(255,255,255,.13);color:#A9CDE8;font-size:13.5px;
+    font-weight:700;letter-spacing:.08em;padding:9px 22px;border-radius:22px;margin-bottom:24px;width:fit-content}
+  .cover .kicker{font-size:25px;font-weight:700;color:#D7E8F4;margin-bottom:13px}
+  .cover h1{font-size:62px;font-weight:700;color:#fff;line-height:1.2}
+  .cover h1 span{color:var(--gold)}
+  .cover .sub{font-size:16.5px;color:#8FA2B2;margin-top:26px;line-height:1.8}
+  .mark{position:absolute;right:112px;top:224px;width:122px;height:122px;border-radius:50%;
+    background:#fff;display:flex;align-items:center;justify-content:center;z-index:3}
+  .mark svg{width:60px;height:60px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 章扉 */
+  .sec .inner{justify-content:center;padding-bottom:36px}
+  .sec .num{font-size:100px;font-weight:700;color:var(--gold);line-height:.9;margin-bottom:20px}
+  .sec h1{font-size:44px;font-weight:700;color:#fff}
+  .sec .lead{color:#8CA1B2;margin-top:15px;font-size:16px}
+  .chips{display:flex;gap:12px;margin-top:46px;flex-wrap:wrap;max-width:1090px}
+  .chips span{background:rgba(255,255,255,.09);color:#BDD3E2;font-size:13.5px;padding:10px 22px;border-radius:22px}
+
+  /* 3枚カード */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:32px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:27px 23px;
+    text-align:center;min-height:290px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 2px 10px rgba(20,50,80,.05)}
+  .card .ico{width:55px;height:55px;border-radius:50%;margin:0 auto 15px;background:var(--brand);
+    display:flex;align-items:center;justify-content:center}
+  .card .ico.alt{background:var(--accent)} .card .ico.gold{background:var(--gold)}
+  .card .ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18.5px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:11px}
+  .card p{font-size:13.5px;line-height:1.85;color:#75858F}
+
+  /* 目次 */
+  .toc-row{display:flex;align-items:center;gap:20px;background:var(--tint);border-radius:12px;
+    padding:22px 26px;margin-bottom:15px}
+  .toc-row .ico{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font-size:17px;
+    font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .toc-row .ico.alt{background:var(--accent)} .toc-row .ico.gold{background:var(--gold)}
+  .toc-row .t{font-size:20px;font-weight:700;color:var(--ink);flex-shrink:0}
+  .toc-row .d{margin-left:auto;font-size:13.5px;color:#8593A2;text-align:right}
+
+  /* 絞り込みファネル */
+  .fun{margin-top:26px;display:flex;flex-direction:column;gap:8px}
+  .fun .r{display:flex;align-items:center;gap:16px}
+  .fun .r .nm{width:150px;font-size:14px;font-weight:700;color:var(--ink);flex-shrink:0;text-align:right}
+  .fun .r .bar{height:34px;border-radius:7px;background:var(--brand);display:flex;align-items:center;
+    padding:0 15px;color:#fff;font-size:12.5px;font-weight:700;transition:none}
+  .fun .r.g0 .nm{color:#98A6B2} .fun .r.g0 .bar{background:#C9D6E1;color:#5D6E7C}
+  .fun .r .cm{font-size:12.8px;color:#8593A2;flex:1;line-height:1.5}
+  .fun .r:last-child .bar{background:var(--accent)}
+
+  /* 要素テンプレート（全体像） */
+  .tpl{display:grid;grid-template-columns:repeat(2,1fr);gap:13px 20px;margin-top:26px}
+  .tpl .e{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:15px 18px;box-shadow:0 2px 8px rgba(20,50,80,.04)}
+  .tpl .e .no{width:26px;height:26px;border-radius:7px;background:var(--brand);color:#fff;font-size:12.5px;
+    font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+  .tpl .e.acc .no{background:var(--accent)}
+  .tpl .e .nm{font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:5px}
+  .tpl .e .ex{font-size:12.8px;color:#7B8A96;line-height:1.6}
+  .tpl .e .ex b{color:var(--brand-d);font-weight:700}
+
+  /* 要素ページ */
+  .elm{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;margin-top:24px;flex:1;margin-bottom:44px}
+  .elm .lft,.elm .rgt{display:flex;flex-direction:column}
+  .elm h4{font-size:14px;font-weight:700;color:var(--brand);margin-bottom:11px;
+    padding-left:10px;border-left:3.5px solid var(--brand)}
+  .elm .lft p{font-size:15.5px;line-height:2.1;color:#48596A}
+  .elm .tips{margin-top:auto;background:var(--tint);border-radius:12px;padding:22px 24px}
+  .elm .tips .lb{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.08em;margin-bottom:10px}
+  .elm .tips li{font-size:14.2px;line-height:1.8;color:#3E5162;list-style:none;padding-left:16px;
+    position:relative;margin-bottom:7px}
+  .elm .tips li:last-child{margin-bottom:0}
+  .elm .tips li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;
+    border-radius:50%;background:var(--brand)}
+  .ex-bad,.ex-good{border-radius:12px;padding:18px 21px;margin-bottom:13px}
+  .ex-bad{background:#F7F8F9;border:1px solid #E6EAED}
+  .ex-good{background:var(--ink)}
+  .ex-bad .lb,.ex-good .lb{font-size:11.5px;font-weight:700;letter-spacing:.06em;margin-bottom:8px}
+  .ex-bad .lb{color:#A0AEB8} .ex-good .lb{color:var(--gold)}
+  .ex-bad .tx{font-size:14px;line-height:1.7;color:#8593A2}
+  .ex-good .tx{font-size:14.2px;line-height:1.8;color:#fff;font-weight:700}
+  .ex-good .tx small{display:block;font-size:12.5px;color:#9FB6C7;font-weight:400;margin-top:8px;line-height:1.65}
+  .elm .rgt .wh{margin-top:auto;background:var(--tint2);border-radius:12px;padding:17px 20px;
+    font-size:13.2px;line-height:1.8;color:#6B4B28}
+  .elm .rgt .wh b{color:var(--accent);font-weight:700;margin-right:8px}
+
+  /* 効き方マップ */
+  .eff{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:30px}
+  .eff .c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:25px 22px;min-height:268px;
+    box-shadow:0 2px 10px rgba(20,50,80,.05)}
+  .eff .c .hd{font-size:12px;font-weight:700;color:#fff;background:var(--brand);border-radius:18px;
+    padding:5px 14px;width:fit-content;margin-bottom:14px;letter-spacing:.04em}
+  .eff .c:nth-child(2) .hd{background:var(--gold)} .eff .c:nth-child(3) .hd{background:var(--accent)}
+  .eff .c h4{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.4}
+  .eff .c p{font-size:13.5px;line-height:1.85;color:#75858F;margin-bottom:13px}
+  .eff .c .tg{display:flex;gap:7px;flex-wrap:wrap}
+  .eff .c .tg span{background:var(--tint);color:var(--brand-d);font-size:12.5px;font-weight:700;
+    border-radius:7px;padding:6px 11px}
+
+  /* 最小セット */
+  .min{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:26px}
+  .min .m{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 23px;
+    box-shadow:0 2px 8px rgba(20,50,80,.04)}
+  .min .m .sc{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:11px}
+  .min .m .el{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .min .m .el span{font-size:12px;font-weight:700;border-radius:6px;padding:5px 10px;
+    background:var(--brand);color:#fff}
+  .min .m .el span.off{background:#EDF1F4;color:#B0BCC6}
+  .min .m .nt{font-size:12.8px;color:#8593A2;line-height:1.6}
+
+  /* 診断表 */
+  table.diag{width:100%;border-collapse:separate;border-spacing:0 7px;margin-top:22px}
+  table.diag th{font-size:13px;font-weight:700;padding:10px 18px;text-align:left;color:#fff;background:var(--ink)}
+  table.diag th:first-child{border-radius:9px 0 0 9px} table.diag th:last-child{border-radius:0 9px 9px 0}
+  table.diag td{font-size:13.6px;padding:11px 18px;vertical-align:middle;line-height:1.55;background:#FAFCFD}
+  table.diag td:first-child{border-radius:9px 0 0 9px;color:var(--accent);font-weight:700;width:315px}
+  table.diag td:last-child{border-radius:0 9px 9px 0;color:#75858F;font-size:13px}
+  table.diag td.f{color:var(--brand-d);font-weight:700;width:230px}
+
+  /* 追加テクニック・失敗 */
+  .pit{display:flex;flex-direction:column;gap:13px;margin-top:26px}
+  .pit .p{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:20px 23px;box-shadow:0 2px 8px rgba(20,50,80,.04)}
+  .pit .p .x{font-size:14.2px;color:var(--accent);width:325px;flex-shrink:0;line-height:1.5;font-weight:700}
+  .pit .p .ar{color:#C3CFD8;font-size:15px;flex-shrink:0}
+  .pit .p .o{font-size:14px;color:#3B4C5C;line-height:1.55}
+
+  /* 完成テンプレ */
+  .full{margin-top:24px;background:var(--ink);border-radius:14px;padding:28px 34px;flex:1;margin-bottom:44px;
+    display:flex;flex-direction:column;justify-content:center}
+  .full .ln{display:flex;gap:16px;margin-bottom:11px;align-items:baseline}
+  .full .ln:last-child{margin-bottom:0}
+  .full .ln .k{font-size:13.5px;font-weight:700;color:var(--gold);width:104px;flex-shrink:0}
+  .full .ln .v{font-size:14.5px;color:#DCE8F0;line-height:1.75}
+  .full .ln .v i{font-style:normal;color:#8FA6B8}
+  .full .hr{height:1px;background:rgba(255,255,255,.13);margin:16px 0}
+
+  /* 締め */
+  .close h1{color:#fff}
+  .close .msg{font-size:18px;line-height:1.95;color:#B4C6D3;margin-top:19px}
+  .close .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+  .close .box{background:rgba(255,255,255,.07);border-radius:14px;padding:25px;min-height:190px}
+  .close .box .hd{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+  .close .box .bi{width:37px;height:37px;border-radius:50%;background:var(--gold);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center}
+  .close .box .bi svg{width:18px;height:18px;stroke:#0E1F33;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .close .box h4{font-size:16.5px;font-weight:700;color:#fff}
+  .close .box p{font-size:13.8px;line-height:1.9;color:#A8BCCA}
+  .close .last{margin-top:auto;margin-bottom:50px;width:fit-content;background:var(--gold);color:#1E1603;
+    border-radius:12px;padding:19px 33px;font-size:18px;font-weight:700}
+
+  .cta{margin-top:34px}
+  .cta .field{background:var(--tint);border-radius:12px;padding:23px 30px;margin-bottom:15px}
+  .cta .field .lb{font-size:13.5px;font-weight:700;color:var(--brand);margin-bottom:9px}
+  .cta .field .vl{font-size:18.5px;color:#8FA0AE}
+
+  @page{size:1280px 720px;margin:0}
+  @media print{body{background:#fff}.slide{margin:0}}
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<section class="slide dark cover">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="M4 20L20 4M14 4h6v6"/><path d="M4 14v6h6"/><circle cx="12" cy="12" r="2.2"/></svg></div>
+  <div class="inner">
+    <span class="chip-top">AIセミナー 実践編</span>
+    <div class="kicker">プロンプト集を覚えても、精度は上がらない</div>
+    <h1>正確な回答を引き出す<br><span>プロンプト設計</span>の教科書</h1>
+    <div class="sub">7つの構成要素で、AIの答えを「狙ったところ」に着地させる。</div>
+  </div>
+</section>
+
+<!-- 2 はじめに -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">はじめに</div>
+    <h1 class="title">この資料で持ち帰れる3つのこと</h1>
+    <div class="lead">文例の暗記ではなく、自分で組み立てられるようになることを目指します</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="#fff" stroke="none"/></svg></div>
+        <h3>なぜ効くのかがわかる</h3>
+        <p>「こう書くと良い」ではなく、<br>AIの仕組みから見て<br>なぜ精度が上がるのかを説明する</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9h17M9 9v11.5"/></svg></div>
+        <h3>7つの要素で組める</h3>
+        <p>指示・背景・目的・制約・<br>出力形式・参考資料・評価基準。<br>これを埋めれば形になる</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>直し方がわかる</h3>
+        <p>うまくいかないとき、<br>7要素のどれが足りないかを<br>症状から逆引きできる</p>
+      </div>
+    </div>
+    <div class="point warm"><b>前提</b>この資料は<b style="letter-spacing:0">プロンプト集ではありません</b>。文例は別紙に分けてあります。ここでは「なぜそう書くのか」だけを扱います</div>
+  </div>
+</section>
+
+<!-- 3 目次 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">目次</div>
+    <h1 class="title">3部構成でお届けします</h1>
+    <div style="margin-top:34px">
+      <div class="toc-row"><div class="ico">1</div><div class="t">なぜプロンプトで結果が変わるのか</div>
+        <div class="d">AIの答え方の仕組み・絞り込みという考え方・プロンプト集が効かない理由</div></div>
+      <div class="toc-row"><div class="ico gold">2</div><div class="t">7つの構成要素</div>
+        <div class="d">指示・背景・目的・制約・出力形式・参考資料・評価基準／効き方と最小セット</div></div>
+      <div class="toc-row"><div class="ico alt">3</div><div class="t">組み立てと直し方</div>
+        <div class="d">完成テンプレート・実例・症状別の診断表・上乗せの3手・よくある失敗</div></div>
+    </div>
+    <div class="point"><b>結論</b>プロンプト設計とは、<b style="letter-spacing:0">AIが返しうる答えの候補を絞り込む作業</b>です。7要素はその絞り込みの軸にあたります</div>
+  </div>
+</section>
+
+<!-- 4 第1部扉 -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">1</div>
+    <h1>なぜプロンプトで結果が変わるのか</h1>
+    <div class="lead">先に原理を押さえます。ここが腹落ちすると、文例に頼らずに書けるようになります</div>
+    <div class="chips"><span>AIの答え方</span><span>絞り込みという考え方</span><span>プロンプト集が効かない理由</span><span>ビフォーアフター</span></div>
+  </div>
+</section>
+
+<!-- 5 AIの答え方 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　なぜプロンプトで結果が変わるのか</div>
+    <h1 class="title">AIは「答えを知っている」わけではない</h1>
+    <div class="lead">正解を取り出しているのではなく、もっともらしい続きを選び続けています</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 13L16 12h5"/></svg></div>
+        <h3>次の言葉を予測している</h3>
+        <p>文章全体を思いつくのではなく、<br>1語ずつ「次に来そうな語」を<br>選び続けている</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 19V8M12 19V4M17 19v-7"/></svg></div>
+        <h3>候補は常に複数ある</h3>
+        <p>次に来る語の候補は毎回いくつもある。<br>そのどれを選ぶかは、<br>手前の文脈で決まる</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/></svg></div>
+        <h3>手がかりが少ないと平均に寄る</h3>
+        <p>条件が書かれていない部分は、<br>世の中で最もありふれた形が<br>選ばれやすくなる</p>
+      </div>
+    </div>
+    <div class="point"><b>だから</b>「一般論しか返ってこない」のはAIの性能不足ではなく、<b style="letter-spacing:0">絞り込む手がかりを渡していない</b>ことが原因です</div>
+  </div>
+</section>
+
+<!-- 6 絞り込み -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　なぜプロンプトで結果が変わるのか</div>
+    <h1 class="title">プロンプト設計＝<em>答えの候補を絞り込む</em>作業</h1>
+    <div class="lead">要素をひとつ足すごとに、AIが返しうる答えの範囲が狭まっていきます</div>
+    <div class="fun">
+      <div class="r g0"><div class="nm">要素なし</div><div class="bar" style="width:640px">ありうる答え ＝ 無数（説明・要約・比較・批評・作文…）</div></div>
+      <div class="r"><div class="nm">＋ ① 指示</div><div class="bar" style="width:545px">動作が決まる</div><div class="cm">要約なのか提案なのかが確定する</div></div>
+      <div class="r"><div class="nm">＋ ② 背景</div><div class="bar" style="width:465px">状況が決まる</div><div class="cm">業界・立場・経緯が絞られ、一般論から抜ける</div></div>
+      <div class="r"><div class="nm">＋ ③ 目的</div><div class="bar" style="width:395px">取捨の基準が決まる</div><div class="cm">何を残し何を捨てるかの判断軸が入る</div></div>
+      <div class="r"><div class="nm">＋ ④ 制約</div><div class="bar" style="width:335px">境界が決まる</div><div class="cm">長さ・語彙・触れてよい範囲が固定される</div></div>
+      <div class="r"><div class="nm">＋ ⑤ 出力形式</div><div class="bar" style="width:285px">器が決まる</div><div class="cm">受け取ったあとの整形作業が消える</div></div>
+      <div class="r"><div class="nm">＋ ⑥ 参考資料</div><div class="bar" style="width:240px">事実の出どころが決まる</div><div class="cm">作り話の余地が大きく減る</div></div>
+      <div class="r"><div class="nm">＋ ⑦ 評価基準</div><div class="bar" style="width:205px">合格ラインが決まる</div><div class="cm">AI自身が出力前に自己修正できる</div></div>
+    </div>
+    <div class="point warm"><b>POINT</b>足すほど良いのではなく、<b style="letter-spacing:0">狙いに合わせて絞る</b>のが設計です。絞りすぎると発想が広がらない用途もあります</div>
+  </div>
+</section>
+
+<!-- 7 プロンプト集が効かない理由 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　なぜプロンプトで結果が変わるのか</div>
+    <h1 class="title">なぜ「プロンプト集」だけでは足りないのか</h1>
+    <div class="lead">文例が悪いのではなく、文例だけでは足りない部分があるということです</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h7M8 11h4.5"/></svg></div>
+        <h3>背景は借りられない</h3>
+        <p>文例に書けるのは①指示と⑤出力形式まで。<br>②背景と⑥参考資料は、<br>自分の状況にしか存在しない</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 4v10L12 21l-7.5-4V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>目的が違えば正解も違う</h3>
+        <p>同じ「要約して」でも、<br>決裁のためか記録のためかで<br>残すべき情報が入れ替わる</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><path d="M5 19l3-.8 8.5-8.5a2.6 2.6 0 0 0-3.7-3.7L4.3 14.5z"/><path d="M13 7l4 4"/></svg></div>
+        <h3>直せるようにならない</h3>
+        <p>型を丸暗記していると、<br>ずれたときに何を足せばよいかが<br>分からず、書き直すしかなくなる</p>
+      </div>
+    </div>
+    <div class="point"><b>使い分け</b>文例は<b style="letter-spacing:0">出発点として優秀</b>です。この資料の別紙にも用意しています。大事なのは、そこに自分の②背景・③目的・⑥参考資料を足せること</div>
+  </div>
+</section>
+
+<!-- 8 ビフォーアフター -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第1部　なぜプロンプトで結果が変わるのか</div>
+    <h1 class="title">同じ依頼が、7要素でどう変わるか</h1>
+    <div class="lead">例：定例会議の議事録を、上司への報告に変えたい</div>
+    <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:24px;margin-top:26px;flex:1;margin-bottom:44px">
+      <div style="display:flex;flex-direction:column">
+        <div class="ex-bad" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div class="lb">よくある頼み方</div>
+          <div class="tx" style="font-size:16px">「この議事録、いい感じにまとめて」</div>
+          <div class="tx" style="margin-top:18px;font-size:13px;line-height:1.85">
+          → 網羅的で長い要約が返る<br>
+          → 上司が知りたい決定事項が埋もれる<br>
+          → 結局、自分で書き直すことになる</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div class="ex-good" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div class="lb">7要素で組み立てた頼み方</div>
+          <div class="tx" style="font-size:13.6px;line-height:1.95;font-weight:400;color:#DCE8F0">
+          <b style="color:#fff">① 指示</b>　添付の議事録を、報告メールの本文に書き直してください。<br>
+          <b style="color:#fff">② 背景</b>　私は営業企画。読み手は部長で、この会議には出ていません。<br>
+          <b style="color:#fff">③ 目的</b>　部長が追加予算の可否を、その場で判断できるようにするため。<br>
+          <b style="color:#fff">④ 制約</b>　600字以内。社内の略語は使わない。金額は税抜で統一。<br>
+          <b style="color:#fff">⑤ 出力形式</b>　件名／結論3行／決定事項／持ち帰り（担当・期日つき）。<br>
+          <b style="color:#fff">⑥ 参考資料</b>　添付の議事録の範囲で書き、記載のない事項は「議事録に記載なし」と明記。<br>
+          <b style="color:#fff">⑦ 評価基準</b>　①結論が冒頭3行で分かる ②数値に出典の発言者名がある ③依頼事項に担当と期日がある。出力前に自己チェックし、満たない項目は直してから提示。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 第2部扉 -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">2</div>
+    <h1>7つの構成要素</h1>
+    <div class="lead">それぞれが「何を絞り込むためのものか」を軸に整理します</div>
+    <div class="chips"><span>①指示</span><span>②背景</span><span>③目的</span><span>④制約</span><span>⑤出力形式</span><span>⑥参考資料</span><span>⑦評価基準</span></div>
+  </div>
+</section>
+
+<!-- 10 全体像 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">7要素の全体像</h1>
+    <div class="lead">それぞれが担当する「絞り込みの軸」は、はっきり分かれています</div>
+    <div class="tpl">
+      <div class="e"><div class="no">1</div><div><div class="nm">指示 ／ Instruction</div>
+        <div class="ex"><b>動作を絞る</b>　何をしてほしいのかを、動詞ひとつで確定させる</div></div></div>
+      <div class="e"><div class="no">2</div><div><div class="nm">背景 ／ Context</div>
+        <div class="ex"><b>状況を絞る</b>　立場・経緯・読み手を渡し、一般論から抜け出させる</div></div></div>
+      <div class="e"><div class="no">3</div><div><div class="nm">目的 ／ Objective</div>
+        <div class="ex"><b>取捨の基準を絞る</b>　何のためかを示し、残す情報を選ばせる</div></div></div>
+      <div class="e"><div class="no">4</div><div><div class="nm">制約 ／ Constraints</div>
+        <div class="ex"><b>境界を絞る</b>　長さ・語彙・触れてよい範囲を固定する</div></div></div>
+      <div class="e"><div class="no">5</div><div><div class="nm">出力形式 ／ Format</div>
+        <div class="ex"><b>器を絞る</b>　受け取ったあとの整形作業をゼロにする</div></div></div>
+      <div class="e acc"><div class="no">6</div><div><div class="nm">参考資料 ／ Reference</div>
+        <div class="ex"><b>事実の出どころを絞る</b>　作り話の余地を断つ、精度への最大の効き手</div></div></div>
+      <div class="e acc"><div class="no">7</div><div><div class="nm">評価基準 ／ Criteria</div>
+        <div class="ex"><b>合格ラインを絞る</b>　AI自身に出力前の自己修正をさせる</div></div></div>
+      <div class="e" style="background:var(--tint);border-color:transparent;align-items:center">
+        <div style="font-size:13.2px;line-height:1.75;color:#3E5162">
+        <b style="color:var(--brand)">⑥と⑦がいちばん省かれます。</b>そして、この2つが正確さにいちばん効きます</div></div>
+    </div>
+    <div class="point"><b>順番</b>この並びで書くと考えやすくなります。ただし<b style="letter-spacing:0">順番自体に効果はありません</b>。抜けを防ぐためのチェックリストとして使ってください</div>
+  </div>
+</section>
+
+<!-- 11 ① 指示 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">① <em>指示</em>　── 何をしてほしいか</h1>
+    <div class="lead">絞り込む対象：AIが実行する<b>動作</b></div>
+    <div class="elm">
+      <div class="lft">
+        <h4>なぜ効くのか</h4>
+        <p>AIは前から順に語を予測していくため、冒頭で動作が確定すると、それ以降の予測がすべてその方向に引っ張られます。
+        逆に「〜について」だけでは動作が決まらず、説明・要約・比較・批評のどれを返すかはAIの裁量になります。<br><br>
+        「いい感じに」「適切に」といった言葉は、一見指示に見えて動作を含みません。
+        必ず動詞に置き換えます。</p>
+        <div class="tips"><div class="lb">書き方のコツ</div><ul>
+          <li>動詞で終える（要約して／比較して／指摘して／作成して）</li>
+          <li>一度に1つ。複数の作業は分けるか、番号を振って順序を示す</li>
+          <li>曖昧語（いい感じに・うまく・適切に）は必ず動詞へ置き換える</li>
+        </ul></div>
+      </div>
+      <div class="rgt">
+        <div class="ex-bad"><div class="lb">✕ 動作が決まっていない</div>
+          <div class="tx">新商品の資料について</div></div>
+        <div class="ex-good"><div class="lb">○ 動作が1つに決まっている</div>
+          <div class="tx">新商品の企画書のたたき台を作成してください
+          <small>「作成」という動詞で、説明でも批評でもなく生成だと確定する</small></div></div>
+        <div class="wh"><b>ここが要</b>指示だけで十分な場面もあります。単純な調べものや言い換えなら、①だけ書けば足ります。要素を足すのは、狙いがずれたときからで構いません。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ② 背景 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">② <em>背景</em>　── どういう状況の話か</h1>
+    <div class="lead">絞り込む対象：AIが想定する<b>状況と読み手</b></div>
+    <div class="elm">
+      <div class="lft">
+        <h4>なぜ効くのか</h4>
+        <p>AIはあなたの状況を知りません。背景が空白だと、世の中で最もありふれた状況を想定して答えます。
+        これが「一般論しか返ってこない」の正体です。<br><br>
+        立場・業界・経緯・読み手を書くほど、想定される場面が絞られ、答えが自分の現場に寄ってきます。
+        とくに<b>読み手が誰か</b>は、言葉づかいと情報の粒度を同時に決めるため、効果が大きい情報です。</p>
+        <div class="tips"><div class="lb">書き方のコツ</div><ul>
+          <li>自分は誰で、どんな組織の、どういう立場か</li>
+          <li>読み手は誰で、何を知っていて、何を知らないか</li>
+          <li>これまでの経緯（何を試して、なぜうまくいかなかったか）</li>
+        </ul></div>
+      </div>
+      <div class="rgt">
+        <div class="ex-bad"><div class="lb">✕ 状況が空白</div>
+          <div class="tx">お詫びメールを書いて</div></div>
+        <div class="ex-good"><div class="lb">○ 状況が渡されている</div>
+          <div class="tx">取引先へ納期遅延を伝えるメール。相手は3年来の付き合いで、遅延は今回が初めて。原因は部材の入荷遅れ。
+          <small>関係性と経緯があるだけで、謝罪の重さと説明量が自動的に調整される</small></div></div>
+        <div class="wh"><b>ここが要</b>背景は長くて構いません。ただし、答えに影響しない情報を足しても精度は上がりません。「これは判断を変えるか」で取捨します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 ③ 目的 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">③ <em>目的</em>　── 何のためにやるのか</h1>
+    <div class="lead">絞り込む対象：AIが使う<b>取捨選択の基準</b></div>
+    <div class="elm">
+      <div class="lft">
+        <h4>なぜ効くのか</h4>
+        <p>同じ「要約して」でも、目的が変われば正解が入れ替わります。
+        決裁のためなら決定事項と金額が中心になり、記録のためなら網羅性が中心になります。<br><br>
+        目的は、AIが<b>何を残し、何を捨てるか</b>を決める判断軸です。ここが空白だと、
+        AIは捨てる判断ができず、無難に全部を残そうとします。要約が長くなる原因の多くはこれです。</p>
+        <div class="tips"><div class="lb">書き方のコツ</div><ul>
+          <li>「〜のために」「〜できるように」の形で書く</li>
+          <li>読んだ人に次に何をしてほしいかを書く</li>
+          <li>成功した状態を1行で書く（「5分で可否を判断できる」）</li>
+        </ul></div>
+      </div>
+      <div class="rgt">
+        <div class="ex-bad"><div class="lb">✕ 目的がない</div>
+          <div class="tx">この資料を要約して</div></div>
+        <div class="ex-good"><div class="lb">○ 判断軸が渡されている</div>
+          <div class="tx">部長が5分で決裁の可否を判断できるように要約してください
+          <small>「決裁の可否」が基準になり、費用・リスク・期限が優先的に残される</small></div></div>
+        <div class="wh"><b>ここが要</b>①指示と③目的は混同されがちですが別物です。指示は「何をするか」、目的は「なぜするか」。後者がないと、正しく作業して的を外します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 ④ 制約 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">④ <em>制約</em>　── 外してはいけない境界</h1>
+    <div class="lead">絞り込む対象：許される<b>範囲と条件</b></div>
+    <div class="elm">
+      <div class="lft">
+        <h4>なぜ効くのか</h4>
+        <p>指示されていない領域では、AIは自由に振る舞います。長さも語彙も毎回変わり、そのたびに手直しが発生します。
+        制約は、その揺れを止めるための杭です。<br><br>
+        コツは<b>否定形より肯定形</b>です。「専門用語を使わないで」より「中学生に分かる言葉で」のほうが安定します。
+        禁止だけを言われても、代わりに何をすべきかが決まらないためです。</p>
+        <div class="tips"><div class="lb">書き方のコツ</div><ul>
+          <li>否定形は肯定形へ言い換える（〜しない → 〜する）</li>
+          <li>数えられるものは数値で書く（600字以内・3案・A4半分）</li>
+          <li>触れてよい情報の範囲も制約に含める</li>
+        </ul></div>
+      </div>
+      <div class="rgt">
+        <div class="ex-bad"><div class="lb">✕ 禁止だけを並べている</div>
+          <div class="tx">短めに、専門用語は使わないで、堅すぎない感じで</div></div>
+        <div class="ex-good"><div class="lb">○ 満たすべき条件になっている</div>
+          <div class="tx">600字以内。専門用語は初出時に10字程度の補足を付ける。「です・ます」で、感嘆符は使わない。
+          <small>守れたかどうかを、人もAIも判定できる形になっている</small></div></div>
+        <div class="wh"><b>ここが要</b>制約は多いほど良いわけではありません。守れているか自分で判定できないものは、書いても機能しません。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 ⑤ 出力形式 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">⑤ <em>出力形式</em>　── どんな形で受け取るか</h1>
+    <div class="lead">絞り込む対象：答えを載せる<b>器</b></div>
+    <div class="elm">
+      <div class="lft">
+        <h4>なぜ効くのか</h4>
+        <p>形式を指定しないと、AIは説明的な文章で返します。そのままでは資料にもメールにも入らず、
+        受け取ったあとの整形が毎回発生します。<br><br>
+        器を先に決めておくと、AIは中身をその器に合わせて構成します。結果として、
+        情報の抜けも減ります。<b>見出しを指定することは、実は構成を指定すること</b>だからです。
+        いちばん速いのは、出力例を1つ見せることです。</p>
+        <div class="tips"><div class="lb">書き方のコツ</div><ul>
+          <li>見出し構成まで指定する（結論／根拠3点／次の一手）</li>
+          <li>器を明示する（表・箇条書き・メール本文・JSON）</li>
+          <li>説明より例。理想の出力を1つ貼るのが最短</li>
+        </ul></div>
+      </div>
+      <div class="rgt">
+        <div class="ex-bad"><div class="lb">✕ 器が決まっていない</div>
+          <div class="tx">分かりやすくまとめて</div></div>
+        <div class="ex-good"><div class="lb">○ 器と構成が決まっている</div>
+          <div class="tx">表で出力。列は「項目｜現状｜課題｜対策」。行は5つまで。表の下に、優先度の高い1行を添える。
+          <small>比較・貼り付け・共有まで、受け取ったあとの作業がなくなる</small></div></div>
+        <div class="wh"><b>ここが要</b>人が読むなら文章、システムが受け取るなら構造化された形式。この使い分けを最初に決めると、後工程が安定します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 ⑥ 参考資料 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">⑥ <em>参考資料</em>　── 何をもとに答えるか</h1>
+    <div class="lead">絞り込む対象：<b>事実の出どころ</b>　／　正確さへの最大の効き手</div>
+    <div class="elm">
+      <div class="lft">
+        <h4>なぜ効くのか</h4>
+        <p>AIは知らないことも、もっともらしい形で埋めます。仕組み上、空白を空白のまま返すより、
+        それらしい語を置くほうが自然だからです。これがハルシネーションの正体です。<br><br>
+        資料を添えて「ここに書かれていることだけを根拠にする」と縛ると、埋める余地そのものが減ります。
+        逆に、<b>資料を渡さずに固有名詞や数字を尋ねるのが、いちばん危ない使い方</b>です。</p>
+        <div class="tips"><div class="lb">書き方のコツ</div><ul>
+          <li>資料を添付し「この範囲で答える」と明記する</li>
+          <li>書かれていない場合は「資料に記載なし」と答えさせる</li>
+          <li>どこを根拠にしたか、該当箇所を併記させる</li>
+        </ul></div>
+      </div>
+      <div class="rgt">
+        <div class="ex-bad"><div class="lb">✕ 記憶だけで答えさせている</div>
+          <div class="tx">弊社の主力商品の強みを3つ挙げて</div></div>
+        <div class="ex-good"><div class="lb">○ 出どころを固定している</div>
+          <div class="tx">添付の商品カタログをもとに強みを3つ。各項目に該当ページを併記。カタログにない内容は推測せず「記載なし」と書く。
+          <small>確認できる形になり、間違いがあっても検出できる</small></div></div>
+        <div class="wh"><b>ここが要</b>この要素を入れても誤りはゼロになりません。ただし<b>検証できる形</b>になります。それが実務では決定的な差になります。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 ⑦ 評価基準 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">⑦ <em>評価基準</em>　── どうなっていれば合格か</h1>
+    <div class="lead">絞り込む対象：<b>合格ライン</b>　／　もっとも省かれ、もっとも効く要素</div>
+    <div class="elm">
+      <div class="lft">
+        <h4>なぜ効くのか</h4>
+        <p>合格条件を先に書いておくと、AIはそれを満たす方向に出力を寄せます。
+        さらに「出力後、この基準で自己チェックして直してから出す」と添えると、
+        AIは自分の答えを読み直し、抜けを埋めてから提示します。<br><br>
+        つまり、<b>人がレビューする前に一段仕上がった状態で出てくる</b>ということです。
+        往復の回数が目に見えて減るため、費やす時間あたりの効果がいちばん大きい要素です。</p>
+        <div class="tips"><div class="lb">書き方のコツ</div><ul>
+          <li>チェック項目は3つ程度。多すぎると効かなくなる</li>
+          <li>満たしたか○×で言えるように書く</li>
+          <li>最後に「自己チェックし、満たさない項目は直してから提示」と添える</li>
+        </ul></div>
+      </div>
+      <div class="rgt">
+        <div class="ex-bad"><div class="lb">✕ 何も書かない（大多数）</div>
+          <div class="tx">（評価基準の記載なし）</div></div>
+        <div class="ex-good"><div class="lb">○ 合格条件と自己点検</div>
+          <div class="tx">次を満たすこと：①結論が冒頭3行で分かる ②数値に出典がある ③専門用語がゼロ。出力前に自己チェックし、満たない項目は修正してから提示してください。
+          <small>AIが自分で穴を見つけて埋めるため、初回の完成度が上がる</small></div></div>
+        <div class="wh"><b>ここが要</b>自己チェックは万能ではありません。AIが見落とすことも当然あります。人の確認を省くためではなく、<b>人の確認を軽くするため</b>の要素です。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 効き方マップ -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">7要素は、それぞれ効く場所が違う</h1>
+    <div class="lead">「精度が出ない」「狙いがずれる」「毎回バラつく」は、原因も対処も別物です</div>
+    <div class="eff">
+      <div class="c">
+        <div class="hd">正確さに効く</div>
+        <h4>事実が合っているか</h4>
+        <p>誤りや作り話を減らす方向に働く要素。数字・固有名詞を扱う仕事では、ここを厚くします。</p>
+        <div class="tg"><span>② 背景</span><span>⑥ 参考資料</span><span>⑦ 評価基準</span></div>
+      </div>
+      <div class="c">
+        <div class="hd">狙いに効く</div>
+        <h4>方向が合っているか</h4>
+        <p>正しく作業しているのに的を外す、を防ぐ要素。企画・提案・要約で効きます。</p>
+        <div class="tg"><span>① 指示</span><span>③ 目的</span><span>⑦ 評価基準</span></div>
+      </div>
+      <div class="c">
+        <div class="hd">安定に効く</div>
+        <h4>毎回同じ品質か</h4>
+        <p>人やタイミングで結果がブレるのを止める要素。チームで使う型ほど重要になります。</p>
+        <div class="tg"><span>④ 制約</span><span>⑤ 出力形式</span></div>
+      </div>
+    </div>
+    <div class="point warm"><b>読み方</b>⑦評価基準だけが2つの列に入っています。<b style="letter-spacing:0">合格条件は、正確さと方向の両方を縛る</b>ためです。省かれがちですが、効果はいちばん広い要素です</div>
+  </div>
+</section>
+
+<!-- 19 最小セット -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第2部　7つの構成要素</div>
+    <h1 class="title">毎回7つ全部を書く必要はありません</h1>
+    <div class="lead">用途ごとの「これだけは」を決めておくと、続きます</div>
+    <div class="min">
+      <div class="m">
+        <div class="sc">ちょっとした調べもの・言い換え</div>
+        <div class="el"><span>①指示</span><span class="off">②</span><span class="off">③</span><span class="off">④</span><span class="off">⑤</span><span class="off">⑥</span><span class="off">⑦</span></div>
+        <div class="nt">動詞ひとつで十分。ここに要素を足しても、かかる手間に見合いません</div>
+      </div>
+      <div class="m">
+        <div class="sc">文章を書かせる（メール・報告・案内）</div>
+        <div class="el"><span>①指示</span><span>②背景</span><span>③目的</span><span class="off">④</span><span>⑤出力形式</span><span class="off">⑥</span><span class="off">⑦</span></div>
+        <div class="nt">読み手と目的が入るだけで、書き直し量が大きく減ります</div>
+      </div>
+      <div class="m">
+        <div class="sc">資料を読ませる（要約・調査・チェック）</div>
+        <div class="el"><span>①指示</span><span class="off">②</span><span>③目的</span><span class="off">④</span><span>⑤出力形式</span><span>⑥参考資料</span><span>⑦評価基準</span></div>
+        <div class="nt">⑥と⑦が要。事実を扱うので、出どころと合格条件を必ず書きます</div>
+      </div>
+      <div class="m">
+        <div class="sc">毎週・毎月くり返す業務</div>
+        <div class="el"><span>①</span><span>②</span><span>③</span><span>④</span><span>⑤</span><span>⑥</span><span>⑦</span></div>
+        <div class="nt">1回だけ7つ全部を書き、テンプレートやProjectsに保存。以降は資料を差し替えるだけ</div>
+      </div>
+    </div>
+    <div class="point"><b>考え方</b>7要素は<b style="letter-spacing:0">毎回埋める書式ではなく、ずれたときに見返すチェックリスト</b>です。まずは①③⑤の3つから始めるのが現実的です</div>
+  </div>
+</section>
+
+<!-- 20 第3部扉 -->
+<section class="slide dark sec">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+  <div class="inner">
+    <div class="num">3</div>
+    <h1>組み立てと直し方</h1>
+    <div class="lead">書けるようになるだけでなく、ずれたときに直せるようになるところまで</div>
+    <div class="chips"><span>完成テンプレート</span><span>症状別の診断表</span><span>上乗せの3手</span><span>よくある失敗</span></div>
+  </div>
+</section>
+
+<!-- 21 完成テンプレート -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　組み立てと直し方</div>
+    <h1 class="title">そのまま使えるテンプレート</h1>
+    <div class="lead">〔 〕を埋めるだけ。不要な行は消して構いません</div>
+    <div class="full">
+      <div class="ln"><div class="k">① 指示</div><div class="v">〔資料名〕を〔動詞：要約／比較／作成／指摘〕してください。</div></div>
+      <div class="ln"><div class="k">② 背景</div><div class="v">私は〔立場・部署〕です。読み手は〔誰〕で、〔何を知っている／知らない〕。経緯は〔これまでの状況〕。</div></div>
+      <div class="ln"><div class="k">③ 目的</div><div class="v">〔読み手〕が〔してほしい行動・判断〕できるようにするためです。</div></div>
+      <div class="ln"><div class="k">④ 制約</div><div class="v">〔文字数〕以内。〔語彙・トーンの条件〕。〔触れてよい情報の範囲〕。</div></div>
+      <div class="ln"><div class="k">⑤ 出力形式</div><div class="v">〔器：表／箇条書き／メール本文〕で。構成は〔見出し1〕／〔見出し2〕／〔見出し3〕。</div></div>
+      <div class="ln"><div class="k">⑥ 参考資料</div><div class="v">添付の〔資料名〕の範囲で答えてください。記載のない事項は推測せず「資料に記載なし」と明記してください。</div></div>
+      <div class="ln"><div class="k">⑦ 評価基準</div><div class="v">次を満たすこと：①〔条件1〕 ②〔条件2〕 ③〔条件3〕。<br>出力前にこの基準で自己チェックし、満たさない項目は修正してから提示してください。</div></div>
+      <div class="hr"></div>
+      <div class="ln"><div class="k">最後に一言</div><div class="v"><i>不明点があれば、作業を始める前に質問してください。</i>　── この1行で、前提のずれたまま完成させる事故が防げます</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 診断表 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　組み立てと直し方</div>
+    <h1 class="title">うまくいかないときの診断表</h1>
+    <div class="lead">症状から、足りていない要素を逆引きできます</div>
+    <table class="diag">
+      <tr><th>症状</th><th>足りていない要素</th><th>足す一文の例</th></tr>
+      <tr><td>一般論しか返ってこない</td><td class="f">② 背景 ／ ⑥ 参考資料</td><td>「私は〜の立場で、読み手は〜です」＋資料の添付</td></tr>
+      <tr><td>作業は正しいが、狙いがずれる</td><td class="f">③ 目的</td><td>「〜が〜を判断できるようにするためです」</td></tr>
+      <tr><td>事実・数字が間違っている</td><td class="f">⑥ 参考資料 ／ ⑦ 評価基準</td><td>「資料の範囲で答え、記載がなければそう書く」</td></tr>
+      <tr><td>長すぎる／短すぎる</td><td class="f">④ 制約 ／ ③ 目的</td><td>「600字以内」＋何のための文書かを明記</td></tr>
+      <tr><td>毎回ちがう形式で返ってくる</td><td class="f">⑤ 出力形式</td><td>見出し構成の指定、または理想の出力例を1つ貼る</td></tr>
+      <tr><td>惜しいが、詰めが甘い</td><td class="f">⑦ 評価基準</td><td>「次の3点を満たすこと。自己チェックしてから提示」</td></tr>
+      <tr><td>禁止したことをやってしまう</td><td class="f">④ 制約（書き方）</td><td>否定形を肯定形へ（「〜しない」→「〜する」）</td></tr>
+    </table>
+    <div class="point"><b>手順</b>いきなり全部書き直さないこと。<b style="letter-spacing:0">症状に対応する1要素だけを足して、もう一度投げる</b>のがいちばん速く直ります</div>
+  </div>
+</section>
+
+<!-- 23 上乗せの3手 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　組み立てと直し方</div>
+    <h1 class="title">7要素の上に乗せる、3つの手</h1>
+    <div class="lead">要素が揃ったうえで、さらに精度を上げたいときに</div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><path d="M3 15h18M3 19h12"/></svg></div>
+        <h3>例を1つ添える</h3>
+        <p>理想に近い過去の成果物を1つ貼る。<br>形式・粒度・トーンが一度に伝わり、<br>説明を10行書くより速く正確です</p>
+      </div>
+      <div class="card">
+        <div class="ico gold"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/><circle cx="19.5" cy="18" r="2"/></svg></div>
+        <h3>段階に分ける</h3>
+        <p>「まず構成案だけ出して。<br>承認したら本文」。<br>手戻りが1段階で済み、
+        長い成果物ほど効果が出ます</p>
+      </div>
+      <div class="card">
+        <div class="ico alt"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M17 8h5M19.5 5.5v5"/></svg></div>
+        <h3>役割を与える</h3>
+        <p>「あなたは校閲者です」など。<br>視点や口調を揃えるのに有効。<br>ただし事実の正確さが上がるとは限りません</p>
+      </div>
+    </div>
+    <div class="point warm"><b>注意</b>役割設定は万能ではありません。<b style="letter-spacing:0">口調や観点は変わりますが、知識が増えるわけではない</b>ので、正確さは⑥参考資料で担保してください</div>
+  </div>
+</section>
+
+<!-- 24 よくある失敗 -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">第3部　組み立てと直し方</div>
+    <h1 class="title">よくある失敗 5つ</h1>
+    <div class="lead">熱心に取り組んだ人ほどはまりやすい順に並べました</div>
+    <div class="pit">
+      <div class="p"><div class="x">毎回7要素すべてを埋めようとして疲れる</div><div class="ar">→</div>
+        <div class="o">用途別の最小セットで足りる。7つは「ずれたときに見返すチェックリスト」として使う</div></div>
+      <div class="p"><div class="x">禁止事項ばかりを並べる</div><div class="ar">→</div>
+        <div class="o">「〜しないで」は代わりの行動を決めない。満たすべき条件の形に言い換える</div></div>
+      <div class="p"><div class="x">1つのプロンプトに依頼を5つ詰め込む</div><div class="ar">→</div>
+        <div class="o">どれかが薄くなる。分けて投げるか、番号を振って順番に処理させる</div></div>
+      <div class="p"><div class="x">資料を添えずに事実や数字を尋ねる</div><div class="ar">→</div>
+        <div class="o">作り話がいちばん出やすい使い方。⑥参考資料を足すだけで大きく減る</div></div>
+      <div class="p"><div class="x">うまくいったプロンプトを残さない</div><div class="ar">→</div>
+        <div class="o">次にまた一から書くことになる。テンプレートやProjectsに保存して型として使い回す</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 まとめ -->
+<section class="slide dark close">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="inner">
+    <div class="eyebrow" style="color:var(--gold)">まとめ</div>
+    <h1 class="title" style="color:#fff">覚えるのは文例ではなく、7つの軸</h1>
+    <div class="msg">プロンプト設計とは、AIが返しうる答えの候補を絞り込む作業です。<br>
+    <b style="color:#fff">7要素は、その絞り込みの軸</b>。だから応用が利きます。</div>
+    <div class="g3">
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg></div><h4>原理</h4></div>
+        <p>手がかりが少ないほど、AIの答えはありふれた形に寄ります。絞り込めば狙いに着地します</p>
+      </div>
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg></div><h4>いちばん効く2つ</h4></div>
+        <p>⑥参考資料と⑦評価基準。もっとも省かれ、正確さにもっとも効きます</p>
+      </div>
+      <div class="box">
+        <div class="hd"><div class="bi"><svg viewBox="0 0 24 24"><path d="M5 19l3-.8 8.5-8.5a2.6 2.6 0 0 0-3.7-3.7L4.3 14.5z"/><path d="M13 7l4 4"/></svg></div><h4>今日やること</h4></div>
+        <p>次の依頼に「③目的」と「⑦評価基準」の2行だけ足してみる</p>
+      </div>
+    </div>
+    <div class="last">別紙のプロンプト集は、この7要素で組んであります。</div>
+  </div>
+</section>
+
+<!-- 26 CTA -->
+<section class="slide light">
+  <div class="blob blob-a"></div><div class="blob blob-b"></div>
+  <div class="inner">
+    <div class="eyebrow">もっと学びたい方へ</div>
+    <h1 class="title">設計の次は、実際に手を動かす回へ</h1>
+    <div class="lead">セミナーでは、参加者ご自身の業務を題材に、7要素でプロンプトを組み立てる演習を行います</div>
+    <div class="cta">
+      <div class="field"><div class="lb">次回セミナー日程</div><div class="vl">［ 日程を入力してください ］</div></div>
+      <div class="field"><div class="lb">お申し込み・詳細</div><div class="vl">［ 申込みページURLを入力してください ］</div></div>
+    </div>
+    <div class="point"><b>別紙</b>そのままコピーして使える<b style="letter-spacing:0">プロンプト集</b>を用意しています。すべて本資料の7要素で組んであるので、〔 〕を差し替えるだけで使えます</div>
+  </div>
+</section>
+
+</body>
+</html>
